@@ -51,7 +51,11 @@ func _run() -> void:
 
 	await _place(Vector3(0, 0.1, 11), 0.0)
 	await _walk_to(Vector2(0, 2.8))
-	_check("enters by the front door", _at(Vector3(0, 0.4, 2.8)))
+	_check("the front door is shut", _player.position.z > 4.2)
+	_input.queue_interact()
+	await _wait(30)
+	await _walk_to(Vector2(0, 2.8))
+	_check("E opens it and he enters", _at(Vector3(0, 0.4, 2.8)))
 	await _walk_to(Vector2(3.6, 0.5))
 	_check("reaches the kitchen", _at(Vector3(3.6, 0.4, 0.5)))
 	await _walk_to(Vector2(1.6, 0.5))

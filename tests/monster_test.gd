@@ -36,6 +36,10 @@ func _run() -> void:
 	_player.input = _input
 	_player.was_hit.connect(func(_hit: Hit) -> void: _blows += 1)
 	_house.struck.connect(func(_damage: float, _at: Vector3) -> void: _knocks += 1)
+	# Nobody and nothing may die of the blows counted here.
+	_player.health.setup(1000000.0)
+	_house.health.setup(1000000.0)
+	_house.door.setup(1000000.0)
 	await main.get_node("NavGround").walkable
 	await _wait(5)
 
@@ -150,7 +154,7 @@ func _test_night_march() -> void:
 	await _put(Vector3(0, 0.5, 0)) # In the living room.
 	_go_to(8.0)
 	await _until(func() -> bool: return _all_in([Monster.State.WANDER]), 100.0)
-	_check("a morning refills the villa", _pack.living().size() == 6)
+	_check("a morning refills the villa, with more for night 2", _pack.living().size() == 8)
 	_go_to(18.5)
 	await _wait(60)
 	_check("in the evening they still wander", _all_in([Monster.State.WANDER]))
@@ -158,7 +162,7 @@ func _test_night_march() -> void:
 	await _wait(90)
 	_check("at night the gate stands open", _gate.openness == 1.0)
 	var expected := _pack.living().filter(func(m: Monster) -> bool: return m.marches).size()
-	_check("a group marches (%d)" % expected, expected > 0 and _marchers().size() == expected)
+	_check("the first group of tonight's %d marches" % expected, expected == 5 and _marchers().size() == _pack.config.group_size)
 	_check("the others stay to guard", _pack.living().size() > expected)
 	var arrived := await _until(func() -> bool: return _attackers().size() == expected, 90.0)
 	_check("they reach the house and beat on its walls (%d)" % _attackers().size(), arrived)
@@ -167,7 +171,7 @@ func _test_night_march() -> void:
 	await _wait(240)
 	_check("every one lands blows on it (%d in 4 s)" % _knocks, _knocks >= expected * 2)
 	_check("Alex is safe inside", _blows == 0)
-	_check("they stay out of the rooms", _attackers().all(func(m: Monster) -> bool: return not _house.shelters(m.global_position)))
+	_check("they stay out of the rooms", _attackers().all(func(m: Monster) -> bool: return not _house.is_inside(m.global_position)))
 
 
 func _test_night_hunt() -> void:
@@ -202,12 +206,13 @@ func _test_night_hunt() -> void:
 
 
 func _test_dawn() -> void:
+	var before := _pack.living().size()
 	_kill(_marchers()[0] if not _marchers().is_empty() else _attackers()[0])
 	await _wait(5)
-	_check("one is dead before dawn", _pack.living().size() < 6)
+	_check("one is dead before dawn", _pack.living().size() < before)
 	_go_to(6.5)
 	await _wait(5)
-	_check("at dawn the villa is full again", _pack.living().size() == 6)
+	_check("at dawn the villa is full again, with more for night 3", _pack.living().size() == 10)
 	# A chase takes a few seconds to give up.
 	_check("the attackers turn back", await _until(func() -> bool: return _pack.living().all(func(m: Monster) -> bool: \
 			return _villa.contains(m.global_position) or m.is_going_home()), 6.0))

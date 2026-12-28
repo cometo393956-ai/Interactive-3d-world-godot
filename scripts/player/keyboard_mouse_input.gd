@@ -25,3 +25,5 @@ func _unhandled_input(event: InputEvent) -> void:
 		queue_reload()
 	elif event.is_action_pressed("dodge"):
 		queue_dodge()
+	elif event.is_action_pressed("interact"):
+		queue_interact()

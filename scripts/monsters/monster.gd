@@ -2,7 +2,8 @@ class_name Monster
 extends CharacterBody3D
 ## A villa monster's mind and movement. By day it wanders the grounds and
 ## fights only when shot, and never leaves them. By night it attacks Alex on
-## sight, anywhere, and marchers go and beat on the house.
+## sight, anywhere, and marchers go and beat on the house. Once its door is
+## open or broken they come in after him.
 
 signal alarmed(monster: Monster)
 signal died
@@ -33,6 +34,10 @@ var house: House
 var player: Player
 ## Goes to the house at night instead of guarding the villa.
 var marches := false
+## Seconds after nightfall before it sets out, so groups follow each other.
+var march_delay := 0.0
+## Multiplies its health and damage. Later nights bring stronger monsters.
+var strength := 1.0
 var state := State.WANDER
 
 var _home := Vector3.ZERO
@@ -50,6 +55,7 @@ var _look_left := 0.0
 var _repath_left := 0.0
 var _stagger := 0.0
 var _stuck := 0.0
+var _night_time := 0.0
 var _goes_straight := false
 
 @onready var health: Health = $Health
@@ -59,7 +65,7 @@ var _goes_straight := false
 
 func _ready() -> void:
 	_home = global_position
-	health.setup(config.max_health)
+	health.setup(config.max_health * strength)
 	health.damaged.connect(_on_damaged)
 	health.died.connect(_on_died)
 	health.burning_changed.connect(_body.show_burning)
@@ -72,6 +78,7 @@ func _physics_process(delta: float) -> void:
 	if state == State.DEAD:
 		return
 	_timer += delta
+	_night_time = _night_time + delta if clock.is_night() else 0.0
 	_stagger = maxf(_stagger - delta, 0.0)
 	_repath_left -= delta
 	_look_left -= delta
@@ -103,6 +110,21 @@ func _physics_process(delta: float) -> void:
 		_move(wish)
 
 
+## A new day: wounds are healed and it may have grown stronger.
+func rest(new_strength: float) -> void:
+	strength = new_strength
+	health.setup(config.max_health * strength)
+
+
+## Puts it somewhere else at once and sends it to the house.
+func rush_from(spot: Vector3) -> void:
+	march_delay = 0.0
+	global_position = spot
+	velocity = Vector3.ZERO
+	reset_physics_interpolation()
+	_enter(State.MARCH)
+
+
 ## A shot was fired at this monster or one close to it.
 func alert() -> void:
 	match state:
@@ -113,7 +135,7 @@ func alert() -> void:
 			return
 		State.ATTACK when not _hits_house:
 			return
-	if clock.is_night() and house.shelters(player.global_position):
+	if clock.is_night() and house.shelters(player.global_position, global_position):
 		# It cannot get at him, so it takes it out on the house.
 		marches = true
 		if state == State.WANDER or state == State.RETURN:
@@ -124,6 +146,10 @@ func alert() -> void:
 
 func is_going_home() -> bool:
 	return state == State.RETURN
+
+
+func is_hunting() -> bool:
+	return state == State.ALERT or state == State.CHASE or (state == State.ATTACK and not _hits_house)
 
 
 func is_attacking_house() -> bool:
@@ -137,14 +163,13 @@ func _enter(next: State) -> void:
 	_stuck = 0.0
 	_repath_left = 0.0
 	if state == State.MARCH:
-		_spot = house.claim_spot(self)
+		_claim_spot()
 	elif not is_attacking_house():
 		house.release_spot(self)
 	if state == State.WANDER:
 		_pick_walk()
-	var hunts := state == State.ALERT or state == State.CHASE or (state == State.ATTACK and not _hits_house)
-	health.unaware = not hunts
-	_body.show_mood(hunts)
+	health.unaware = not is_hunting()
+	_body.show_mood(is_hunting())
 	state_changed.emit(state)
 
 
@@ -172,7 +197,7 @@ func _night_calls() -> bool:
 		return false
 	if _sees_player:
 		_enter(State.ALERT)
-	elif marches:
+	elif marches and _night_time >= march_delay:
 		_enter(State.MARCH)
 	return state == State.ALERT or state == State.MARCH
 
@@ -187,7 +212,7 @@ func _chase(delta: float) -> void:
 	var prey := player.global_position
 	_face = prey - global_position
 	var night := clock.is_night()
-	if night and house.shelters(prey):
+	if night and house.shelters(prey, global_position):
 		marches = true
 		_enter(State.MARCH)
 		return
@@ -227,13 +252,15 @@ func _attack() -> void:
 		_enter(State.RETURN)
 	elif _sees_player:
 		_enter(State.ALERT)
+	elif house.is_spot_spent(_spot):
+		_enter(State.MARCH)
 	else:
 		_start_swing()
 
 
 func _strike_player() -> void:
 	var hit := Hit.new()
-	hit.damage = config.attack_damage
+	hit.damage = config.attack_damage * strength
 	hit.position = player.eye_position()
 	hit.direction = _flat(player.global_position - global_position).normalized()
 	hit.push = config.attack_push
@@ -245,7 +272,7 @@ func _strike_house() -> void:
 	var query := PhysicsRayQueryParameters3D.create(from, from - _spot.global_basis.z * 2.5, WORLD_MASK)
 	var wall := get_world_3d().direct_space_state.intersect_ray(query)
 	if not wall.is_empty():
-		house.strike(config.attack_damage, wall.position)
+		house.strike(config.house_damage * strength, wall.position, wall.collider == house.door)
 		_body.burst_dust(wall.position)
 
 
@@ -263,11 +290,20 @@ func _march() -> void:
 		_enter(State.RETURN)
 	elif _sees_player:
 		_enter(State.ALERT)
+	elif _stuck > STUCK_TIME and not _arrived(_spot.global_position, ARRIVE_AT_WALL):
+		_claim_spot()
+		_stuck = 0.0
+	elif house.is_spot_spent(_spot) and not house.is_inside(player.global_position):
+		_claim_spot() # He is not in there, so it goes for a wall.
 	elif _arrived(_spot.global_position, ARRIVE_AT_WALL):
 		_hits_house = true
 		_start_swing()
 	else:
 		_go(_spot.global_position, config.march_speed)
+
+
+func _claim_spot() -> void:
+	_spot = house.claim_spot(self, house.is_inside(player.global_position))
 
 
 func _go(to: Vector3, speed: float) -> void:
@@ -284,8 +320,10 @@ func _arrived(at: Vector3, near := ARRIVE) -> bool:
 
 func _look() -> bool:
 	var spot := player.global_position
-	if house.shelters(spot):
+	if player.is_dead() or house.shelters(spot, global_position):
 		return false
+	if house.is_inside(spot) and house.can_hear_inside(global_position):
+		return true
 	var sight := config.lose_range
 	if state != State.CHASE and state != State.ALERT:
 		sight = config.sight_range * (config.crouch_sight_scale if player.is_crouching else 1.0)
@@ -301,7 +339,7 @@ func _has_clear_line() -> bool:
 func _can_reach(reach: float) -> bool:
 	var gap := player.global_position - global_position
 	return _flat(gap).length() <= reach and absf(gap.y) < REACH_HEIGHT \
-			and not house.shelters(player.global_position) and _has_clear_line()
+			and not house.shelters(player.global_position, global_position) and _has_clear_line()
 
 
 func _on_safe_velocity(safe: Vector3) -> void:

@@ -11,6 +11,12 @@
 [ext_resource type="Material" path="res://assets/materials/fire.tres" id="9"]
 [ext_resource type="Material" path="res://assets/materials/cloth.tres" id="10"]
 [ext_resource type="Script" path="res://scripts/world/house.gd" id="11"]
+[ext_resource type="Script" path="res://scripts/world/railing.gd" id="12"]
+[ext_resource type="PackedScene" path="res://scenes/world/front_door.tscn" id="13"]
+[ext_resource type="Script" path="res://scripts/game/interactable.gd" id="14"]
+[ext_resource type="Script" path="res://scripts/combat/health.gd" id="15"]
+[ext_resource type="Resource" path="res://data/config/house.tres" id="16"]
+[ext_resource type="PackedScene" path="res://scenes/effects/dust.tscn" id="17"]
 
 [sub_resource type="PrismMesh" id="roof"]
 material = ExtResource("8")
@@ -19,17 +25,31 @@ size = Vector3(9.4, 2.7, 11.2)
 [sub_resource type="ConvexPolygonShape3D" id="roof_shape"]
 points = PackedVector3Array(-4.7, -1.35, -5.6, 4.7, -1.35, -5.6, 0, 1.35, -5.6, -4.7, -1.35, 5.6, 4.7, -1.35, 5.6, 0, 1.35, 5.6)
 
-[node name="House" type="Node3D" groups=["navigation"]]
+[node name="House" type="Node3D"]
 script = ExtResource("11")
+config = ExtResource("16")
+dust_scene = ExtResource("17")
 shelter = Array[AABB]([AABB(-5, -1, -4, 10, 8, 8), AABB(-3, 2.5, 4, 6, 4, 3.2)])
+porch = AABB(-3.2, -1, 4, 6.4, 3.4, 3.4)
 
-[node name="GroundFloor" type="Node3D" parent="."]
+[node name="Health" type="Node" parent="."]
+script = ExtResource("15")
 
-[node name="UpperFloor" type="Node3D" parent="."]
+[node name="FrontDoor" parent="." instance=ExtResource("13")]
+position = Vector3(0, 0.4, 3.9)
 
-[node name="Outside" type="Node3D" parent="."]
+[node name="Bedside" type="Node3D" parent="."]
+position = Vector3(-3.7, 3.4, 2.3)
+script = ExtResource("14")
+radius = 2.2
 
-[node name="Furniture" type="Node3D" parent="."]
+[node name="GroundFloor" type="Node3D" parent="." groups=["navigation"]]
+
+[node name="UpperFloor" type="Node3D" parent="." groups=["navigation"]]
+
+[node name="Outside" type="Node3D" parent="." groups=["navigation"]]
+
+[node name="Furniture" type="Node3D" parent="." groups=["navigation"]]
 
 [node name="Lights" type="Node3D" parent="."]
 
@@ -193,15 +213,18 @@ size = Vector3(6, 0.2, 3)
 material = ExtResource("2")
 
 [node name="RailFront" type="StaticBody3D" parent="Outside"]
-position = Vector3(0, 3.9, 6.95)
-script = ExtResource("1")
-size = Vector3(6, 1.0, 0.1)
+position = Vector3(0, 3.4, 6.95)
+collision_layer = 16
+script = ExtResource("12")
+length = 6.0
 material = ExtResource("5")
 
 [node name="RailLeft" type="StaticBody3D" parent="Outside"]
-position = Vector3(-2.95, 3.9, 5.45)
-script = ExtResource("1")
-size = Vector3(0.1, 1.0, 2.9)
+position = Vector3(-2.95, 3.4, 5.45)
+rotation = Vector3(0, 1.5707964, 0)
+collision_layer = 16
+script = ExtResource("12")
+length = 2.9
 material = ExtResource("5")
 
 [node name="PostLeft" type="StaticBody3D" parent="Outside"]
@@ -211,9 +234,11 @@ size = Vector3(0.2, 2.8, 0.2)
 material = ExtResource("5")
 
 [node name="RailRight" type="StaticBody3D" parent="Outside"]
-position = Vector3(2.95, 3.9, 5.45)
-script = ExtResource("1")
-size = Vector3(0.1, 1.0, 2.9)
+position = Vector3(2.95, 3.4, 5.45)
+rotation = Vector3(0, 1.5707964, 0)
+collision_layer = 16
+script = ExtResource("12")
+length = 2.9
 material = ExtResource("5")
 
 [node name="PostRight" type="StaticBody3D" parent="Outside"]
@@ -301,16 +326,22 @@ omni_range = 6.0
 [node name="AttackSpots" type="Node3D" parent="."]
 
 [node name="DoorLeft" type="Marker3D" parent="AttackSpots"]
-position = Vector3(-1.2, 0.4, 4.95)
+position = Vector3(-0.6, 0.4, 4.95)
 
 [node name="DoorRight" type="Marker3D" parent="AttackSpots"]
-position = Vector3(1.2, 0.4, 4.95)
+position = Vector3(0.6, 0.4, 4.95)
 
 [node name="FrontLeft" type="Marker3D" parent="AttackSpots"]
-position = Vector3(-4.2, 0, 4.95)
+position = Vector3(-3.7, 0, 4.95)
+
+[node name="FrontFarLeft" type="Marker3D" parent="AttackSpots"]
+position = Vector3(-4.7, 0, 4.95)
 
 [node name="FrontRight" type="Marker3D" parent="AttackSpots"]
-position = Vector3(4.2, 0, 4.95)
+position = Vector3(3.7, 0, 4.95)
+
+[node name="FrontFarRight" type="Marker3D" parent="AttackSpots"]
+position = Vector3(4.7, 0, 4.95)
 
 [node name="Left" type="Marker3D" parent="AttackSpots"]
 position = Vector3(-5.95, 0, -1.5)
@@ -330,4 +361,8 @@ rotation = Vector3(0, 3.1415927, 0)
 
 [node name="BackRight" type="Marker3D" parent="AttackSpots"]
 position = Vector3(2.5, 0, -4.95)
+rotation = Vector3(0, 3.1415927, 0)
+
+[node name="InnerDoorSpot" type="Marker3D" parent="."]
+position = Vector3(0, 0.4, 2.85)
 rotation = Vector3(0, 3.1415927, 0)

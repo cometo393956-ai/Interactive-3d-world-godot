@@ -6,6 +6,9 @@
 [resource]
 script = ExtResource("1")
 monster = ExtResource("2")
-monster_count = 6
-marcher_count = 3
+guard_count = 3
 spawn_distance = 20.0
+marchers_by_night = Array[int]([3, 5, 7, 9, 12, 15, 18])
+group_size = 3
+group_gap = 18.0
+strength_per_night = 0.06

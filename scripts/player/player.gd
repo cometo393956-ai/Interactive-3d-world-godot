@@ -1,9 +1,11 @@
 class_name Player
 extends CharacterBody3D
-## Alex: walk, sprint, crouch, jump, dodge, aim and fire from the hip.
+## Alex: walk, sprint, crouch, jump, dodge, aim, fire from the hip, get
+## hurt and die.
 
-## A monster's blow landed. His health comes with Milestone 5.
+## A monster's blow landed.
 signal was_hit(hit: Hit)
+signal died
 
 const FALL_LIMIT := -50.0
 # Closer than this, the point ahead gives no useful direction.
@@ -12,6 +14,7 @@ const MIN_SHOT_GAP := 0.5
 const HIP_FACING := deg_to_rad(15.0)
 # Degrees the view jumps when a blow lands.
 const HIT_JOLT := 4.0
+const FALL_TIME := 0.6
 
 @export var config: PlayerConfig
 @export var input: PlayerInput
@@ -28,8 +31,11 @@ var _dodge_left := 0.0
 var _dodge_wait := 0.0
 var _dodge_direction := Vector3.ZERO
 var _shape: CapsuleShape3D
+var _unhurt := 0.0
 
 @onready var gun: Gun = $Gun
+@onready var health: Health = $Health
+@onready var interactor: Interactor = $Interactor
 @onready var _collision: CollisionShape3D = $Collision
 @onready var _visual: Node3D = $Visual
 @onready var _camera_rig: CameraRig = $CameraRig
@@ -45,10 +51,13 @@ func _ready() -> void:
 	rotation.y = 0.0
 	_spawn = global_transform
 	$Visual/Hand.setup(gun)
+	health.setup(config.max_health)
+	health.died.connect(func(_hit: Hit) -> void: _die())
 	gun.fired.connect(_on_gun_fired)
 
 
 func _physics_process(delta: float) -> void:
+	_recover(delta)
 	_update_crouch(delta)
 	is_aiming = input.aim
 	_hip_left = maxf(_hip_left - delta, 0.0)
@@ -84,7 +93,15 @@ func _physics_process(delta: float) -> void:
 		_respawn()
 
 
+func is_dead() -> bool:
+	return health.is_dead()
+
+
 func take_hit(hit: Hit) -> void:
+	if is_dead():
+		return
+	_unhurt = 0.0
+	health.apply_hit(hit)
 	velocity += hit.direction * hit.push
 	_camera_rig.add_recoil(HIT_JOLT, randf_range(-HIT_JOLT, HIT_JOLT))
 	was_hit.emit(hit)
@@ -131,6 +148,21 @@ func shot_direction() -> Vector3:
 
 func set_body_visible(value: bool) -> void:
 	_visual.visible = value
+
+
+func _recover(delta: float) -> void:
+	_unhurt += delta
+	if _unhurt > config.recovery_delay:
+		health.heal(config.recovery_speed * delta)
+
+
+## He drops where he stands and no longer listens to the controls.
+func _die() -> void:
+	input = PlayerInput.new()
+	add_child(input)
+	create_tween().tween_property(_visual, "rotation:x", -PI * 0.5, FALL_TIME) \
+			.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	died.emit()
 
 
 ## A quick hop the way Alex moves, or backwards from where he looks.

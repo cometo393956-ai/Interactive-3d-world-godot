@@ -33,6 +33,8 @@ extends Resource
 @export_group("Attack")
 @export var attack_range := 1.9
 @export var attack_damage := 12.0
+## Damage to the house and its door.
+@export var house_damage := 8.0
 ## Speed it knocks Alex back with.
 @export var attack_push := 6.0
 ## Seconds from raising its claws to the blow: the time to dodge.

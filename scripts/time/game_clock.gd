@@ -58,6 +58,10 @@ func skip_to_next_phase() -> void:
 	advance(fposmod(config.skip_hours[next] - hour, 24.0))
 
 
+func sleep_until_morning() -> void:
+	advance(fposmod(config.day_starts - hour, 24.0))
+
+
 func clock_text() -> String:
 	var minutes := int(hour * 60.0)
 	@warning_ignore("integer_division")

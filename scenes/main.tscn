@@ -16,6 +16,9 @@
 [ext_resource type="Script" path="res://scripts/world/nav_ground.gd" id="14"]
 [ext_resource type="Script" path="res://scripts/monsters/villa_monsters.gd" id="15"]
 [ext_resource type="Resource" path="res://data/config/villa.tres" id="16"]
+[ext_resource type="Script" path="res://scripts/game/night_watch.gd" id="17"]
+[ext_resource type="Resource" path="res://data/config/nights.tres" id="18"]
+[ext_resource type="PackedScene" path="res://scenes/ui/end_screen.tscn" id="19"]
 
 [sub_resource type="ProceduralSkyMaterial" id="skymat"]
 sky_top_color = Color(0.3, 0.45, 0.68, 1)
@@ -52,9 +55,11 @@ geometry_parsed_geometry_type = 1
 geometry_collision_mask = 1
 geometry_source_geometry_mode = 1
 geometry_source_group_name = &"navigation"
-agent_height = 2.0
-agent_radius = 0.5
-agent_max_climb = 0.25
+cell_size = 0.15
+cell_height = 0.1
+agent_height = 1.8
+agent_radius = 0.45
+agent_max_climb = 0.3
 agent_max_slope = 48.0
 
 [node name="Main" type="Node3D"]
@@ -122,8 +127,21 @@ house = NodePath("../House")
 player = NodePath("../Player")
 nav_ground = NodePath("../NavGround")
 
-[node name="Hud" parent="." node_paths=PackedStringArray("player", "clock") instance=ExtResource("4")]
+[node name="NightWatch" type="Node" parent="." node_paths=PackedStringArray("clock", "pack", "house", "player")]
+script = ExtResource("17")
+config = ExtResource("18")
+clock = NodePath("../Clock")
+pack = NodePath("../VillaMonsters")
+house = NodePath("../House")
+player = NodePath("../Player")
+
+[node name="Hud" parent="." node_paths=PackedStringArray("player", "clock", "house", "watch") instance=ExtResource("4")]
 player = NodePath("../Player")
 clock = NodePath("../Clock")
+house = NodePath("../House")
+watch = NodePath("../NightWatch")
 
 [node name="PauseMenu" parent="." instance=ExtResource("5")]
+
+[node name="EndScreen" parent="." node_paths=PackedStringArray("watch") instance=ExtResource("19")]
+watch = NodePath("../NightWatch")

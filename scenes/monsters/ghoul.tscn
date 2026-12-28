@@ -63,7 +63,7 @@ radius = 0.21
 
 [node name="Ghoul" type="CharacterBody3D"]
 collision_layer = 8
-collision_mask = 11
+collision_mask = 27
 floor_snap_length = 0.4
 floor_max_angle = 0.87
 script = ExtResource("1")
