@@ -46,5 +46,7 @@ func _process(delta: float) -> void:
 		_name.text = line[0]
 		_text.text = line[1]
 		_left = maxf(SHORTEST, _text.text.length() * PER_LETTER) + FADE
+	# The height of wrapped text is only known a moment after it is set.
+	if size.y > get_combined_minimum_size().y:
 		reset_size()
 	modulate.a = move_toward(modulate.a, 1.0 if _left > FADE else 0.0, delta / FADE)

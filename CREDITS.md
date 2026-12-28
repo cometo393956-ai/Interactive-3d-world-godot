@@ -27,6 +27,7 @@ From the MakeHuman community, CC0, https://static.makehumancommunity.org/assets/
 - **Doe, stag and rabbit**: *Deer Female*, *Old Deer Male* and *Rabbit* by CDmir, CC0,
   https://opengameart.org/content/deer-female, https://opengameart.org/content/old-deer-male,
   https://opengameart.org/content/rabbit-0, with browner fur and shorter clips
+- **Goblins**: *Goblin* by CDmir and TinyWorlds, CC0, https://opengameart.org/content/goblin-1, with shorter clips
 - **Raven**: *Raven* by Teh_Bucket, CC0, https://opengameart.org/content/raven-0
 - **Bartholomew the owl**: made for this project
 - Leather: *Fabric Leather 02* by Rob Tuytel, Poly Haven
@@ -75,13 +76,17 @@ From Poly Haven, CC0, https://polyhaven.com/license. Each is at `https://polyhav
 | vintage_grandfather_clock_01 | Yann Kervran, James Ray Cock | clock |
 | vintage_microscope | Luis José Fernández Rodríguez | microscope |
 | vintage_oil_lamp | Monsta3D | desk lamp |
+| treasure_chest | Rico Cilliers | treasure chests, with fewer triangles |
+| WoodenTable_03 | Gabriel Radić | tables in the villa |
+| brass_candleholders | Tina | candles in the villa |
 | rock_face_03 | Dario Barresi, Rico Cilliers | the Stone Brute and the caves |
 | brown_mud_03 | Rob Tuytel | swamp |
 | herringbone_parquet | Jenelle van Heerden, Sergej Majboroda | study floor |
 | dark_wood | Dario Barresi, Dimitrios Savva, Rico Cilliers | panels and desk |
 | quatrefoil_jacquard_fabric, velour_velvet | colormass, Rico Cilliers | wallpaper, curtains, shop awning |
 
-The Stone Brute, the log house, villa, fir trees, dead trees, frosted, blue, twisted and giant trees, shrubs, giant flytraps, pumpkins, Elira's shop, the traps, the study's room, desk and orrery, the new parts of the other guns, item pictures, footprints, fog, shaders, fire,
+The Stone Brute, the log house, villa, fir trees, dead trees, frosted, blue, twisted and giant trees, shrubs, giant flytraps, pumpkins, Elira's shop, the traps, the caves and all in them, the spiders, snakes and the bone dragon with their movements and skins, the portals, the clouds,
+the lake, the swamp, the villa's rooms, the study's room, desk and orrery, the new parts of the other guns, item pictures, footprints, fog, shaders, fire,
 icicles and the icon were made for this project.
 
 ## Letters

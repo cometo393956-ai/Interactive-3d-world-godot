@@ -1,7 +1,7 @@
 # Progress
 Engine: Godot 4.8 stable, Forward+, Jolt Physics. Plan: GAME_PLAN.md
 
-## Now: Stage 3 of 5 is done, Stage 4 is next
+## Now: Stage 4 of 5 is done, Stage 5 is next
 - **Milestones 1 to 6B**: movement, camera, Ember Rifle, villa, ghouls, house, day/night, woods, climbing trees, flytraps
 - **Stage 1**: main menu, opening text, autosave each morning, "Try again", Free Roam; levels, XP, coins, hunger, food,
   bag, crystals as ammo; Elira's shop, armour, potion, Frost Shotgun; bats, Giant Bat, the seven nights; Miss Lucy's
@@ -11,6 +11,9 @@ Engine: Godot 4.8 stable, Forward+, Jolt Physics. Plan: GAME_PLAN.md
 - **Stage 3**: vampires (rush, heal by their blows), ghosts (float, throw wisps), the Stone Brute (night 5) and the
   Vampire Lord (night 7), each with a glowing weak point and a health bar; fog, blizzard and blood moon on nights 2,
   4 and 6; Storm Repeater, Light Longrifle with its scope, and two upgrades for every gun in the shop
+- **Stage 4**: 1 km of land with clouds at its edges that drain health, the villa 300 m away, a frozen lake, a swamp and
+  the locked school portal; six caves with guards, chests and gems; the bone
+  dragon and the Rune Launcher; the villa's rooms with the monster portal; five lost pages for the grade
 - Test keys: **T** skips time, **N** starts the attack, **M** next night, **L** level, **K** 100 coins
 
 ## Choices made, easy to change
@@ -30,7 +33,16 @@ Engine: Godot 4.8 stable, Forward+, Jolt Physics. Plan: GAME_PLAN.md
 - Monsters see less in fog and blizzard. Ghosts and bats do not step on traps
 - Lucy's bun, the shop and the new parts of the guns were made for this project, on CC0 bases
 
+- A cave is its own place far above the land, made when Alex goes in from a list of rooms and tunnels. Time goes on outside
+- Cave guards are back each morning, the dragon is not. A chest opens once, gems grow back after two days
+- Going into the villa is as safe as its guards let you: some follow a shot in the yard, those inside stay inside
+- The monster portal stands in the villa's last room, needs 1500 damage and is whole again the next morning
+- The dragon breathes blue fire from afar and bites up close. Stone pillars stop the fire
+
 ## Where things are
+- `data/dens/*.tres` one file per cave, and the villa's rooms as a map of letters; `scripts/dens/`, `scenes/dens/`
+- `data/world/walkable.res` is where monsters can walk outside, worked out beforehand. After changing the land, the
+  plants, the house or a place on the map run `godot --headless --script res://tools/bake_walkable.gd` (15 seconds)
 - `data/config/*.tres` balance: progress, shop, exam, villa, nights, house, player, forest and more. `data/nights`: who
   attacks. `data/guns`, `items`, `monsters`, `plants`: one file per sort
 - `scripts/game/game.gd` modes and save files, `world.gd` mornings, `night_watch.gd` rules, `exam.gd` points
@@ -45,5 +57,5 @@ Engine: Godot 4.8 stable, Forward+, Jolt Physics. Plan: GAME_PLAN.md
 2. `mkdir -p build/windows`, then `godot --headless --export-release "Windows Desktop" build/windows/Snowbound.exe`
 3. Zip the .exe (`build/` is ignored)
 ## Test: `godot --headless --fixed-fps 60 --script res://tests/progress_test.gd`
-Also bosses, wildlife, nights, siege, forest, climb, flytrap, models, movement, combat, day_night, monster, snow_villa.
+Also dens, world, march, bosses, wildlife, nights, siege, forest, climb, flytrap, models, movement, combat, day_night, monster, snow_villa.
 Not verified: the .exe on Windows, frame rate on a real graphics card, sounds by ear
