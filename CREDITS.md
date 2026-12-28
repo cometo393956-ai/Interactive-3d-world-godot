@@ -101,7 +101,29 @@ icicles and the icon were made for this project.
 - Giant flytraps: *80 CC0 creature SFX* and *80 CC0 creture SFX #2* by rubberduck, CC0,
   https://opengameart.org/content/80-cc0-creature-sfx and
   https://opengameart.org/content/80-cc0-creture-sfx-2, slowed and mixed for this project
+- Monsters, animals, guns, hits, buttons, purchases, doors, traps, chests, gems and portals: mixed
+  for this project from its own tones and from these CC0 recordings by rubberduck:
+  https://opengameart.org/content/80-cc0-creature-sfx, https://opengameart.org/content/80-cc0-creture-sfx-2,
+  https://opengameart.org/content/80-cc0-rpg-sfx, https://opengameart.org/content/100-cc0-sfx,
+  https://opengameart.org/content/25-cc0-bang-firework-sfx and
+  https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx
+- Eating, drinking, locks, hammer and cloth: *Fantasy Sound Effects (Tinysized SFX)* by Vehicle, CC0,
+  https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx
+- A shimmer in the level-up sound: *Magic spell SFX* by JaggedStone, CC0,
+  https://opengameart.org/content/magic-spell-sfx
+- Wind: *Winter Wind* by wipics, CC0, https://opengameart.org/content/winter-wind
+- The exam is passed: *Victory* by celestialghost8, CC0, https://opengameart.org/content/victory
+- The owl, the raven's caw, the ghosts, hisses, the hum of portals, drips in the caves and the
+  blast of cold: made for this project
 - Blows on a tree: made for this project, like Alex's climbing and sitting clips
+
+## Music
+All CC0, with the volume set for this project.
+- Day: *First Snow*; night: *Trepidation*; the villa's rooms: *Eyes in the Shadows*; the menu,
+  the ending and a night that is won: *Alone with the Stars*, all by Tsorthan Grove,
+  https://opengameart.org/content/first-snow-1 and their other pages there
+- Bosses: *Determined Pursuit* by Emma_MA, https://opengameart.org/content/determined-pursuit-epic-orchestra-loop
+- Caves: *Dark Shrine Loop* by qubodup (Iwan Gabovitch), https://opengameart.org/content/dark-shrine-loop
 
 ## Tools
 - Godot Engine 4.8, MIT licence, https://godotengine.org/license

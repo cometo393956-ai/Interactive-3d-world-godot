@@ -20,6 +20,7 @@
 [ext_resource type="PackedScene" path="res://assets/models/alex/alex.gltf" id="18"]
 [ext_resource type="PackedScene" path="res://assets/models/julie/julie.gltf" id="19"]
 [ext_resource type="FontFile" path="res://assets/fonts/cinzel_bold.woff2" id="20"]
+[ext_resource type="Script" path="res://scripts/sound/music_box.gd" id="82"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -281,3 +282,7 @@ theme_override_fonts/font = ExtResource("20")
 theme_override_font_sizes/font_size = 64
 text = " "
 horizontal_alignment = 1
+
+[node name="Music" type="Node" parent="."]
+script = ExtResource("82")
+piece = "calm"

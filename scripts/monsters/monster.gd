@@ -84,6 +84,7 @@ var _goes_straight := false
 var _slow_left := 0.0
 var _slow_scale := 1.0
 var _leaves := false
+var _voice: Voice
 
 @onready var health: Health = $Health
 @onready var _body: MonsterBody = $Body
@@ -97,6 +98,9 @@ func _ready() -> void:
 	health.died.connect(_on_died)
 	health.burning_changed.connect(_body.show_burning)
 	_body.setup(config)
+	_voice = Voice.new(config.voice_name(), config.is_boss)
+	add_child(_voice)
+	_voice.listen_to(health)
 	_agent.max_speed = maxf(_agent.max_speed, config.chase_speed * config.dash_scale * TOP_HASTE)
 	_agent.path_search_max_polygons = PATH_REACH
 	_agent.velocity_computed.connect(_on_safe_velocity)
@@ -238,6 +242,11 @@ func _enter(next: State) -> void:
 	if state == State.WANDER:
 		_pick_walk()
 	health.unaware = not is_hunting()
+	_voice.show_mood(is_hunting())
+	if state == State.ALERT:
+		_voice.say(&"notice")
+	elif state == State.ATTACK:
+		_voice.say(&"attack")
 	_body.show_mood(is_hunting())
 	state_changed.emit(state)
 

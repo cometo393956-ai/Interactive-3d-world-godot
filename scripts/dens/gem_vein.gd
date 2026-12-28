@@ -3,6 +3,7 @@ extends Node3D
 ## Gems in the rock. Alex mines them, and after some days they grow back.
 
 const GEM := &"gem"
+const PICK_PAUSE := 0.6
 
 var _keeper: Dens
 var _key := ""
@@ -29,6 +30,8 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if _left <= 0.0:
 		return
+	if fposmod(_left, PICK_PAUSE) < delta:
+		Sounds.play_at("world/mine", global_position)
 	_left -= delta
 	var player := _keeper.player
 	if player.is_dead() or _use.distance_from(player.global_position) == INF:
@@ -54,3 +57,4 @@ func _finish() -> void:
 	_gems.hide()
 	$Glow.hide()
 	$Dust.restart()
+	Sounds.play_at("world/gem", global_position)

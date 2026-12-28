@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://scripts/menu/main_menu.gd" id="1"]
 [ext_resource type="Texture2D" path="res://assets/textures/menu_view.jpg" id="2"]
 [ext_resource type="Script" path="res://scripts/menu/menu_snow.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/sound/music_box.gd" id="82"]
 
 [sub_resource type="Gradient" id="g"]
 offsets = PackedFloat32Array(0, 0.5, 1)
@@ -51,3 +52,7 @@ anchor_bottom = 1.0
 mouse_filter = 2
 texture = SubResource("shade")
 expand_mode = 1
+
+[node name="Music" type="Node" parent="."]
+script = ExtResource("82")
+piece = "calm"

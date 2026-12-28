@@ -32,6 +32,7 @@ func launch(from: Monster, start: Vector3, target: Vector3, spot: Marker3D) -> v
 	global_position = start
 	reset_physics_interpolation()
 	_velocity = (target - start).normalized() * from.config.shot_speed
+	Sounds.play_at("world/wisp", start)
 
 
 func _physics_process(delta: float) -> void:
@@ -64,6 +65,7 @@ func _land(on: Object) -> void:
 
 func _vanish() -> void:
 	_is_done = true
+	Sounds.play_at("world/wisp_hit", global_position)
 	glow.hide()
 	burst.restart()
 	await get_tree().create_timer(burst.lifetime + FADE, false, true).timeout

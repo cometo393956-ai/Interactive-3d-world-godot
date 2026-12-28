@@ -6,6 +6,7 @@ extends CharacterBody3D
 ## A monster's blow landed.
 signal was_hit(hit: Hit)
 signal died
+signal dodged
 ## He pressed the key for food or a potion, but there is a reason not to.
 signal quick_use_failed(reason: String)
 
@@ -292,6 +293,7 @@ func _update_dodge(direction: Vector3, delta: float) -> void:
 		_dodge_direction = direction.normalized() if direction.length() > 0.1 else back
 		_dodge_left = config.dodge_time
 		_dodge_wait = config.dodge_cooldown
+		dodged.emit()
 
 
 func _current_speed() -> float:

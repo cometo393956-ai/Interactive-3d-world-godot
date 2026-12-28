@@ -15,6 +15,8 @@ extends Resource
 @export var is_undead := false
 ## It does not walk, so it does not step on traps.
 @export var floats := false
+## Its cries, when they are not called like its id: voices/<voice>_idle...
+@export var voice: StringName
 
 @export_group("Movement")
 @export var wander_speed := 1.1
@@ -91,3 +93,7 @@ extends Resource
 ## Seconds a shot stops it in its tracks.
 @export var stagger_time := 0.15
 @export var corpse_time := 6.0
+
+
+func voice_name() -> StringName:
+	return voice if voice != &"" else id

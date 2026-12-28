@@ -53,6 +53,7 @@ var _slow_scale := 1.0
 var _has_struck := false
 var _flash_look := StandardMaterial3D.new()
 var _flash: Tween
+var _voice: Voice
 
 @onready var health: Health = $Health
 @onready var _model: Node3D = $Model
@@ -66,6 +67,9 @@ func _ready() -> void:
 	health.damaged.connect(_on_damaged)
 	health.died.connect(_on_died)
 	health.burning_changed.connect(_show_burning)
+	_voice = Voice.new(config.voice_name(), config.is_boss)
+	add_child(_voice)
+	_voice.listen_to(health)
 	for clip: StringName in [&"Idle", &"Walk", run_clip]:
 		clip = clip_names.get(clip, clip)
 		if clip != &"" and _anim.has_animation(clip):
@@ -135,6 +139,8 @@ func wake() -> void:
 		return
 	health.unaware = false
 	_enter(State.HUNT)
+	_voice.show_mood(true)
+	_voice.say(&"notice")
 	woke.emit()
 	for other in den.guards:
 		if other != self and other.global_position.distance_to(global_position) < config.alert_radius:
@@ -191,6 +197,7 @@ func _walk_to(goal: Vector3, speed: float) -> Vector3:
 func _start_attack() -> void:
 	_has_struck = false
 	_enter(State.ATTACK)
+	_voice.say(&"attack")
 
 
 func _attack() -> void:

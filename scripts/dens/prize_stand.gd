@@ -49,6 +49,7 @@ func _take() -> void:
 	_keeper.player.bag.add(&"crystals", _keeper.config.prize_crystals)
 	_keeper.tell("You have the %s! Press %d" % [_gun.display_name, _keeper.player.bag.owned_guns().find(_gun) + 1])
 	_use.prompt = ""
+	Sounds.play("ui/task")
 	_shown.hide()
 	$Glow.hide()
 	set_process(false)

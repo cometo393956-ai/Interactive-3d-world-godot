@@ -35,6 +35,7 @@ func open() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	show()
 	_fill()
+	Sounds.play("ui/open")
 
 
 func close() -> void:

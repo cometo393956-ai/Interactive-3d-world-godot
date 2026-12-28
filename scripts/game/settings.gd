@@ -38,7 +38,7 @@ static func keep() -> void:
 
 
 static func apply() -> void:
-	_set_volume(&"Master", sound)
+	_set_volume(&"Sound", sound)
 	_set_volume(&"Music", music)
 	if DisplayServer.get_name() == "headless":
 		return

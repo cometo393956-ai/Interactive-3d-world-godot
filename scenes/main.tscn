@@ -54,6 +54,12 @@
 [ext_resource type="PackedScene" path="res://scenes/world/swamp.tscn" id="74"]
 [ext_resource type="PackedScene" path="res://scenes/world/school_portal.tscn" id="75"]
 [ext_resource type="Script" path="res://scripts/ui/page_screen.gd" id="76"]
+[ext_resource type="Script" path="res://scripts/sound/mood.gd" id="80"]
+[ext_resource type="Script" path="res://scripts/sound/game_sounds.gd" id="81"]
+[ext_resource type="Script" path="res://scripts/sound/music_box.gd" id="82"]
+[ext_resource type="Script" path="res://scripts/effects/triumphs.gd" id="83"]
+[ext_resource type="PackedScene" path="res://scenes/effects/kill.tscn" id="84"]
+[ext_resource type="PackedScene" path="res://scenes/effects/level_up.tscn" id="85"]
 
 [sub_resource type="ProceduralSkyMaterial" id="skymat"]
 sky_top_color = Color(0.3, 0.45, 0.68, 1)
@@ -328,3 +334,39 @@ dens = NodePath("../Dens")
 
 [node name="EndScreen" parent="." node_paths=PackedStringArray("watch") instance=ExtResource("19")]
 watch = NodePath("../NightWatch")
+
+[node name="GameSounds" type="Node" parent="." node_paths=PackedStringArray("clock", "watch", "house", "player", "dens", "owl", "task", "trap_layer", "shop", "wildlife")]
+script = ExtResource("81")
+clock = NodePath("../Clock")
+watch = NodePath("../NightWatch")
+house = NodePath("../House")
+player = NodePath("../Player")
+dens = NodePath("../Dens")
+owl = NodePath("../Owl")
+task = NodePath("../Task")
+trap_layer = NodePath("../Traps")
+shop = NodePath("../ShopScreen")
+wildlife = NodePath("../Wildlife")
+
+[node name="Mood" type="Node" parent="." node_paths=PackedStringArray("clock", "watch", "dens", "house", "player", "weather")]
+script = ExtResource("80")
+clock = NodePath("../Clock")
+watch = NodePath("../NightWatch")
+dens = NodePath("../Dens")
+house = NodePath("../House")
+player = NodePath("../Player")
+weather = NodePath("../Weather")
+
+[node name="Music" type="Node" parent="Mood"]
+script = ExtResource("82")
+
+[node name="Air" type="Node" parent="Mood"]
+script = ExtResource("82")
+folder = "res://assets/sounds/loops"
+bus = &"Sound"
+
+[node name="Triumphs" type="Node3D" parent="." node_paths=PackedStringArray("player")]
+script = ExtResource("83")
+player = NodePath("../Player")
+kill_scene = ExtResource("84")
+level_scene = ExtResource("85")

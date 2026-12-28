@@ -65,6 +65,7 @@ func _hunt() -> Vector3:
 		state = State.ATTACK
 		_timer = 0.0
 		_play(&"Breathe", 1.0)
+		_voice.say(&"breath")
 		return Vector3.ZERO
 	_what = Move.BITE
 	return super()

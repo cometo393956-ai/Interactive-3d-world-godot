@@ -5,7 +5,7 @@
 [ext_resource type="Script" path="res://scripts/game/interactable.gd" id="3"]
 [ext_resource type="PackedScene" path="res://assets/models/spike_trap/spike_trap.gltf" id="4"]
 [ext_resource type="Material" path="res://assets/materials/frost_glow.tres" id="5"]
-[ext_resource type="AudioStream" path="res://assets/sounds/flytrap/bite.wav" id="6"]
+[ext_resource type="AudioStream" path="res://assets/sounds/world/spikes.ogg" id="6"]
 
 [sub_resource type="BoxMesh" id="bit"]
 material = ExtResource("5")
@@ -23,9 +23,9 @@ sound = NodePath("Sound")
 [node name="Model" parent="Look" instance=ExtResource("4")]
 
 [node name="Sound" type="AudioStreamPlayer3D" parent="Look"]
+bus = &"Sound"
 stream = ExtResource("6")
 volume_db = 4.0
-pitch_scale = 0.8
 max_distance = 60.0
 
 [node name="PickUp" type="Node3D" parent="."]

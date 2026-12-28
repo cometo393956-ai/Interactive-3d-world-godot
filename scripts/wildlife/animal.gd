@@ -210,6 +210,7 @@ func _on_damaged(hit: Hit) -> void:
 		_slow_scale = hit.slow_scale
 	if hit.from_alex:
 		was_eaten = false
+		Sounds.play_at(config.cry, global_position)
 		scare(global_position - hit.direction)
 
 

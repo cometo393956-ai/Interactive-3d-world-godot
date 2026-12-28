@@ -7,6 +7,7 @@
 script = ExtResource("1")
 id = &"rabbit"
 title = "Rabbit"
+cry = "animals/rabbit"
 scene = ExtResource("2")
 max_health = 30.0
 loot = Dictionary[StringName, int]({&"hide": 1, &"raw_meat": 1})

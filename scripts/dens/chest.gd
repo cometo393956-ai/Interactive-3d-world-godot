@@ -33,4 +33,5 @@ func _open() -> void:
 	_keeper.player.progress.add_coins(_coins)
 	_keeper.tell("You found %d coins" % _coins)
 	$Shine.restart()
+	Sounds.play_at("world/chest", global_position)
 	create_tween().tween_property(_lid, "rotation:x", LID_OPEN, OPEN_TIME).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)

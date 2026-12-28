@@ -3,16 +3,22 @@ extends Screen
 ## Elira's shop: what Alex can buy, and what she buys from him.
 
 signal bought(title: String)
+signal refused
+
+const FLASH_TIME := 0.5
 
 @export var player: Player
 @export var config: ShopConfig
 
 var _said := ""
 var _coins: Label
+# What he had when it was last drawn, or -1.
+var _seen_coins := -1
 
 
 func open() -> void:
 	_said = config.greetings.pick_random()
+	_seen_coins = -1
 	super()
 
 
@@ -41,6 +47,10 @@ func _fill() -> void:
 			_offer_item(right, item)
 	_offer_loot(right)
 	_add_close("Leave")
+	if player.progress.coins != _seen_coins and _seen_coins >= 0:
+		_coins.modulate = Color(2.2, 2.2, 2.2)
+		create_tween().tween_property(_coins, "modulate", Color.WHITE, FLASH_TIME)
+	_seen_coins = player.progress.coins
 
 
 func _column(columns: Control, title: String) -> VBoxContainer:
@@ -139,6 +149,7 @@ func _sell(item: ItemConfig) -> void:
 func _pay(price: int, title: String) -> bool:
 	if not player.progress.pay(price):
 		_said = config.too_poor
+		refused.emit()
 		return false
 	_said = config.thanks.pick_random()
 	bought.emit(title)

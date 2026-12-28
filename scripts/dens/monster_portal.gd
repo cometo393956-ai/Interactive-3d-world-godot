@@ -22,7 +22,9 @@ func setup(keeper: Dens) -> void:
 func _ready() -> void:
 	_sheet.material_override = _look
 	health.setup(_keeper.config.portal_health)
-	health.damaged.connect(func(_hit: Hit) -> void: _hurt = FLICKER)
+	health.damaged.connect(func(_hit: Hit) -> void:
+		_hurt = FLICKER
+		Sounds.play_at("world/portal_hit", global_position))
 	health.died.connect(func(_hit: Hit) -> void: _break())
 	if _keeper.is_portal_broken():
 		health.current = 0.0
@@ -46,6 +48,7 @@ func take_hit(hit: Hit) -> void:
 func _break() -> void:
 	_keeper.break_portal()
 	$Burst.restart()
+	Sounds.play_at("world/portal_break", global_position)
 	_go_out()
 
 
@@ -53,5 +56,6 @@ func _go_out() -> void:
 	set_process(false)
 	_sheet.hide()
 	_glow.hide()
+	$Hum.stop()
 	collision_layer = 0
 	$Hurtbox.set_deferred("collision_layer", 0)

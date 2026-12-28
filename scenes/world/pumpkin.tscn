@@ -72,6 +72,7 @@ cast_shadow = 0
 multimesh = SubResource("seeds")
 
 [node name="Sound" type="AudioStreamPlayer3D" parent="."]
+bus = &"Sound"
 stream = ExtResource("10")
 volume_db = 2.0
 pitch_scale = 1.35

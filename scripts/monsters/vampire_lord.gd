@@ -32,6 +32,7 @@ func _physics_process(delta: float) -> void:
 		_feed_wait -= delta
 	if _feed_wait <= 0.0 and state in [State.CHASE, State.MARCH, State.ALERT] and is_on_floor():
 		_feed_left = config.feed_time
+		_voice.say(&"feed")
 		_body.play_once(&"Feed")
 		return
 	super(delta)

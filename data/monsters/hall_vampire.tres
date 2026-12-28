@@ -7,6 +7,7 @@
 script = ExtResource("1")
 id = &"hall_vampire"
 display_name = "Vampire"
+voice = &"vampire"
 scene = ExtResource("2")
 max_health = 300.0
 xp = 75

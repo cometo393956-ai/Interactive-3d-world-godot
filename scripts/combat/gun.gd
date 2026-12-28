@@ -264,6 +264,7 @@ func _strike_body(body: Node3D, damage: float, way: Vector3, push: float, at: Ve
 	hit.position = at
 	hit.direction = way
 	hit.push = push
+	hit.victim = body
 	if body != _player:
 		if not health.died.is_connected(_on_kill):
 			health.died.connect(_on_kill, CONNECT_ONE_SHOT)
@@ -283,11 +284,13 @@ func _hit(hurtbox: Hurtbox, position: Vector3, direction: Vector3) -> void:
 	hit.stealth = hurtbox.health.unaware
 	hit.critical = hit.headshot and randf() < config.critical_chance
 	hit.weak = hurtbox.multiplier > 1.0
+	hit.armoured = hurtbox.multiplier < 1.0
 	hit.damage = body_damage() * _undead_scale(hurtbox.health) * hurtbox.multiplier * (config.headshot_multiplier if hit.headshot else 1.0) \
 			* (config.critical_multiplier if hit.critical else 1.0) \
 			* (config.stealth_multiplier if hit.stealth else 1.0)
 	hit.position = position
 	hit.direction = direction
+	hit.victim = hurtbox.health.get_parent() as Node3D
 	hit.burn_damage_per_second = config.burn_damage_per_second
 	hit.burn_duration = config.burn_duration
 	hit.slow_scale = config.slow_scale

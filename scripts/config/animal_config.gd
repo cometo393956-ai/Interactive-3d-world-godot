@@ -6,6 +6,8 @@ extends Resource
 @export var title := "Animal"
 @export var scene: PackedScene
 @export var max_health := 60.0
+## Its cry, from assets/sounds/animals/.
+@export var cry := ""
 ## Item id -> how many Alex takes from it.
 @export var loot: Dictionary[StringName, int] = {}
 

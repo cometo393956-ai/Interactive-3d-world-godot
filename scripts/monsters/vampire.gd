@@ -32,6 +32,7 @@ func _chase(delta: float) -> void:
 		_dash_left = config.dash_time
 		_dash_wait = config.dash_pause * randf_range(0.8, 1.3)
 		_body.burst_dust(global_position + Vector3.UP * 0.8)
+		Sounds.play_at("world/rush", global_position)
 
 
 func _strike_player() -> void:
