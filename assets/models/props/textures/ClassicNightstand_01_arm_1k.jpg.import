@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dm0y6jjol712a"
-path.s3tc="res://.godot/imported/ClassicNightstand_01_arm_1k.jpg-4dc3dc7dafc44e7324a58c74a8efef81.s3tc.ctex"
+path.bptc="res://.godot/imported/ClassicNightstand_01_arm_1k.jpg-4dc3dc7dafc44e7324a58c74a8efef81.bptc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -12,12 +12,12 @@ metadata={
 [deps]
 
 source_file="res://assets/models/props/textures/ClassicNightstand_01_arm_1k.jpg"
-dest_files=["res://.godot/imported/ClassicNightstand_01_arm_1k.jpg-4dc3dc7dafc44e7324a58c74a8efef81.s3tc.ctex"]
+dest_files=["res://.godot/imported/ClassicNightstand_01_arm_1k.jpg-4dc3dc7dafc44e7324a58c74a8efef81.bptc.ctex"]
 
 [params]
 
 compress/mode=2
-compress/high_quality=false
+compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0
