@@ -89,7 +89,7 @@ func _scatter(mesh: Mesh, count: int, scale_range: Vector2, shape: Shape3D, shap
 	var limit := config.size * 0.5 - BORDER_INSET * 2.0
 	for i in count:
 		var spot := Vector2.ZERO
-		while spot.length() < config.clear_radius:
+		while spot.length() < config.clear_radius or config.clear_strip.has_point(spot):
 			spot = Vector2(_rng.randf_range(-limit, limit), _rng.randf_range(-limit, limit))
 		var size := _rng.randf_range(scale_range.x, scale_range.y)
 		var turn := Basis(Vector3.UP, _rng.randf() * TAU)

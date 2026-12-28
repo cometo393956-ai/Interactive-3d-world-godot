@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/targets/target_range.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/targets/target.tscn" id="2"]
+[ext_resource type="Resource" path="res://data/targets/still.tres" id="3"]
+[ext_resource type="Resource" path="res://data/targets/moving.tres" id="4"]
+
+[node name="TargetRange" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Near" parent="." instance=ExtResource("2")]
+position = Vector3(-3, 0, 28)
+config = ExtResource("3")
+
+[node name="NearMoving" parent="." instance=ExtResource("2")]
+position = Vector3(4, 0, 32)
+config = ExtResource("4")
+
+[node name="Middle" parent="." instance=ExtResource("2")]
+position = Vector3(-1, 0, 40)
+config = ExtResource("3")
+
+[node name="MiddleMoving" parent="." instance=ExtResource("2")]
+position = Vector3(2, 0, 48)
+config = ExtResource("4")
+
+[node name="FarLeft" parent="." instance=ExtResource("2")]
+position = Vector3(-9, 0, 62)
+config = ExtResource("3")
+
+[node name="FarRight" parent="." instance=ExtResource("2")]
+position = Vector3(0, 0, 66)
+config = ExtResource("3")

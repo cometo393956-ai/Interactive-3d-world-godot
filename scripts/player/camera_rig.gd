@@ -1,16 +1,27 @@
 class_name CameraRig
 extends Node3D
 ## Third-person camera: orbits the player and moves closer when blocked.
+## While aiming it slides into Alex's eyes and becomes first person.
 
 const HIDE_BODY_DISTANCE := 0.9
 const WORLD_LAYER := 1
+const ALIGN_SPEED := 25.0
+const ALIGN_RANGE := 200.0
+# Closer than this the correction would swing the view too far.
+const ALIGN_MIN_DISTANCE := 2.0
 
 var yaw := 0.0
 var pitch := deg_to_rad(-12.0)
+## 0 in third person, 1 in first person.
+var aim_blend := 0.0
 
 var _player: Player
 var _config: PlayerConfig
 var _distance_ratio := 1.0
+var _was_aiming := false
+# Extra pitch (x) and yaw (y) on top of where the player looks.
+var _recoil := Vector2.ZERO
+var _align := Vector2.ZERO
 var _query := PhysicsShapeQueryParameters3D.new()
 
 @onready var camera: Camera3D = $Camera
@@ -30,11 +41,19 @@ func setup(player: Player) -> void:
 func _process(delta: float) -> void:
 	if _player == null:
 		return
-	var look := _player.input.take_look() * deg_to_rad(_config.mouse_sensitivity)
+	if _player.is_aiming and not _was_aiming:
+		_align_to_crosshair()
+	_was_aiming = _player.is_aiming
+	aim_blend = move_toward(aim_blend, 1.0 if _player.is_aiming else 0.0, delta / _config.aim_time)
+	_align *= exp(-ALIGN_SPEED * delta)
+	_recoil *= exp(-_player.gun.config.recoil_recovery * delta)
+
+	var sensitivity := _config.mouse_sensitivity * lerpf(1.0, _config.aim_sensitivity_scale, aim_blend)
+	var look := _player.input.take_look() * deg_to_rad(sensitivity)
 	yaw = wrapf(yaw - look.x, -PI, PI)
 	pitch = clampf(pitch - look.y, deg_to_rad(_config.min_pitch), deg_to_rad(_config.max_pitch))
 
-	var view := Basis.from_euler(Vector3(pitch, yaw, 0.0))
+	var view := view_basis()
 	var feet := _player.get_global_transform_interpolated().origin
 	var pivot := feet + Vector3.UP * _player.pivot_height()
 	var offset := view * Vector3(_config.shoulder_offset, 0.0, _config.camera_distance)
@@ -47,8 +66,41 @@ func _process(delta: float) -> void:
 		var weight := 1.0 - exp(-_config.camera_return_speed * delta)
 		_distance_ratio = lerpf(_distance_ratio, free_ratio, weight)
 
-	camera.global_transform = Transform3D(view, pivot + offset * _distance_ratio)
-	_player.set_body_visible(offset.length() * _distance_ratio > HIDE_BODY_DISTANCE)
+	var slide := smoothstep(0.0, 1.0, aim_blend)
+	var reach := _distance_ratio * (1.0 - slide)
+	camera.global_transform = Transform3D(view, pivot + offset * reach)
+	camera.fov = lerpf(_config.field_of_view, _player.gun.config.aim_field_of_view, slide)
+	_player.set_body_visible(offset.length() * reach > HIDE_BODY_DISTANCE)
+
+
+## Where the camera looks, with recoil.
+func view_basis() -> Basis:
+	return Basis.from_euler(Vector3(pitch + _align.x + _recoil.x, yaw + _align.y + _recoil.y, 0.0))
+
+
+func add_recoil(up_degrees: float, side_degrees: float) -> void:
+	_recoil += Vector2(deg_to_rad(up_degrees), deg_to_rad(side_degrees))
+
+
+## The third-person camera sits beside Alex, so its crosshair and his eyes
+## point at different spots. Turn his eyes to the spot the player chose.
+func _align_to_crosshair() -> void:
+	var eye := _player.get_global_transform_interpolated().origin + Vector3.UP * _player.pivot_height()
+	var forward := -camera.global_basis.z
+	# Start level with Alex so nothing behind him counts.
+	var from := camera.global_position + forward * maxf(forward.dot(eye - camera.global_position), 0.0)
+	var to := from + forward * ALIGN_RANGE
+	var ray := PhysicsRayQueryParameters3D.create(from, to, Gun.SHOT_MASK)
+	ray.collide_with_areas = true
+	var result := get_world_3d().direct_space_state.intersect_ray(ray)
+	var gap: Vector3 = result.get("position", to) - eye
+	if gap.length() < ALIGN_MIN_DISTANCE:
+		return
+	var new_pitch := asin(gap.normalized().y)
+	var new_yaw := atan2(-gap.x, -gap.z)
+	_align = Vector2(pitch - new_pitch, angle_difference(new_yaw, yaw))
+	pitch = new_pitch
+	yaw = new_yaw
 
 
 ## How much of the offset (0..1) the camera can travel before hitting the world.

@@ -8,6 +8,12 @@
 [ext_resource type="Resource" path="res://data/config/player.tres" id="6"]
 [ext_resource type="Script" path="res://scripts/player/keyboard_mouse_input.gd" id="7"]
 [ext_resource type="Script" path="res://scripts/player/camera_rig.gd" id="8"]
+[ext_resource type="Script" path="res://scripts/combat/gun.gd" id="9"]
+[ext_resource type="Resource" path="res://data/guns/ember_rifle.tres" id="10"]
+[ext_resource type="Script" path="res://scripts/player/view_model.gd" id="11"]
+[ext_resource type="PackedScene" path="res://scenes/effects/tracer.tscn" id="12"]
+[ext_resource type="PackedScene" path="res://scenes/effects/impact.tscn" id="13"]
+[ext_resource type="Material" path="res://assets/materials/ember_glow.tres" id="14"]
 
 [sub_resource type="CapsuleShape3D" id="shape"]
 resource_local_to_scene = true
@@ -36,6 +42,13 @@ size = Vector3(0.4, 0.5, 0.2)
 [sub_resource type="BoxMesh" id="nose"]
 material = ExtResource("2")
 size = Vector3(0.05, 0.06, 0.08)
+
+[sub_resource type="SphereMesh" id="flash"]
+material = ExtResource("14")
+radius = 0.035
+height = 0.16
+radial_segments = 8
+rings = 4
 
 [node name="Player" type="CharacterBody3D" node_paths=PackedStringArray("input")]
 collision_layer = 2
@@ -74,6 +87,14 @@ mesh = SubResource("pack")
 position = Vector3(0, 1.59, -0.18)
 mesh = SubResource("nose")
 
+[node name="Hand" type="Node3D" parent="Visual"]
+position = Vector3(0.33, 1.0, -0.2)
+rotation = Vector3(-0.35, 0.25, 0)
+
+[node name="Gun" type="Node" parent="."]
+script = ExtResource("9")
+config = ExtResource("10")
+
 [node name="CameraRig" type="Node3D" parent="."]
 physics_interpolation_mode = 2
 top_level = true
@@ -83,3 +104,21 @@ script = ExtResource("8")
 current = true
 near = 0.08
 far = 600.0
+
+[node name="ViewModel" type="Node3D" parent="CameraRig/Camera" node_paths=PackedStringArray("gun")]
+script = ExtResource("11")
+gun = NodePath("../../../Gun")
+tracer_scene = ExtResource("12")
+impact_scene = ExtResource("13")
+
+[node name="Flash" type="Node3D" parent="CameraRig/Camera/ViewModel"]
+
+[node name="Glow" type="MeshInstance3D" parent="CameraRig/Camera/ViewModel/Flash"]
+rotation = Vector3(1.5707964, 0, 0)
+cast_shadow = 0
+mesh = SubResource("flash")
+
+[node name="Light" type="OmniLight3D" parent="CameraRig/Camera/ViewModel/Flash"]
+light_color = Color(1, 0.55, 0.2, 1)
+light_energy = 3.0
+omni_range = 6.0

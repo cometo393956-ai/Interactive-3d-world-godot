@@ -11,6 +11,9 @@ func _physics_process(_delta: float) -> void:
 	move = Input.get_vector("move_left", "move_right", "move_back", "move_forward")
 	sprint = Input.is_action_pressed("sprint")
 	crouch = Input.is_action_pressed("crouch")
+	aim = Input.is_action_pressed("aim")
+	# The second check keeps clicks that are shorter than one physics tick.
+	fire = Input.is_action_pressed("fire") or Input.is_action_just_pressed("fire")
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -18,3 +21,5 @@ func _unhandled_input(event: InputEvent) -> void:
 		add_look(event.screen_relative)
 	elif event.is_action_pressed("jump"):
 		queue_jump()
+	elif event.is_action_pressed("reload"):
+		queue_reload()
