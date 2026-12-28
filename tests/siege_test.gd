@@ -28,6 +28,7 @@ func _initialize() -> void:
 
 
 func _run() -> void:
+	Settings.test_keys = true # Off in normal play; this test presses them.
 	Game.use_folder("user://test_siege_%d/" % OS.get_process_id())
 	var parts := {
 		"house": [_test_health, _test_door, _test_attack_key, _test_break_in, _test_sleep, _test_shut_in],
@@ -314,7 +315,7 @@ func _test_groups() -> void:
 	await _put(FAR)
 	await _wait(30)
 	_check("the first group sets out", _pack.attackers().size() == 5 and marching.call() == 3)
-	await _wait(int(_pack.config.group_gap * 60.0))
+	await _wait(int(_pack.config.group_gap.x * 60.0))
 	_check("the next one follows", marching.call() == 5)
 
 

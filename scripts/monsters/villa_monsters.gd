@@ -142,7 +142,7 @@ func _mark_attackers(order: Array[MonsterConfig]) -> void:
 
 func _delay_of(place: int) -> float:
 	@warning_ignore("integer_division")
-	return place / config.group_size * config.group_gap
+	return place / config.group_size * config.group_gap_on(clock.day)
 
 
 ## Behind the house, seen from the villa.

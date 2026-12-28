@@ -10,7 +10,7 @@ extends SceneTree
 
 const BALCONY := Vector3(0, 3.5, 6.4)
 const YARD := Vector3(0, 0.3, 13.0)
-const PLACES: Array[int] = [0, 1, 2, 3, 5, 4, 5]
+const PLACES: Array[int] = [0, 1, 2, 3, 5, 4, 6]
 # Something is wrong when a cave takes longer than this many seconds.
 const DEN_TIME := 420.0
 
