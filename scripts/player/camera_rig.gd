@@ -52,7 +52,7 @@ func _process(delta: float) -> void:
 
 	var is_perched := _player.is_perched()
 	var aim_speed := _config.aim_sensitivity_scale * (_config.tree_sensitivity if is_perched else 1.0)
-	var sensitivity := _config.mouse_sensitivity * lerpf(1.0, aim_speed, aim_blend)
+	var sensitivity := _config.mouse_sensitivity * Settings.mouse * lerpf(1.0, aim_speed, aim_blend)
 	var look := _player.input.take_look() * deg_to_rad(sensitivity)
 	yaw = wrapf(yaw - look.x, -PI, PI)
 	pitch = clampf(pitch - look.y, deg_to_rad(_config.tree_min_pitch if is_perched else _config.min_pitch), deg_to_rad(_config.max_pitch))

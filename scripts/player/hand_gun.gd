@@ -7,14 +7,26 @@ extends BoneAttachment3D
 
 var muzzle: Node3D
 
+var _models: Dictionary[StringName, Node3D] = {}
+
 
 func setup(gun: Gun) -> void:
-	var model: Node3D = gun.config.model.instantiate()
-	add_child(model)
-	model.transform = grip
-	muzzle = model.get_node("Muzzle")
+	_show_gun(gun.config)
+	gun.switched.connect(_show_gun)
 
 
 ## He needs both hands to climb.
 func _process(_delta: float) -> void:
 	visible = not (owner as Player).climber.is_moving()
+
+
+## Each gun's model is built once and then only shown or hidden.
+func _show_gun(config: GunConfig) -> void:
+	if not _models.has(config.id):
+		var model: Node3D = config.model.instantiate()
+		add_child(model)
+		model.transform = grip
+		_models[config.id] = model
+	for id in _models:
+		_models[id].visible = id == config.id
+	muzzle = _models[config.id].get_node("Muzzle")

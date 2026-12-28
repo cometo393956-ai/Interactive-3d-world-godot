@@ -26,6 +26,7 @@ func _run() -> void:
 	_player = main.get_node("Player")
 	_rig = _player.get_node("CameraRig")
 	_gun = _player.gun
+	_player.bag.crystals = 100000 # Ammo is limited in the game, not in this test.
 	# The game has no dummies any more, so the test brings its own.
 	_range = load("res://scenes/targets/target_range.tscn").instantiate()
 	_range.ground = main.get_node("TestGround")
@@ -156,7 +157,7 @@ func _test_damage() -> void:
 	_kills = 0
 	health.revive()
 	await _shoot(target, "HeadHurtbox")
-	_check("headshot does more", _hits[-1].headshot and is_equal_approx(_hits[-1].damage, config.damage * config.headshot_multiplier))
+	_check("headshot does more", _hits[-1].headshot and is_equal_approx(_hits[-1].damage, config.damage * config.headshot_multiplier * (config.critical_multiplier if _hits[-1].critical else 1.0)))
 	while not health.is_dead():
 		await _shoot(target, "HeadHurtbox")
 		await _wait(12)

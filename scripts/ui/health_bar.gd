@@ -19,12 +19,28 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	if health == null:
+	if not _is_ready():
 		return
-	var share := health.current / health.max_health
-	if share < value:
+	var share := _share()
+	if share < value and _flashes():
 		_flash = FLASH_TIME
 	_flash = maxf(_flash - delta, 0.0)
 	value = share
 	_fill.bg_color = color.lerp(Color.WHITE, _flash / FLASH_TIME * 0.7)
-	$Text.text = "%s   %d" % [title, ceili(health.current)] if not health.is_dead() else "%s   -" % title
+	$Text.text = _words()
+
+
+func _is_ready() -> bool:
+	return health != null
+
+
+func _share() -> float:
+	return health.current / health.max_health
+
+
+func _words() -> String:
+	return "%s   %d" % [title, ceili(health.current)] if not health.is_dead() else "%s   -" % title
+
+
+func _flashes() -> bool:
+	return true

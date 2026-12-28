@@ -5,6 +5,7 @@ extends Control
 const HIT_COLOR := Color(1, 1, 1)
 const HEADSHOT_COLOR := Color(1, 0.8, 0.2)
 const STEALTH_COLOR := Color(0.72, 0.5, 1)
+const CRITICAL_COLOR := Color(1, 0.55, 0.05)
 const KILL_COLOR := Color(1, 0.25, 0.15)
 const EMBER := Color(1, 0.62, 0.25)
 const SHADOW := Color(0.05, 0.07, 0.12, 0.85)
@@ -24,7 +25,7 @@ var _spread := 0.0
 
 func setup(for_player: Player) -> void:
 	player = for_player
-	player.gun.fired.connect(func(_end: Vector3, _normal: Vector3, _hit: bool) -> void: _spread = 1.0)
+	player.gun.shot_done.connect(func(_hit: bool) -> void: _spread = 1.0)
 	player.gun.hit_landed.connect(_on_hit)
 	player.gun.kill_landed.connect(func(_hit: Hit) -> void: _show_marker(KILL_COLOR, 1.6, KILL_TIME))
 
@@ -36,7 +37,9 @@ func _process(delta: float) -> void:
 
 
 func _on_hit(hit: Hit) -> void:
-	if hit.stealth:
+	if hit.critical or hit.weak:
+		_show_marker(CRITICAL_COLOR, 1.8, KILL_TIME)
+	elif hit.stealth:
 		_show_marker(STEALTH_COLOR, 1.3 if hit.headshot else 1.0, HEADSHOT_TIME)
 	elif hit.headshot:
 		_show_marker(HEADSHOT_COLOR, 1.3, HEADSHOT_TIME)

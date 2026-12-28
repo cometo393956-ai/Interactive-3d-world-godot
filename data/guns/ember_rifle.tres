@@ -2,16 +2,20 @@
 
 [ext_resource type="Script" path="res://scripts/config/gun_config.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/guns/ember_rifle.tscn" id="2"]
+[ext_resource type="Texture2D" path="res://assets/icons/ember_rifle.png" id="icon"]
 
 [resource]
 script = ExtResource("1")
+id = &"ember_rifle"
 display_name = "Ember Rifle"
+note = "Steady fire damage. Your first gun"
 model = ExtResource("2")
-damage = 22.0
+icon = ExtResource("icon")
+damage = 50.0
 headshot_multiplier = 2.0
 stealth_multiplier = 1.5
 max_range = 220.0
-burn_damage_per_second = 6.0
+burn_damage_per_second = 4.0
 burn_duration = 3.0
 shots_per_second = 5.0
 magazine_size = 12

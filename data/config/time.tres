@@ -9,5 +9,4 @@ start_hour = 8.0
 day_starts = 6.0
 evening_starts = 18.0
 night_starts = 20.0
-skip_key_enabled = true
 skip_hours = Vector3(8, 18, 20)

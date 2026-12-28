@@ -24,6 +24,8 @@ var _ground: TestGround
 var _pack: VillaMonsters
 var _clock: GameClock
 var _traps: Array[Flytrap]
+# These tests are about ghouls.
+var _nights: VillaConfig = preload("res://tests/ghoul_nights.gd").use()
 var _failures := 0
 var _bites := 0
 
@@ -40,6 +42,7 @@ func _run() -> void:
 	_input = PlayerInput.new()
 	_player.add_child(_input)
 	_player.input = _input
+	_player.bag.crystals = 100000
 	_rig = _player.get_node("CameraRig")
 	_ground = _main.get_node("TestGround")
 	_pack = _main.get_node("VillaMonsters")
@@ -137,6 +140,8 @@ func _test_animal(trap: Flytrap) -> void:
 
 func _test_shots(trap: Flytrap) -> void:
 	await _put(_beside(trap, 14.0))
+	# A lucky critical hit would kill it at once.
+	_player.gun.config.critical_chance = 0.0
 	_input.aim = true
 	await _wait(40)
 	_look_at(trap.get_node("HeadHurtbox").global_position)

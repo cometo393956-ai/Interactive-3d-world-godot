@@ -3,9 +3,13 @@ extends Resource
 ## Everything that makes one monster different from another. One file per
 ## monster in data/monsters/.
 
+@export var id: StringName
 @export var display_name := "Monster"
 @export var scene: PackedScene
 @export var max_health := 120.0
+## What Alex gets for killing it.
+@export var xp := 50
+@export var coins := 10
 
 @export_group("Movement")
 @export var wander_speed := 1.1
@@ -40,6 +44,18 @@ extends Resource
 ## Seconds from raising its claws to the blow: the time to dodge.
 @export var windup_time := 0.5
 @export var recover_time := 0.7
+
+@export_group("Boss")
+@export var is_boss := false
+## Damage on its weak point, compared with its body.
+@export var weak_multiplier := 3.0
+
+@export_group("Flying")
+## Metres above the ground while it travels.
+@export var fly_height := 9.0
+## Seconds it circles between two dives.
+@export var circle_time := Vector2(1.5, 3.0)
+@export var dive_speed := 11.0
 
 @export_group("When hit")
 ## Seconds a shot stops it in its tracks.

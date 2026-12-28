@@ -10,6 +10,8 @@ var _rig: CameraRig
 var _forest: Forest
 var _pack: VillaMonsters
 var _clock: GameClock
+# These tests are about ghouls.
+var _nights: VillaConfig = preload("res://tests/ghoul_nights.gd").use()
 var _failures := 0
 var _blows := 0
 
@@ -26,6 +28,7 @@ func _run() -> void:
 	_input = PlayerInput.new()
 	_player.add_child(_input)
 	_player.input = _input
+	_player.bag.crystals = 100000
 	_rig = _player.get_node("CameraRig")
 	_forest = _main.get_node("Forest")
 	_pack = _main.get_node("VillaMonsters")

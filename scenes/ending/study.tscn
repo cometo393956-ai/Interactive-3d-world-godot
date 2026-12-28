@@ -1,0 +1,283 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ending/study.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/models/study/study.gltf" id="2"]
+[ext_resource type="Script" path="res://scripts/ending/orrery.gd" id="3"]
+[ext_resource type="PackedScene" path="res://assets/models/props/ArmChair_01.gltf" id="4"]
+[ext_resource type="PackedScene" path="res://assets/models/props/GothicCabinet_01.gltf" id="5"]
+[ext_resource type="PackedScene" path="res://assets/models/props/vintage_grandfather_clock_01.gltf" id="6"]
+[ext_resource type="PackedScene" path="res://assets/models/props/lantern_chandelier_01.gltf" id="7"]
+[ext_resource type="PackedScene" path="res://assets/models/props/vintage_oil_lamp.gltf" id="8"]
+[ext_resource type="PackedScene" path="res://assets/models/props/vintage_microscope.gltf" id="9"]
+[ext_resource type="PackedScene" path="res://assets/models/props/marble_bust_01.gltf" id="10"]
+[ext_resource type="PackedScene" path="res://assets/models/props/standing_chalkboard_01.gltf" id="11"]
+[ext_resource type="PackedScene" path="res://assets/models/props/fancy_picture_frame_02.gltf" id="12"]
+[ext_resource type="PackedScene" path="res://assets/models/props/fancy_picture_frame_01.gltf" id="13"]
+[ext_resource type="Script" path="res://scripts/ending/actor.gd" id="14"]
+[ext_resource type="PackedScene" path="res://assets/models/lucy/lucy.gltf" id="15"]
+[ext_resource type="Script" path="res://scripts/ending/held.gd" id="16"]
+[ext_resource type="AnimationLibrary" path="res://assets/models/alex/more_clips.res" id="17"]
+[ext_resource type="PackedScene" path="res://assets/models/alex/alex.gltf" id="18"]
+[ext_resource type="PackedScene" path="res://assets/models/julie/julie.gltf" id="19"]
+[ext_resource type="FontFile" path="res://assets/fonts/cinzel_bold.woff2" id="20"]
+
+[sub_resource type="Environment" id="Environment_1"]
+background_mode = 1
+background_color = Color(0.02, 0.02, 0.05, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.62, 0.5, 0.55, 1)
+ambient_light_energy = 0.32
+tonemap_mode = 3
+ssao_enabled = true
+ssil_enabled = true
+glow_enabled = true
+glow_intensity = 0.6
+adjustment_enabled = true
+adjustment_saturation = 1.05
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2"]
+content_margin_left = 44
+content_margin_top = 32
+content_margin_right = 44
+content_margin_bottom = 32
+bg_color = Color(0.94, 0.9, 0.79, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.45, 0.32, 0.2, 0.8)
+shadow_color = Color(0, 0, 0, 0.5)
+shadow_size = 18
+
+[node name="Study" type="Node3D"]
+script = ExtResource("1")
+welcome = Array[String](["Miss Lucy: Ah, Alex. Back through the portal, and still in one piece.", "Miss Lucy: Seven nights. Let me see what my notes say about you."])
+farewell = "Miss Lucy: Off you go now. Somebody has been waiting outside my door all week."
+julie = Array[String](["Julie: Alex! You did it!", "Julie: Seven nights! I knew you would. I was only a little bit terrified.", "Julie: Come on. You have to tell me everything."])
+
+[node name="Environment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_1")
+
+[node name="Room" parent="." instance=ExtResource("2")]
+
+[node name="Turning" type="Node" parent="."]
+script = ExtResource("3")
+
+[node name="Things" type="Node3D" parent="."]
+
+[node name="Chair" parent="Things" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, -2)
+
+[node name="Cabinet" parent="Things" instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3.45)
+
+[node name="Clock" parent="Things" instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 0, -3.55)
+
+[node name="Chandelier" parent="Things" instance=ExtResource("7")]
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 0, 3.85, -0.6)
+
+[node name="Lamp" parent="Things" instance=ExtResource("8")]
+transform = Transform3D(0.62, 0, 0, 0, 0.62, 0, 0, 0, 0.62, 0.82, 0.8, -1.3)
+
+[node name="Microscope" parent="Things" instance=ExtResource("9")]
+transform = Transform3D(0.9079, 0, 0.6211, 0, 1.1, 0, -0.6211, 0, 0.9079, -0.62, 2.36, -3.4)
+
+[node name="BustTop" parent="Things" instance=ExtResource("10")]
+transform = Transform3D(0.9801, 0, -0.1987, 0, 1, 0, 0.1987, 0, 0.9801, 0.45, 2.36, -3.4)
+
+[node name="Board" parent="Things" instance=ExtResource("11")]
+transform = Transform3D(0.5216, 0, -1.0249, 0, 1.15, 0, 1.0249, 0, 0.5216, 3.3, 0, 1.6)
+
+[node name="PictureA" parent="Things" instance=ExtResource("12")]
+transform = Transform3D(0, 0, -1.5, 0, 1.5, 0, 1.5, 0, 0, 4.17, 2.05, 0.6)
+
+[node name="PictureB" parent="Things" instance=ExtResource("13")]
+transform = Transform3D(0, 0, -1.7, 0, 1.7, 0, 1.7, 0, 0, 4.17, 1.95, 2.6)
+
+[node name="Lights" type="Node3D" parent="."]
+
+[node name="Chandelier" type="OmniLight3D" parent="Lights"]
+position = Vector3(0, 2.75, -0.6)
+light_color = Color(1, 0.72, 0.42, 1)
+light_energy = 2.6
+omni_range = 8
+shadow_enabled = true
+light_size = 0.15
+
+[node name="Desk" type="OmniLight3D" parent="Lights"]
+position = Vector3(0.82, 1.32, -1.25)
+light_color = Color(1, 0.66, 0.32, 1)
+light_energy = 1.1
+omni_range = 3.2
+shadow_enabled = false
+
+[node name="Orrery" type="OmniLight3D" parent="Lights"]
+position = Vector3(-2.45, 1.8, -2.75)
+light_color = Color(1, 0.65, 0.3, 1)
+light_energy = 0.8
+omni_range = 2.8
+shadow_enabled = false
+
+[node name="Corner" type="OmniLight3D" parent="Lights"]
+position = Vector3(-2.6, 2.3, 1.9)
+light_color = Color(1, 0.7, 0.45, 1)
+light_energy = 1.0
+omni_range = 5
+shadow_enabled = false
+
+[node name="Moonlight" type="SpotLight3D" parent="Lights"]
+transform = Transform3D(-0.9744, -0.0954, 0.2036, 0, 0.9056, 0.4242, -0.2249, 0.4134, -0.8824, 2.4, 2.9, -4.6)
+light_color = Color(0.6, 0.6, 1, 1)
+light_energy = 3.0
+spot_range = 9
+spot_angle = 32
+shadow_enabled = true
+
+[node name="Hall0" type="OmniLight3D" parent="Lights"]
+position = Vector3(6.04, 3.3, -4.5)
+light_color = Color(1, 0.75, 0.5, 1)
+light_energy = 1.7
+omni_range = 6.5
+shadow_enabled = false
+
+[node name="Hall1" type="OmniLight3D" parent="Lights"]
+position = Vector3(6.04, 3.3, -0.5)
+light_color = Color(1, 0.75, 0.5, 1)
+light_energy = 1.7
+omni_range = 6.5
+shadow_enabled = true
+
+[node name="Hall2" type="OmniLight3D" parent="Lights"]
+position = Vector3(6.04, 3.3, 3.5)
+light_color = Color(1, 0.75, 0.5, 1)
+light_energy = 1.7
+omni_range = 6.5
+shadow_enabled = false
+
+[node name="HallWindow" type="SpotLight3D" parent="Lights"]
+transform = Transform3D(-0.2577, -0.6471, 0.7175, 0, 0.7426, 0.6697, -0.9662, 0.1726, -0.1913, 8.2, 3.2, -1.2)
+light_color = Color(0.6, 0.62, 1, 1)
+light_energy = 3
+spot_range = 8
+spot_angle = 36
+
+[node name="Lucy" parent="." instance=ExtResource("15")]
+position = Vector3(0, 0.1, -1.93)
+script = ExtResource("14")
+
+[node name="Hand" type="BoneAttachment3D" parent="Lucy"]
+script = ExtResource("16")
+
+[node name="Alex" parent="." instance=ExtResource("18")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0.55, 0, 0.35)
+script = ExtResource("14")
+spare = &"Stand"
+more_clips = ExtResource("17")
+
+[node name="Julie" parent="." instance=ExtResource("19")]
+position = Vector3(6.04, 0, 5.4)
+script = ExtResource("14")
+
+[node name="Marks" type="Node3D" parent="."]
+
+[node name="Door" type="Marker3D" parent="Marks"]
+position = Vector3(4.7, 0, -1.6)
+
+[node name="InFrontOfDoor" type="Marker3D" parent="Marks"]
+position = Vector3(3.3, 0, -1.4)
+
+[node name="HallAlex" type="Marker3D" parent="Marks"]
+position = Vector3(6.04, 0, -1.3)
+
+[node name="HallJulie" type="Marker3D" parent="Marks"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 6.04, 0, 5.2)
+
+[node name="Hug" type="Marker3D" parent="Marks"]
+position = Vector3(6.04, 0, -0.93)
+
+[node name="Views" type="Node3D" parent="."]
+
+[node name="Room" type="Marker3D" parent="Views"]
+transform = Transform3D(0.8184, 0.089, -0.5677, 0, 0.9879, 0.1548, 0.5746, -0.1267, 0.8085, -2.9, 1.9, 3.1)
+
+[node name="Desk" type="Marker3D" parent="Views"]
+transform = Transform3D(0.9052, 0.0697, -0.4192, 0, 0.9865, 0.164, 0.4249, -0.1485, 0.893, -1, 1.5, 0.55)
+
+[node name="Lucy" type="Marker3D" parent="Views"]
+transform = Transform3D(0.9332, 0.054, -0.3554, 0, 0.9886, 0.1503, 0.3594, -0.1403, 0.9226, -0.42, 1.32, -0.55)
+
+[node name="Leave" type="Marker3D" parent="Views"]
+transform = Transform3D(0.0182, 0.1084, -0.9939, 0, 0.9941, 0.1084, 0.9998, -0.002, 0.0181, -2.3, 1.65, -0.9)
+
+[node name="Hall" type="Marker3D" parent="Views"]
+transform = Transform3D(-0.9766, 0.0177, -0.2144, 0, 0.9966, 0.0825, 0.2152, 0.0805, -0.9732, 5, 1.6, -2.9)
+
+[node name="Hug" type="Marker3D" parent="Views"]
+transform = Transform3D(-0.7071, -0.1249, 0.696, 0, 0.9843, 0.1767, -0.7071, 0.1249, -0.696, 7.25, 1.55, -2.35)
+
+[node name="Camera" type="Camera3D" parent="."]
+transform = Transform3D(0.8184, 0.089, -0.5677, 0, 0.9879, 0.1548, 0.5746, -0.1267, 0.8085, -2.9, 1.9, 3.1)
+fov = 50
+current = true
+
+[node name="Screen" type="CanvasLayer" parent="."]
+
+[node name="Shade" type="ColorRect" parent="Screen"]
+anchor_right = 1
+anchor_bottom = 1
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Words" type="Label" parent="Screen"]
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 160
+offset_top = -170
+offset_right = -160
+offset_bottom = -60
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 34
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Sheet" type="PanelContainer" parent="Screen"]
+anchor_left = 1
+anchor_top = 0.5
+anchor_right = 1
+anchor_bottom = 0.5
+offset_left = -640
+offset_top = -260
+offset_right = -120
+offset_bottom = 200
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_2")
+
+[node name="Box" type="VBoxContainer" parent="Screen/Sheet"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="Screen/Sheet/Box"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.16, 0.12, 0.22, 1)
+theme_override_fonts/font = ExtResource("20")
+theme_override_font_sizes/font_size = 34
+text = "Final Exam: Alex"
+horizontal_alignment = 1
+
+[node name="Points" type="VBoxContainer" parent="Screen/Sheet/Box"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 12
+
+[node name="Total" type="Label" parent="Screen/Sheet/Box"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.1, 0.12, 1)
+theme_override_fonts/font = ExtResource("20")
+theme_override_font_sizes/font_size = 64
+text = " "
+horizontal_alignment = 1

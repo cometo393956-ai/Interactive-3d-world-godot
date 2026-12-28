@@ -1,6 +1,6 @@
 # Credits
 Every model, texture, sound and animation from others is **CC0** (public domain, no
-credit required). They are credited here anyway. No site that needs a login was used.
+credit required). Only the letters have another free licence, the Open Font License. They are credited here anyway. No site that needs a login was used.
 
 ## Characters
 From the MakeHuman community, CC0, https://static.makehumancommunity.org/assets/assetpacks.html
@@ -11,6 +11,15 @@ From the MakeHuman community, CC0, https://static.makehumancommunity.org/assets/
 - **Ghoul**: MakeHuman base body, skin `old_caucasian_male`, `teeth_base`
   (*makehuman_system_assets*); wounds of `zombie_skin` by naim_abbassi (*skins03*);
   `monk_robe` by donitz (*suits02*), torn for this project
+- **Miss Lucy**: MakeHuman base body, `ponytail01` (its tail replaced by a bun made for this project),
+  `female_elegantsuit01` (*makehuman_system_assets*); `bodysuit-2021` by MatCreator (*suits02*);
+  `halter_dress_midi`, `mj_cloth_shoes`, `light_skin_with_natural_makeup` by toigo (*dress01*, *shoes01*, *skins01*)
+- **Elira**: MakeHuman base body, `ponytail01`; `monk_robe` by donitz (*suits02*); `ankle_boots_male`,
+  `light_skin_with_natural_makeup` by toigo
+- **Julie**: MakeHuman base body, `female_elegantsuit01`; `bodysuit-2021` by MatCreator; `curled_under_bob`
+  (*hair01*), `mj_cloth_shoes`, `light_skin_female_freckles` by toigo
+- **Bats and Giant Bat**: *Vampire Bat Animated* by rubberduck, CC0,
+  https://opengameart.org/content/vampire-bat-animated
 - Leather: *Fabric Leather 02* by Rob Tuytel, Poly Haven
 
 ## Animations
@@ -50,9 +59,23 @@ From Poly Haven, CC0, https://polyhaven.com/license. Each is at `https://polyhav
 | wooden_lantern_01, wine_barrel_01, wooden_bucket_01 | James Ray Cock | porch lantern, barrels, buckets |
 | wooden_crate_02 | James Ray Cock, Jurita Burger | crates |
 | tree_stump_01 | Rob Tuytel | chopping block |
+| ArmChair_01, GothicCabinet_01, lantern_chandelier_01 | Kirill Sannikov | Miss Lucy's study |
+| fancy_picture_frame_01, fancy_picture_frame_02 | Rob Tuytel, Rico Cilliers | pictures in the study |
+| marble_bust_01 | Rico Cilliers | bust in the study |
+| standing_chalkboard_01 | ParzivalCG | chalkboard |
+| vintage_grandfather_clock_01 | Yann Kervran, James Ray Cock | clock |
+| vintage_microscope | Luis José Fernández Rodríguez | microscope |
+| vintage_oil_lamp | Monsta3D | desk lamp |
+| herringbone_parquet | Jenelle van Heerden, Sergej Majboroda | study floor |
+| dark_wood | Dario Barresi, Dimitrios Savva, Rico Cilliers | panels and desk |
+| quatrefoil_jacquard_fabric, velour_velvet | colormass, Rico Cilliers | wallpaper, curtains, shop awning |
 
-The log house, villa, fir trees, dead trees, frosted, blue, twisted and giant trees, shrubs, giant flytraps, pumpkins, footprints, fog, shaders, fire,
+The log house, villa, fir trees, dead trees, frosted, blue, twisted and giant trees, shrubs, giant flytraps, pumpkins, Elira's shop, the study's room, desk and orrery, the new parts of the other guns, item pictures, footprints, fog, shaders, fire,
 icicles and the icon were made for this project.
+
+## Letters
+- *Cinzel* by Natanael Gama, SIL Open Font License 1.1 (`assets/fonts/cinzel_license.txt`),
+  https://fonts.google.com/specimen/Cinzel
 
 ## Sounds
 - Footsteps, landing and pumpkin hits: *4 dry snow steps* by qubodup (Iwan Gabovitch), CC0,

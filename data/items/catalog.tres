@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemCatalog" format=3]
+
+[ext_resource type="Script" path="res://scripts/config/item_catalog.gd" id="1"]
+[ext_resource type="Resource" path="res://data/items/effects.tres" id="2"]
+[ext_resource type="Script" path="res://scripts/config/item_config.gd" id="3"]
+[ext_resource type="Resource" path="res://data/items/rice.tres" id="rice"]
+[ext_resource type="Resource" path="res://data/items/milk.tres" id="milk"]
+[ext_resource type="Resource" path="res://data/items/fruit.tres" id="fruit"]
+[ext_resource type="Resource" path="res://data/items/soup.tres" id="soup"]
+[ext_resource type="Resource" path="res://data/items/honey.tres" id="honey"]
+[ext_resource type="Resource" path="res://data/items/meat.tres" id="meat"]
+[ext_resource type="Resource" path="res://data/items/potion.tres" id="potion"]
+[ext_resource type="Resource" path="res://data/items/crystals.tres" id="crystals"]
+[ext_resource type="Resource" path="res://data/items/armour.tres" id="armour"]
+
+[resource]
+script = ExtResource("1")
+items = Array[ExtResource("3")]([ExtResource("rice"), ExtResource("milk"), ExtResource("fruit"), ExtResource("soup"), ExtResource("honey"), ExtResource("meat"), ExtResource("potion"), ExtResource("crystals"), ExtResource("armour")])
+effects = ExtResource("2")

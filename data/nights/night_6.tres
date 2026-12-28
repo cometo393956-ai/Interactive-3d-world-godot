@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="NightPlan" format=3]
+
+[ext_resource type="Script" path="res://scripts/config/night_plan.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/config/monster_config.gd" id="2"]
+[ext_resource type="Resource" path="res://data/monsters/ghoul.tres" id="ghoul"]
+[ext_resource type="Resource" path="res://data/monsters/bat.tres" id="bat"]
+
+[resource]
+script = ExtResource("1")
+attackers = Dictionary[ExtResource("2"), int]({ExtResource("ghoul"): 13, ExtResource("bat"): 10})

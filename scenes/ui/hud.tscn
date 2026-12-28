@@ -4,6 +4,10 @@
 [ext_resource type="Script" path="res://scripts/ui/crosshair.gd" id="2"]
 [ext_resource type="PackedScene" path="res://scenes/ui/health_bar.tscn" id="3"]
 
+[ext_resource type="Script" path="res://scripts/ui/hunger_bar.gd" id="4"]
+[ext_resource type="Script" path="res://scripts/ui/level_bar.gd" id="5"]
+[ext_resource type="Script" path="res://scripts/ui/gains.gd" id="6"]
+
 [node name="Hud" type="CanvasLayer"]
 script = ExtResource("1")
 
@@ -31,7 +35,7 @@ grow_vertical = 0
 theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
 theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 20
-text = "Milestone 6B   WASD move   Left mouse fire   Right mouse aim   R reload   E use   Q dodge   Shift sprint   Space jump   Ctrl / C crouch   Esc pause   F11 window   Testing: N attack now, T skip time"
+text = "WASD move   Mouse left fire, right aim   R reload   E use   F eat   H potion   Tab bag   1-5 guns   Q dodge   Shift run   Space jump   Ctrl crouch   Esc menu"
 
 [node name="Clock" type="Label" parent="."]
 anchor_left = 0.5
@@ -61,6 +65,53 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
 theme_override_constants/outline_size = 8
 theme_override_font_sizes/font_size = 34
 horizontal_alignment = 2
+
+[node name="Purse" type="Label" parent="."]
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -520.0
+offset_top = -150.0
+offset_right = -28.0
+offset_bottom = -116.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 0.86, 0.5, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 7
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 2
+
+[node name="Effects" type="Label" parent="."]
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -720.0
+offset_top = -184.0
+offset_right = -28.0
+offset_bottom = -154.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.6, 1, 0.75, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 7
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 2
+
+[node name="Gains" type="VBoxContainer" parent="."]
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -420.0
+offset_top = -40.0
+offset_right = -28.0
+offset_bottom = 200.0
+grow_horizontal = 0
+mouse_filter = 2
+script = ExtResource("6")
 
 [node name="Crosshair" type="Control" parent="."]
 anchor_right = 1.0
@@ -134,16 +185,27 @@ horizontal_alignment = 1
 anchor_top = 1.0
 anchor_bottom = 1.0
 offset_left = 20.0
-offset_top = -180.0
+offset_top = -256.0
 offset_right = 360.0
 offset_bottom = -64.0
 grow_vertical = 0
 mouse_filter = 2
 theme_override_constants/separation = 6
 
+[node name="Level" parent="Bars" instance=ExtResource("3")]
+layout_mode = 2
+script = ExtResource("5")
+color = Color(0.2, 0.5, 0.95, 1)
+
 [node name="Alex" parent="Bars" instance=ExtResource("3")]
 layout_mode = 2
 title = "Alex"
+
+[node name="Hunger" parent="Bars" instance=ExtResource("3")]
+layout_mode = 2
+script = ExtResource("4")
+title = "Food"
+color = Color(0.35, 0.65, 0.3, 1)
 
 [node name="House" parent="Bars" instance=ExtResource("3")]
 layout_mode = 2

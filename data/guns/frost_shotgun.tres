@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="GunConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/config/gun_config.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/guns/frost_shotgun.tscn" id="2"]
+[ext_resource type="Texture2D" path="res://assets/icons/frost_shotgun.png" id="icon"]
+
+[resource]
+script = ExtResource("1")
+id = &"frost_shotgun"
+display_name = "Frost Shotgun"
+note = "Deadly close up, and slows what it hits"
+price = 150
+pellets = 8
+pellet_spread = 3.8
+slow_scale = 0.45
+slow_seconds = 2.5
+crystals_per_shot = 2
+color = Color(0.45, 0.8, 1, 1)
+model = ExtResource("2")
+icon = ExtResource("icon")
+damage = 21.0
+headshot_multiplier = 1.5
+stealth_multiplier = 1.5
+max_range = 45.0
+burn_damage_per_second = 0.0
+burn_duration = 0.0
+shots_per_second = 1.3
+magazine_size = 6
+reload_time = 2.2
+aim_field_of_view = 60.0
+recoil_up = 4.2
+recoil_side = 1.1
+recoil_recovery = 11.0
+hip_spread = 2.0
+hip_recoil_multiplier = 1.3
+model_kick = 0.14

@@ -21,6 +21,16 @@
 [ext_resource type="Script" path="res://scripts/player/climber.gd" id="23"]
 [ext_resource type="AnimationLibrary" path="res://assets/models/alex/tree_clips.res" id="24"]
 
+[ext_resource type="Script" path="res://scripts/progress/progress.gd" id="30"]
+[ext_resource type="Script" path="res://scripts/progress/hunger.gd" id="31"]
+[ext_resource type="Script" path="res://scripts/progress/bag.gd" id="32"]
+[ext_resource type="Script" path="res://scripts/progress/effects.gd" id="33"]
+[ext_resource type="Resource" path="res://data/config/progress.tres" id="34"]
+[ext_resource type="Resource" path="res://data/items/catalog.tres" id="35"]
+[ext_resource type="Resource" path="res://data/items/effects.tres" id="36"]
+[ext_resource type="Script" path="res://scripts/config/gun_config.gd" id="37"]
+
+[ext_resource type="Resource" path="res://data/guns/frost_shotgun.tres" id="51"]
 [sub_resource type="CapsuleShape3D" id="shape"]
 resource_local_to_scene = true
 radius = 0.35
@@ -51,6 +61,24 @@ script = ExtResource("7")
 
 [node name="Health" type="Node" parent="."]
 script = ExtResource("17")
+
+[node name="Progress" type="Node" parent="."]
+script = ExtResource("30")
+config = ExtResource("34")
+
+[node name="Hunger" type="Node" parent="."]
+script = ExtResource("31")
+config = ExtResource("34")
+
+[node name="Bag" type="Node" parent="."]
+script = ExtResource("32")
+catalog = ExtResource("35")
+config = ExtResource("34")
+all_guns = Array[ExtResource("37")]([ExtResource("10"), ExtResource("51")])
+
+[node name="Effects" type="Node" parent="."]
+script = ExtResource("33")
+config = ExtResource("36")
 
 [node name="Interactor" type="Node" parent="."]
 script = ExtResource("18")

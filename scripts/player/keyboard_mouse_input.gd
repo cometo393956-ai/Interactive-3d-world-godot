@@ -2,6 +2,8 @@ class_name KeyboardMouseInput
 extends PlayerInput
 ## Fills PlayerInput from the keyboard and mouse.
 
+const GUN_KEYS := 5
+
 
 func _ready() -> void:
 	process_physics_priority = -10
@@ -27,3 +29,15 @@ func _unhandled_input(event: InputEvent) -> void:
 		queue_dodge()
 	elif event.is_action_pressed("interact"):
 		queue_interact()
+	elif event.is_action_pressed("eat"):
+		queue_food()
+	elif event.is_action_pressed("drink_potion"):
+		queue_potion()
+	elif event.is_action_pressed("gun_before"):
+		queue_gun(-1)
+	elif event.is_action_pressed("gun_after"):
+		queue_gun(-2)
+	else:
+		for i in GUN_KEYS:
+			if event.is_action_pressed("gun_%d" % (i + 1)):
+				queue_gun(i + 1)

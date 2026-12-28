@@ -4,6 +4,10 @@ extends RefCounted
 
 var damage := 0.0
 var headshot := false
+## On a boss's weak point.
+var weak := false
+## A lucky headshot that does much more.
+var critical := false
 ## The target had not noticed Alex.
 var stealth := false
 ## Monsters that see it blame Alex. False for a flytrap's bite.
@@ -15,3 +19,6 @@ var direction := Vector3.FORWARD
 var push := 0.0
 var burn_damage_per_second := 0.0
 var burn_duration := 0.0
+## Its victim moves at this share of its speed for some seconds.
+var slow_scale := 1.0
+var slow_seconds := 0.0

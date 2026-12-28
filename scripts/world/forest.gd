@@ -250,7 +250,8 @@ func _grow_shrubs() -> void:
 			if is_in_view(spot):
 				size = minf(size, 0.7)
 			if spot.length() < config.shrub_clear_radius or not _is_on_land(spot) or not _is_outside_villa(spot, 1.5) \
-					or trail_gap(spot) < config.trail_width * 0.4 or _is_on_roots(spot) or _is_by_trap(spot, TRAP_ROOM * 0.5):
+					or trail_gap(spot) < config.trail_width * 0.4 or _is_on_roots(spot) or _is_by_trap(spot, TRAP_ROOM * 0.5) \
+					or _is_clearing(spot):
 				continue
 			var plant := _draw_later(shrubs, mesh, spot, size, turn, ground.slope_at(spot))
 			bushes.append(plant)
@@ -260,7 +261,8 @@ func _grow_shrubs() -> void:
 func _may_stand(spot: Vector2) -> bool:
 	return _is_on_land(spot) and spot.length() > config.clear_radius and not is_in_view(spot) \
 			and trail_gap(spot) > config.trail_width * 0.5 and _is_outside_villa(spot, 4.0) \
-			and not ground.is_taken(spot) and not _is_in_sights(spot) and not _is_by_trap(spot, TRAP_ROOM)
+			and not ground.is_taken(spot) and not _is_in_sights(spot) and not _is_by_trap(spot, TRAP_ROOM) \
+			and not _is_clearing(spot)
 
 
 ## In front of Alex when he sits in one of the giants.
@@ -279,6 +281,10 @@ func _is_by_trap(spot: Vector2, gap: float) -> bool:
 		if place.distance_to(spot) < gap:
 			return true
 	return false
+
+
+func _is_clearing(spot: Vector2) -> bool:
+	return config.clearings.any(func(place: Vector3) -> bool: return Vector2(place.x, place.y).distance_to(spot) < place.z)
 
 
 func _is_on_roots(spot: Vector2) -> bool:

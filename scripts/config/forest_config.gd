@@ -27,6 +27,8 @@ extends Resource
 @export var shrub_clear_radius := 14.0
 ## No trees in this strip (x, z, width, depth) in front of the balcony.
 @export var open_view := Rect2(-12, 0, 22, 72)
+## Nothing grows around these spots: x, z and how far.
+@export var clearings: Array[Vector3] = []
 ## The way from the house to the villa has no trees, so Alex sees attackers
 ## come and they do not have to split up.
 @export var lane_width := 26.0

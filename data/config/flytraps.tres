@@ -4,4 +4,7 @@
 
 [resource]
 script = ExtResource("1")
+max_health = 200.0
+damage = 45.0
+prey_damage = 80.0
 places = PackedVector2Array(-52, 50.2, -37.1, 62, -78.9, 54.3, -91.4, 70, -37.6, 92.3, -48.8, 106.4, -88, 28, 21, -61, 71, 28)

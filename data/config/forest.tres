@@ -19,3 +19,4 @@ glow_light = 4.0
 twisted_trees = 12
 giants = PackedVector4Array(-60, 20, -35, 42, 36, 44, -28, 36, 4, -68, 0, -10, -76, -12, -66, 60)
 wind = Vector2(0.25, 1)
+clearings = Array[Vector3]([Vector3(17.5, 7, 6)])

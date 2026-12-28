@@ -10,6 +10,8 @@ const CHECKS := 13
 
 var _player: Player
 var _input: PlayerInput
+# These tests are about ghouls.
+var _nights: VillaConfig = preload("res://tests/ghoul_nights.gd").use()
 var _failures := 0
 var _done := 0
 

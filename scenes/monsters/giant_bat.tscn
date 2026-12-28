@@ -1,0 +1,128 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/monsters/bat.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/monsters/bat_body.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/combat/health.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/combat/hurtbox.gd" id="4"]
+[ext_resource type="Material" path="res://assets/materials/ember_glow.tres" id="9"]
+[ext_resource type="PackedScene" path="res://scenes/effects/dust.tscn" id="10"]
+[ext_resource type="PackedScene" path="res://assets/models/bat/bat.gltf" id="11"]
+
+[sub_resource type="StandardMaterial3D" id="flash"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 0.95, 0.85, 0)
+
+[sub_resource type="BoxMesh" id="spark"]
+material = ExtResource("9")
+size = Vector3(0.07, 0.07, 0.07)
+
+[sub_resource type="SphereShape3D" id="solid"]
+radius = 0.9
+
+[sub_resource type="CapsuleShape3D" id="bodyshape"]
+radius = 0.85
+height = 3.8
+
+[sub_resource type="SphereShape3D" id="headshape"]
+radius = 0.75
+
+[sub_resource type="SphereShape3D" id="weakshape"]
+radius = 0.75
+
+[sub_resource type="StandardMaterial3D" id="weakglow"]
+albedo_color = Color(1, 0.35, 0.1, 1)
+emission_enabled = true
+emission = Color(1, 0.25, 0.05, 1)
+emission_energy_multiplier = 4.0
+
+[sub_resource type="SphereMesh" id="weakmesh"]
+material = SubResource("weakglow")
+radius = 0.41250000000000003
+height = 0.8250000000000001
+radial_segments = 24
+rings = 12
+
+[node name="GiantBat" type="CharacterBody3D"]
+collision_layer = 8
+collision_mask = 1
+motion_mode = 1
+script = ExtResource("1")
+span = 4.5
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("3")
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+shape = SubResource("solid")
+
+[node name="Agent" type="NavigationAgent3D" parent="."]
+
+[node name="Body" type="Node3D" parent="." node_paths=PackedStringArray("weak_box", "weak_glow")]
+script = ExtResource("2")
+flash = SubResource("flash")
+dust_scene = ExtResource("10")
+weak_box = NodePath("WeakHurtbox")
+weak_glow = NodePath("WeakGlow")
+
+[node name="Model" parent="Body" instance=ExtResource("11")]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 0, 0.18, 0)
+
+[node name="Embers" type="CPUParticles3D" parent="Body"]
+emitting = false
+amount = 24
+lifetime = 0.6
+mesh = SubResource("spark")
+emission_shape = 1
+emission_sphere_radius = 1.1
+direction = Vector3(0, 1, 0)
+spread = 20.0
+gravity = Vector3(0, 1.5, 0)
+initial_velocity_min = 0.4
+initial_velocity_max = 1.2
+scale_amount_min = 0.3
+scale_amount_max = 2.5
+
+[node name="BodyHurtbox" type="Area3D" parent="Body" node_paths=PackedStringArray("health")]
+rotation = Vector3(1.5707964, 0, 0)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("4")
+health = NodePath("../../Health")
+
+[node name="Shape" type="CollisionShape3D" parent="Body/BodyHurtbox"]
+shape = SubResource("bodyshape")
+
+[node name="HeadHurtbox" type="Area3D" parent="Body" node_paths=PackedStringArray("health")]
+position = Vector3(0, 0.1, -2.0)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("4")
+health = NodePath("../../Health")
+is_head = true
+
+[node name="Shape" type="CollisionShape3D" parent="Body/HeadHurtbox"]
+shape = SubResource("headshape")
+
+[node name="WeakHurtbox" type="Area3D" parent="Body" node_paths=PackedStringArray("health")]
+position = Vector3(0, -0.7, -0.9)
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+script = ExtResource("4")
+health = NodePath("../../Health")
+multiplier = 3.0
+
+[node name="Shape" type="CollisionShape3D" parent="Body/WeakHurtbox"]
+shape = SubResource("weakshape")
+
+[node name="WeakGlow" type="MeshInstance3D" parent="Body"]
+position = Vector3(0, -0.7, -0.9)
+mesh = SubResource("weakmesh")
+
+[node name="Light" type="OmniLight3D" parent="Body/WeakGlow"]
+light_color = Color(1, 0.4, 0.15, 1)
+light_energy = 3.0
+omni_range = 7.0

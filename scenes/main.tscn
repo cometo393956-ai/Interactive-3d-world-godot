@@ -26,6 +26,16 @@
 [ext_resource type="Resource" path="res://data/config/flytraps.tres" id="25"]
 [ext_resource type="PackedScene" path="res://scenes/world/flytrap.tscn" id="26"]
 
+[ext_resource type="Script" path="res://scripts/game/world.gd" id="30"]
+[ext_resource type="Script" path="res://scripts/game/exam.gd" id="31"]
+[ext_resource type="Resource" path="res://data/config/exam.tres" id="32"]
+[ext_resource type="Script" path="res://scripts/game/test_keys.gd" id="33"]
+
+[ext_resource type="PackedScene" path="res://scenes/world/shop.tscn" id="40"]
+[ext_resource type="Script" path="res://scripts/ui/shop_screen.gd" id="41"]
+[ext_resource type="Resource" path="res://data/config/shop.tres" id="42"]
+[ext_resource type="Script" path="res://scripts/ui/bag_screen.gd" id="43"]
+
 [sub_resource type="ProceduralSkyMaterial" id="skymat"]
 sky_top_color = Color(0.3, 0.45, 0.68, 1)
 sky_horizon_color = Color(0.74, 0.81, 0.9, 1)
@@ -69,6 +79,7 @@ agent_max_climb = 0.3
 agent_max_slope = 48.0
 
 [node name="Main" type="Node3D"]
+script = ExtResource("30")
 
 [node name="Environment" type="WorldEnvironment" parent="."]
 environment = SubResource("env")
@@ -114,6 +125,14 @@ snowfall = NodePath("../Snowfall")
 
 [node name="House" parent="." instance=ExtResource("2")]
 
+[node name="Shop" parent="." node_paths=PackedStringArray("clock", "player", "screen", "ground") instance=ExtResource("40")]
+position = Vector3(16, 0, 5)
+rotation = Vector3(0, -1.05, 0)
+ground = NodePath("../TestGround")
+clock = NodePath("../Clock")
+player = NodePath("../Player")
+screen = NodePath("../ShopScreen")
+
 [node name="Pumpkins" parent="." node_paths=PackedStringArray("ground") instance=ExtResource("20")]
 ground = NodePath("../TestGround")
 
@@ -154,8 +173,23 @@ ground = NodePath("../TestGround")
 forest = NodePath("../Forest")
 player = NodePath("../Player")
 
-[node name="NightWatch" type="Node" parent="." node_paths=PackedStringArray("clock", "pack", "house", "player")]
+[node name="Exam" type="Node" parent="." node_paths=PackedStringArray("pack", "house", "player")]
+script = ExtResource("31")
+config = ExtResource("32")
+pack = NodePath("../VillaMonsters")
+house = NodePath("../House")
+player = NodePath("../Player")
+
+[node name="TestKeys" type="Node" parent="." node_paths=PackedStringArray("clock", "watch", "player")]
+script = ExtResource("33")
+clock = NodePath("../Clock")
+watch = NodePath("../NightWatch")
+player = NodePath("../Player")
+
+[node name="NightWatch" type="Node" parent="." node_paths=PackedStringArray("clock", "pack", "house", "player", "exam", "world")]
 script = ExtResource("17")
+exam = NodePath("../Exam")
+world = NodePath("..")
 config = ExtResource("18")
 clock = NodePath("../Clock")
 pack = NodePath("../VillaMonsters")
@@ -168,6 +202,15 @@ clock = NodePath("../Clock")
 house = NodePath("../House")
 watch = NodePath("../NightWatch")
 forest = NodePath("../Forest")
+
+[node name="BagScreen" type="CanvasLayer" parent="." node_paths=PackedStringArray("player")]
+script = ExtResource("43")
+player = NodePath("../Player")
+
+[node name="ShopScreen" type="CanvasLayer" parent="." node_paths=PackedStringArray("player")]
+script = ExtResource("41")
+player = NodePath("../Player")
+config = ExtResource("42")
 
 [node name="PauseMenu" parent="." instance=ExtResource("5")]
 

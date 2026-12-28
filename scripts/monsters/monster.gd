@@ -28,6 +28,7 @@ const STEP_AHEAD := 0.2
 # Blocked this long, it looks for another way.
 const STUCK_TIME := 2.0
 const STUCK_ARRIVE := 2.0
+const VIA_ARRIVE := 5.0
 
 var config: MonsterConfig
 var clock: GameClock
@@ -38,7 +39,9 @@ var player: Player
 var marches := false
 ## Seconds after nightfall before it sets out, so groups follow each other.
 var march_delay := 0.0
-## Multiplies its health and damage. Later nights bring stronger monsters.
+## It goes round by this place on its way to the house. INF goes straight.
+var march_via := Vector3.INF
+## Multiplies its damage. Later nights bring stronger monsters.
 var strength := 1.0
 var state := State.WANDER
 
@@ -62,6 +65,9 @@ var _stagger := 0.0
 var _stuck := 0.0
 var _night_time := 0.0
 var _goes_straight := false
+var _slow_left := 0.0
+var _slow_scale := 1.0
+var _leaves := false
 
 @onready var health: Health = $Health
 @onready var _body: MonsterBody = $Body
@@ -70,7 +76,7 @@ var _goes_straight := false
 
 func _ready() -> void:
 	_home = global_position
-	health.setup(config.max_health * strength)
+	health.setup(config.max_health)
 	health.damaged.connect(_on_damaged)
 	health.died.connect(_on_died)
 	health.burning_changed.connect(_body.show_burning)
@@ -85,6 +91,7 @@ func _physics_process(delta: float) -> void:
 	_timer += delta
 	_night_time = _night_time + delta if clock.is_night() else 0.0
 	_stagger = maxf(_stagger - delta, 0.0)
+	_slow_left -= delta
 	_repath_left -= delta
 	_look_left -= delta
 	if _look_left <= 0.0:
@@ -102,6 +109,7 @@ func _physics_process(delta: float) -> void:
 		State.MARCH: _march()
 		State.TREE: _besiege_tree()
 
+	_speed *= speed_scale()
 	var wish := Vector3.ZERO
 	# The path ends a little early, so the last bit is walked straight.
 	_goes_straight = _speed > 0.0 and _agent.is_navigation_finished()
@@ -119,7 +127,19 @@ func _physics_process(delta: float) -> void:
 ## A new day: wounds are healed and it may have grown stronger.
 func rest(new_strength: float) -> void:
 	strength = new_strength
-	health.setup(config.max_health * strength)
+	health.setup(config.max_health)
+
+
+## Where it appears for a place on the ground.
+func starting_place(on_ground: Vector3) -> Vector3:
+	return on_ground
+
+
+## It goes home and is not seen again.
+func leave_for_good() -> void:
+	_leaves = true
+	if state != State.DEAD:
+		_enter(State.RETURN)
 
 
 ## Puts it somewhere else at once and sends it to the house.
@@ -156,6 +176,11 @@ func alert() -> void:
 	_enter(State.ALERT)
 
 
+## Below 1 while something slows it down.
+func speed_scale() -> float:
+	return _slow_scale if _slow_left > 0.0 else 1.0
+
+
 func is_going_home() -> bool:
 	return state == State.RETURN
 
@@ -170,6 +195,10 @@ func is_attacking_house() -> bool:
 
 func is_attacking_tree() -> bool:
 	return state == State.ATTACK and _prey == Prey.TREE
+
+
+func _exit_tree() -> void:
+	house.release_spot(self)
 
 
 func _enter(next: State) -> void:
@@ -335,9 +364,11 @@ func _besiege_tree() -> void:
 
 
 func _return_home() -> void:
-	if _night_calls():
+	if not _leaves and _night_calls():
 		return
-	if _arrived(_home):
+	if _arrived(_home) and _leaves:
+		queue_free()
+	elif _arrived(_home):
 		_enter(State.WANDER)
 	else:
 		_go(_home, config.march_speed)
@@ -348,6 +379,12 @@ func _march() -> void:
 		_enter(State.RETURN)
 	elif _sees_player:
 		_enter(State.ALERT)
+	elif march_via != Vector3.INF:
+		if _arrived(march_via, VIA_ARRIVE):
+			march_via = Vector3.INF
+			_claim_spot()
+		else:
+			_go(march_via, config.march_speed)
 	elif _stuck > STUCK_TIME and not _arrived(_spot.global_position, ARRIVE_AT_WALL):
 		# Others are in the way. It tries another place, unless there is an
 		# open door to press through.
@@ -436,6 +473,10 @@ func _climb_step(ahead: Vector3) -> void:
 
 func _on_damaged(hit: Hit) -> void:
 	_stagger = config.stagger_time
+	if hit.slow_seconds > 0.0:
+		_slow_left = hit.slow_seconds
+		_slow_scale = hit.slow_scale
+		_body.show_cold(hit.slow_seconds)
 	_body.react(hit)
 	if hit.from_alex:
 		alarmed.emit(self)

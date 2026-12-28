@@ -6,6 +6,8 @@ extends CharacterBody3D
 ## A monster's blow landed.
 signal was_hit(hit: Hit)
 signal died
+## He pressed the key for food or a potion, but there is a reason not to.
+signal quick_use_failed(reason: String)
 
 const FALL_LIMIT := -50.0
 # Closer than this, the point ahead gives no useful direction.
@@ -38,6 +40,10 @@ var _unhurt := 0.0
 @onready var health: Health = $Health
 @onready var interactor: Interactor = $Interactor
 @onready var climber: Climber = $Climber
+@onready var progress: Progress = $Progress
+@onready var hunger: Hunger = $Hunger
+@onready var bag: Bag = $Bag
+@onready var effects: Effects = $Effects
 @onready var _collision: CollisionShape3D = $Collision
 @onready var _visual: Node3D = $Visual
 @onready var _camera_rig: CameraRig = $CameraRig
@@ -56,11 +62,12 @@ func _ready() -> void:
 	$Visual/Alex.setup(self)
 	health.setup(config.max_health)
 	health.died.connect(func(_hit: Hit) -> void: _die())
-	gun.fired.connect(_on_gun_fired)
+	gun.shot_done.connect(func(_hit: bool) -> void: _on_gun_fired(Vector3.ZERO, Vector3.UP, false))
 
 
 func _physics_process(delta: float) -> void:
 	_recover(delta)
+	_use_quick_keys()
 	is_aiming = input.aim and not climber.is_moving()
 	_hip_left = maxf(_hip_left - delta, 0.0)
 	is_hip_firing = not is_aiming and not climber.is_moving() and (gun.wants_to_fire() or _hip_left > 0.0)
@@ -111,6 +118,8 @@ func take_hit(hit: Hit) -> void:
 	if is_dead():
 		return
 	_unhurt = 0.0
+	if bag.has_armour:
+		hit.damage *= 1.0 - progress.config.armour_share
 	velocity += hit.direction * hit.push
 	health.apply_hit(hit)
 	_camera_rig.add_recoil(HIT_JOLT, randf_range(-HIT_JOLT, HIT_JOLT))
@@ -185,8 +194,39 @@ func set_body_visible(value: bool) -> void:
 	_visual.visible = value
 
 
+## How much stronger his shots are: his level and what he ate.
+func damage_scale() -> float:
+	return progress.damage_scale() * effects.damage_scale()
+
+
+## Tells everyone who listens that he has another most health now.
+func reset_health() -> void:
+	health.setup(progress.max_health())
+
+
+## The start of a day he has saved.
+func wake_up_at(place: Vector3) -> void:
+	reset_health()
+	global_position = place + Vector3.UP * 0.1
+	velocity = Vector3.ZERO
+	reset_physics_interpolation()
+
+
+func _use_quick_keys() -> void:
+	if input.take_food():
+		var food := bag.next_food()
+		if food != null:
+			bag.use(food.id)
+		else:
+			quick_use_failed.emit("You are full" if hunger.fullness >= Bag.FULL else "You have nothing to eat")
+	if input.take_potion() and not bag.use(&"potion"):
+		quick_use_failed.emit("You are healthy" if bag.count(&"potion") > 0 else "You have no healing potion")
+
+
 func _recover(delta: float) -> void:
 	_unhurt += delta
+	if hunger.is_empty():
+		return
 	if _unhurt > config.recovery_delay:
 		health.heal(config.recovery_speed * delta)
 
@@ -236,7 +276,7 @@ func _current_speed() -> float:
 		return config.aim_speed
 	if is_hip_firing:
 		return config.walk_speed
-	return config.sprint_speed if input.sprint else config.walk_speed
+	return (config.sprint_speed if input.sprint else config.walk_speed) * effects.speed_scale()
 
 
 func _turn_to(yaw: float, speed: float, delta: float) -> void:

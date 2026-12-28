@@ -12,6 +12,8 @@ var _villa: Villa
 var _gate: VillaGate
 var _house: House
 var _pack: VillaMonsters
+# These tests are about ghouls.
+var _nights: VillaConfig = preload("res://tests/ghoul_nights.gd").use()
 var _failures := 0
 var _blows := 0
 var _knocks := 0
@@ -34,6 +36,7 @@ func _run() -> void:
 	_input = PlayerInput.new()
 	_player.add_child(_input)
 	_player.input = _input
+	_player.bag.crystals = 100000
 	_player.was_hit.connect(func(_hit: Hit) -> void: _blows += 1)
 	_house.struck.connect(func(_damage: float, _at: Vector3) -> void: _knocks += 1)
 	# Nobody and nothing may die of the blows counted here.

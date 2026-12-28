@@ -1,5 +1,5 @@
 extends CanvasLayer
-## FPS counter, clock, health bars, night news, prompts, hit flash, control
+## FPS counter, clock, bars, coins, night news, prompts, hit flash, control
 ## hints, ammo and crosshair.
 
 const UPDATE_INTERVAL := 0.25
@@ -22,6 +22,8 @@ var _alarm_left := 0.0
 
 @onready var _fps: Label = $Fps
 @onready var _ammo: Label = $Ammo
+@onready var _purse: Label = $Purse
+@onready var _effects: Label = $Effects
 @onready var _clock: Label = $Clock
 @onready var _status: Label = $Status
 @onready var _news: Label = $News
@@ -35,8 +37,16 @@ func _ready() -> void:
 	$Crosshair.setup(player)
 	player.gun.ammo_changed.connect(_show_ammo)
 	player.gun.reload_started.connect(func() -> void: _ammo.text = "Reloading")
+	player.gun.ran_dry.connect(func() -> void: _show_alarm_text("No crystals left. Elira sells more by day"))
+	player.gun.switched.connect(func(_gun: GunConfig) -> void: _show_ammo(player.gun.ammo))
+	player.bag.changed.connect(func() -> void: _show_ammo(player.gun.ammo))
+	player.progress.levelled_up.connect(_show_level)
+	player.quick_use_failed.connect(_show_alarm_text)
 	_show_ammo(player.gun.ammo)
 	player.was_hit.connect(_show_hurt)
+	$Gains.setup(player)
+	$Bars/Level.player = player
+	$Bars/Hunger.player = player
 	$Bars/Alex.health = player.health
 	$Bars/House.health = house.health
 	$Bars/Door.health = house.door.health
@@ -49,7 +59,18 @@ func _ready() -> void:
 
 
 func _show_ammo(ammo: int) -> void:
-	_ammo.text = "%s   %d / %d" % [player.gun.config.display_name, ammo, player.gun.config.magazine_size]
+	if not player.gun.is_reloading():
+		_ammo.text = "%s   %d / %d" % [player.gun.config.display_name, ammo, player.gun.magazine_size()]
+
+
+func _show_level(level: int) -> void:
+	_show_news("Level %d!   +%d health, +%d%% gun damage" % [level, roundi(player.progress.config.health_per_level),
+			roundi(player.progress.config.damage_per_level * 100.0)])
+
+
+func _show_alarm_text(text: String) -> void:
+	_alarm.text = text
+	_alarm_left = ALARM_TIME
 
 
 func _show_hurt(_hit: Hit) -> void:
@@ -85,6 +106,8 @@ func _show_sleep() -> void:
 func _process(delta: float) -> void:
 	_clock.text = clock.clock_text()
 	_status.text = watch.status_text()
+	_purse.text = "%d coins    %d crystals%s" % [player.progress.coins, player.bag.crystals, "    armour" if player.bag.has_armour else ""]
+	_effects.text = player.effects.text()
 	_news_left = maxf(_news_left - delta, 0.0)
 	_news.modulate.a = minf(_news_left / FADE_TIME, 1.0)
 	_alarm_left = maxf(_alarm_left - delta, 0.0)

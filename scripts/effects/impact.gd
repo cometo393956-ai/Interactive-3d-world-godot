@@ -15,3 +15,9 @@ func burst(at: Vector3, normal: Vector3) -> void:
 	create_tween().tween_property(_light, "light_energy", 0.0, LIGHT_TIME)
 	await _sparks.finished
 	queue_free()
+
+
+## Another colour than the embers it has by itself.
+func tint(color: Color, look: Material) -> void:
+	_light.light_color = color
+	_sparks.material_override = look

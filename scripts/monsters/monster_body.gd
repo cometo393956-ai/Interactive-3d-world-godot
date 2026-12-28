@@ -32,6 +32,8 @@ var _swing_time := INF
 var _swings_left := false
 var _eyes := 0
 var _flash: StandardMaterial3D
+var _cold: Tween
+var _frost: CPUParticles3D
 
 @onready var _skeleton: Skeleton3D = $Model.find_child("Skeleton3D")
 @onready var _mesh: MeshInstance3D = _skeleton.find_children("*", "MeshInstance3D", true, false)[0]
@@ -47,6 +49,7 @@ func _ready() -> void:
 	for i in _mesh.mesh.get_surface_count():
 		if _mesh.mesh.surface_get_material(i).resource_name == eye_material:
 			_eyes = i
+	_make_frost()
 	_build()
 
 
@@ -85,6 +88,10 @@ func swing(time: float, _windup: float, length: float) -> void:
 
 func react(hit: Hit) -> void:
 	_play(&"HeadHurt" if hit.headshot else &"Hurt")
+	_blink()
+
+
+func _blink() -> void:
 	_mesh.material_overlay = _flash
 	_flash.albedo_color.a = FLASH_ALPHA
 	var tween := create_tween()
@@ -92,11 +99,20 @@ func react(hit: Hit) -> void:
 	tween.tween_callback(func() -> void: _mesh.material_overlay = null)
 
 
+## Frost lies on it for so many seconds.
+func show_cold(seconds: float) -> void:
+	if _cold != null:
+		_cold.kill()
+	_frost.emitting = true
+	_cold = create_tween()
+	_cold.tween_callback(func() -> void: _frost.emitting = false).set_delay(seconds)
+
+
 func fall(hit: Hit) -> void:
 	for hurtbox: Hurtbox in [_chest_box, _head_box]:
 		hurtbox.set_deferred("collision_layer", 0)
 	_mesh.set_surface_override_material(_eyes, dead_eyes)
-	var from_front := (global_basis.inverse() * hit.direction).z > 0.0
+	var from_front := hit != null and (global_basis.inverse() * hit.direction).z > 0.0
 	var is_thrown := from_front and randf() < THROWN_CHANCE
 	_tree.set("parameters/Life/transition_request", "thrown" if is_thrown else "dead")
 
@@ -138,6 +154,19 @@ func _build() -> void:
 	_tree = clips.start(&"Life")
 	_tree.set("parameters/Life/transition_request", "alive")
 	_tree.set("parameters/Side/transition_request", "right")
+
+
+## Like the embers of a burn, but pale blue.
+func _make_frost() -> void:
+	_frost = _embers.duplicate()
+	var look := StandardMaterial3D.new()
+	look.albedo_color = Color(0.7, 0.9, 1.0)
+	look.emission_enabled = true
+	look.emission = Color(0.35, 0.7, 1.0)
+	look.emission_energy_multiplier = 1.4
+	_frost.material_override = look
+	_frost.gravity = Vector3(0, -1.0, 0)
+	add_child(_frost)
 
 
 func _play(shot: StringName) -> void:
