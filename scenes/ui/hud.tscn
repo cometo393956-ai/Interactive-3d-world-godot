@@ -24,7 +24,20 @@ grow_vertical = 0
 theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
 theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 20
-text = "Snowbound - Milestone 2      WASD move   Left mouse fire   Hold right mouse to aim   R reload   Shift sprint   Space jump   Ctrl / C crouch   F11 window   Esc pause"
+text = "Snowbound - Milestone 4      WASD move   Left mouse fire   Hold right mouse to aim   R reload   Shift sprint   Space jump   Ctrl / C crouch   T skip time (test)   F11 window   Esc pause"
+
+[node name="Clock" type="Label" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -260.0
+offset_top = 14.0
+offset_right = 260.0
+offset_bottom = 52.0
+grow_horizontal = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 28
+horizontal_alignment = 1
 
 [node name="Ammo" type="Label" parent="."]
 anchor_left = 1.0

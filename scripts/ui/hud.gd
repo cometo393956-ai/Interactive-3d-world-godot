@@ -1,15 +1,17 @@
 extends CanvasLayer
-## FPS counter, control hints, ammo and crosshair.
+## FPS counter, clock, control hints, ammo and crosshair.
 
 const UPDATE_INTERVAL := 0.25
 
 @export var player: Player
+@export var clock: GameClock
 
 var _elapsed := 0.0
 var _frames := 0
 
 @onready var _fps: Label = $Fps
 @onready var _ammo: Label = $Ammo
+@onready var _clock: Label = $Clock
 
 
 func _ready() -> void:
@@ -24,6 +26,7 @@ func _show_ammo(ammo: int) -> void:
 
 
 func _process(delta: float) -> void:
+	_clock.text = clock.clock_text()
 	_elapsed += delta
 	_frames += 1
 	if _elapsed < UPDATE_INTERVAL:

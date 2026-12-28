@@ -1,0 +1,68 @@
+class_name DayNight
+extends Node3D
+## Moves the sun and moon and colours the sky, fog and windows by the clock.
+
+# The sky itself changes slowly, so it is not redrawn every frame.
+const SKY_INTERVAL := 0.25
+const SUN_YAW := 0.7
+const MIN_LIGHT := 0.001
+
+@export var config: SkyConfig
+@export var clock: GameClock
+@export var environment: WorldEnvironment
+@export var snowfall: Snowfall
+@export var window_glass: StandardMaterial3D
+
+var _sky_left := 0.0
+
+@onready var _sun: DirectionalLight3D = $Sun
+@onready var _moon: DirectionalLight3D = $Moon
+@onready var _air: Environment = environment.environment
+@onready var _sky: ProceduralSkyMaterial = _air.sky.sky_material
+
+
+func _ready() -> void:
+	clock.phase_changed.connect(func(_phase: GameClock.Phase) -> void: _sky_left = 0.0)
+
+
+func _process(delta: float) -> void:
+	_place_lights()
+	_sky_left -= delta
+	if _sky_left <= 0.0:
+		_sky_left = SKY_INTERVAL
+		_colour_air()
+
+
+func _place_lights() -> void:
+	var hour := clock.hour
+	var day_length := config.sunset - config.sunrise
+	var sun_way := (hour - config.sunrise) / day_length
+	var moon_way := fposmod(hour - config.sunset, 24.0) / (24.0 - day_length)
+	_place(_sun, sun_way, config.sun_height, config.sun_energy.sample(hour))
+	_place(_moon, moon_way, config.moon_height, config.moon_energy.sample(hour))
+	_sun.light_color = config.sun_color.sample(hour / 24.0)
+
+
+## way: 0 rising, 0.5 highest, 1 setting.
+func _place(light: DirectionalLight3D, way: float, height: float, energy: float) -> void:
+	light.visible = energy > MIN_LIGHT and way > 0.0 and way < 1.0
+	if not light.visible:
+		return
+	light.light_energy = energy
+	light.rotation = Vector3(-deg_to_rad(height) * sin(way * PI), SUN_YAW + (way - 0.5) * PI * 0.8, 0.0)
+
+
+func _colour_air() -> void:
+	var hour := clock.hour
+	var top := config.sky_top.sample(hour / 24.0)
+	var horizon := config.sky_horizon.sample(hour / 24.0)
+	_sky.sky_top_color = top
+	_sky.sky_horizon_color = horizon
+	_sky.ground_horizon_color = horizon
+	_sky.ground_bottom_color = horizon.lerp(top, 0.4)
+	_air.ambient_light_energy = config.ambient_energy.sample(hour)
+	_air.fog_light_color = horizon
+	_air.fog_density = config.haze_density.sample(hour)
+	_air.volumetric_fog_density = config.fog_density.sample(hour)
+	window_glass.emission_energy_multiplier = config.window_glow.sample(hour)
+	snowfall.amount_ratio = config.snowfall.sample(hour)

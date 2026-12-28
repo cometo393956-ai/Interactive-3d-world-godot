@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="TimeConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/config/time_config.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+real_minutes_per_day = 30.0
+start_hour = 8.0
+day_starts = 6.0
+evening_starts = 18.0
+night_starts = 20.0
+skip_key_enabled = true
+skip_hours = Vector3(8, 18, 20)
