@@ -13,3 +13,8 @@ func setup(gun: Gun) -> void:
 	add_child(model)
 	model.transform = grip
 	muzzle = model.get_node("Muzzle")
+
+
+## He needs both hands to climb.
+func _process(_delta: float) -> void:
+	visible = not (owner as Player).climber.is_moving()

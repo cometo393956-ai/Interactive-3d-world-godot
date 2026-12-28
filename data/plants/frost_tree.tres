@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="PlantConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/config/plant_config.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/models/forest/frost_trees.gltf" id="2"]
+[ext_resource type="PackedScene" path="res://assets/models/forest/frost_trees_far.gltf" id="3"]
+
+[resource]
+script = ExtResource("1")
+models = ExtResource("2")
+far_models = ExtResource("3")
+sizes = Vector2(0.55, 1.35)
+near_until = 62.0
+trunk_radius = 0.24
+crown_from = 2.2
+crown_to = 8.5
+crown_radius = 2.7

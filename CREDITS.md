@@ -37,8 +37,10 @@ From Poly Haven, CC0, https://polyhaven.com/license. Each is at `https://polyhav
 | large_iron_gate | Josh Dean | villa gate |
 | large_castle_door | Tina | villa door |
 | gothic_statue | Benny Weimer | statue in the villa's yard |
-| bark_willow | Dario Barresi, Dimitrios Savva | dead trees, pumpkin stems |
-| wild_rooibos_bush | James Ray Cock, Jenelle van Heerden | snowy bushes |
+| bark_willow | Dario Barresi, Dimitrios Savva | dead, twisted, frosted and giant trees, pumpkin stems |
+| searsia_lucida | James Ray Cock, Jenelle van Heerden | leaves of the frosted, blue and giant trees and shrubs |
+| searsia_burchellii | James Ray Cock, Jenelle van Heerden | leaves of the giant trees and shrubs |
+| othonna_cerarioides | James Ray Cock, Jenelle van Heerden | leaves of the blue trees and shrubs |
 | dirty_carpet | Rohit Seervi | rug |
 | GothicBed_01, ClassicNightstand_01 | Kirill Sannikov | bedroom |
 | wooden_table_02 | Serhii Khromov | table |
@@ -49,12 +51,18 @@ From Poly Haven, CC0, https://polyhaven.com/license. Each is at `https://polyhav
 | wooden_crate_02 | James Ray Cock, Jurita Burger | crates |
 | tree_stump_01 | Rob Tuytel | chopping block |
 
-The log house, villa, fir trees, dead trees, pumpkins, footprints, fog, shaders, fire,
+The log house, villa, fir trees, dead trees, frosted, blue, twisted and giant trees, shrubs, giant flytraps, pumpkins, footprints, fog, shaders, fire,
 icicles and the icon were made for this project.
 
 ## Sounds
 - Footsteps, landing and pumpkin hits: *4 dry snow steps* by qubodup (Iwan Gabovitch), CC0,
   https://opengameart.org/content/4-dry-snow-steps, made softer and mixed for this project
+- Creaking trees: *Tree Creaking* by AntumDeluge, from a recording by Department64, CC0,
+  https://opengameart.org/content/tree-creaking, cut and slowed for this project
+- Giant flytraps: *80 CC0 creature SFX* and *80 CC0 creture SFX #2* by rubberduck, CC0,
+  https://opengameart.org/content/80-cc0-creature-sfx and
+  https://opengameart.org/content/80-cc0-creture-sfx-2, slowed and mixed for this project
+- Blows on a tree: made for this project, like Alex's climbing and sitting clips
 
 ## Tools
 - Godot Engine 4.8, MIT licence, https://godotengine.org/license

@@ -124,6 +124,26 @@ Marks targets, passes ammo, casts slowing spells. Clever, warm, teasing.
 - Say clearly what failed or what you could not test
 - Keep PROGRESS.md updated in under 40 lines, including build steps
 
+## Milestone 6B: living forest (built in this order)
+1. Richer fantasy vegetation
+   - More trees and bushes in natural groups with open paths between them.
+     The view from the balcony to the villa stays clear
+   - Trunks and branches sway in the wind, more in heavy snow. Bushes shake
+     when Alex or a monster pushes through. Snow sometimes falls from
+     branches, and shooting a tree shakes snow loose
+   - A few rare trees with glowing blue leaves and drifting lights at night.
+     Near the villa, twisted trees that creak, move and glow faintly purple
+2. Climbable trees: a few very large trees away from the house
+   - "Climb" when close, "Climb down" to leave. Alex sits on a strong branch,
+     looks around and snipes with less sway. That branch never moves his aim
+   - Monsters gather below and hit the tree; enough hits knock him down
+3. Giant flytraps, 2 to 3 m tall, mostly near the villa
+   - They sit still, open as a warning when Alex comes near, and bite if he
+     comes too close. They can be shot and killed
+   - They also bite ghouls and animals that come too close
+Performance: wind in shaders, repeated plants drawn together, simpler models
+far away, 60 FPS. Monsters must never get stuck on plants.
+
 ## Milestones
 1. Godot project, Windows export working, player movement, camera,
    snowy test ground, simple house, FPS counter
@@ -133,6 +153,7 @@ Marks targets, passes ammo, casts slowing spells. Clever, warm, teasing.
 5. Night attack, house health, balcony, win/lose
    <- STOP: first playable version, check that it is fun
 6. Real models and animations for Alex, one monster and the house
+6B. Living forest: richer plants, climbable trees, giant flytraps (see below)
 7. Inventory, coins, shards, stats
 8. Lucy: opening scene, basement, meals, balcony help; talking bird
 9. Hunting and the elf shop

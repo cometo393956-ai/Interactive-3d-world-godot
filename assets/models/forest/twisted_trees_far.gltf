@@ -1,0 +1,307 @@
+{
+ "asset": {
+  "version": "2.0",
+  "generator": "Snowbound plant builder"
+ },
+ "scene": 0,
+ "scenes": [
+  {
+   "nodes": [
+    0,
+    1,
+    2
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "name": "TwistedA",
+   "mesh": 0
+  },
+  {
+   "name": "TwistedB",
+   "mesh": 1
+  },
+  {
+   "name": "TwistedC",
+   "mesh": 2
+  }
+ ],
+ "meshes": [
+  {
+   "name": "TwistedA",
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 0,
+      "NORMAL": 1,
+      "TEXCOORD_0": 2,
+      "COLOR_0": 3
+     },
+     "indices": 4,
+     "material": 0
+    }
+   ]
+  },
+  {
+   "name": "TwistedB",
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 5,
+      "NORMAL": 6,
+      "TEXCOORD_0": 7,
+      "COLOR_0": 8
+     },
+     "indices": 9,
+     "material": 0
+    }
+   ]
+  },
+  {
+   "name": "TwistedC",
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 10,
+      "NORMAL": 11,
+      "TEXCOORD_0": 12,
+      "COLOR_0": 13
+     },
+     "indices": 14,
+     "material": 0
+    }
+   ]
+  }
+ ],
+ "materials": [
+  {
+   "name": "wrung_bark",
+   "doubleSided": true,
+   "pbrMetallicRoughness": {
+    "metallicFactor": 0,
+    "roughnessFactor": 0.8
+   }
+  }
+ ],
+ "accessors": [
+  {
+   "bufferView": 0,
+   "componentType": 5126,
+   "count": 760,
+   "type": "VEC3",
+   "min": [
+    -2.4845378398895264,
+    -0.6355159282684326,
+    -3.037689208984375
+   ],
+   "max": [
+    3.166268825531006,
+    5.976548194885254,
+    4.023409843444824
+   ]
+  },
+  {
+   "bufferView": 1,
+   "componentType": 5126,
+   "count": 760,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 2,
+   "componentType": 5126,
+   "count": 760,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 3,
+   "componentType": 5126,
+   "count": 760,
+   "type": "VEC4"
+  },
+  {
+   "bufferView": 4,
+   "componentType": 5125,
+   "count": 2640,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 5,
+   "componentType": 5126,
+   "count": 760,
+   "type": "VEC3",
+   "min": [
+    -2.556905508041382,
+    -0.6713406443595886,
+    -2.562573194503784
+   ],
+   "max": [
+    2.160045623779297,
+    4.946855068206787,
+    2.1265711784362793
+   ]
+  },
+  {
+   "bufferView": 6,
+   "componentType": 5126,
+   "count": 760,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 7,
+   "componentType": 5126,
+   "count": 760,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 8,
+   "componentType": 5126,
+   "count": 760,
+   "type": "VEC4"
+  },
+  {
+   "bufferView": 9,
+   "componentType": 5125,
+   "count": 2640,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 10,
+   "componentType": 5126,
+   "count": 760,
+   "type": "VEC3",
+   "min": [
+    -3.536634683609009,
+    -0.6021221280097961,
+    -2.481133222579956
+   ],
+   "max": [
+    4.708223819732666,
+    7.433659076690674,
+    2.9510719776153564
+   ]
+  },
+  {
+   "bufferView": 11,
+   "componentType": 5126,
+   "count": 760,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 12,
+   "componentType": 5126,
+   "count": 760,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 13,
+   "componentType": 5126,
+   "count": 760,
+   "type": "VEC4"
+  },
+  {
+   "bufferView": 14,
+   "componentType": 5125,
+   "count": 2640,
+   "type": "SCALAR"
+  }
+ ],
+ "bufferViews": [
+  {
+   "buffer": 0,
+   "byteOffset": 0,
+   "byteLength": 9120,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 9120,
+   "byteLength": 9120,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 18240,
+   "byteLength": 6080,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 24320,
+   "byteLength": 12160,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 36480,
+   "byteLength": 10560,
+   "target": 34963
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 47040,
+   "byteLength": 9120,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 56160,
+   "byteLength": 9120,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 65280,
+   "byteLength": 6080,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 71360,
+   "byteLength": 12160,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 83520,
+   "byteLength": 10560,
+   "target": 34963
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 94080,
+   "byteLength": 9120,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 103200,
+   "byteLength": 9120,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 112320,
+   "byteLength": 6080,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 118400,
+   "byteLength": 12160,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 130560,
+   "byteLength": 10560,
+   "target": 34963
+  }
+ ],
+ "buffers": [
+  {
+   "uri": "twisted_trees_far.bin",
+   "byteLength": 141120
+  }
+ ]
+}

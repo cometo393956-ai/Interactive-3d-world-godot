@@ -18,6 +18,8 @@
 [ext_resource type="Script" path="res://scripts/player/alex_body.gd" id="20"]
 [ext_resource type="PackedScene" path="res://assets/models/alex/alex_arms.gltf" id="21"]
 [ext_resource type="PackedScene" path="res://scenes/player/snow_steps.tscn" id="22"]
+[ext_resource type="Script" path="res://scripts/player/climber.gd" id="23"]
+[ext_resource type="AnimationLibrary" path="res://assets/models/alex/tree_clips.res" id="24"]
 
 [sub_resource type="CapsuleShape3D" id="shape"]
 resource_local_to_scene = true
@@ -53,11 +55,15 @@ script = ExtResource("17")
 [node name="Interactor" type="Node" parent="."]
 script = ExtResource("18")
 
+[node name="Climber" type="Node" parent="."]
+script = ExtResource("23")
+
 [node name="Visual" type="Node3D" parent="."]
 
 [node name="Alex" parent="Visual" instance=ExtResource("19")]
 rotation = Vector3(0, 3.1415927, 0)
 script = ExtResource("20")
+tree_clips = ExtResource("24")
 
 [node name="Hand" type="BoneAttachment3D" parent="Visual"]
 bone_name = "hand_r"

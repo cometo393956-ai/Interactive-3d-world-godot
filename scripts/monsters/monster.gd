@@ -3,13 +3,15 @@ extends CharacterBody3D
 ## A villa monster's mind and movement. By day it wanders the grounds and
 ## fights only when shot, and never leaves them. By night it attacks Alex on
 ## sight, anywhere, and marchers go and beat on the house. Once its door is
-## open or broken they come in after him.
+## open or broken they come in after him. If he sits in a tree, they gather
+## round it and beat on the trunk.
 
 signal alarmed(monster: Monster)
 signal died
 signal state_changed(state: State)
 
-enum State { WANDER, ALERT, CHASE, ATTACK, RETURN, MARCH, DEAD }
+enum State { WANDER, ALERT, CHASE, ATTACK, RETURN, MARCH, TREE, DEAD }
+enum Prey { ALEX, HOUSE, TREE }
 
 const WORLD_MASK := 1
 const GRAVITY := 20.0
@@ -46,7 +48,10 @@ var _speed := 0.0
 # Where it turns while it stands still. Zero keeps the current facing.
 var _face := Vector3.ZERO
 var _spot: Marker3D
-var _hits_house := false
+var _prey := Prey.ALEX
+var _tree: ClimbTree
+# Its place round that tree.
+var _place := 0
 var _has_struck := false
 var _sees_player := false
 var _timer := 0.0
@@ -95,6 +100,7 @@ func _physics_process(delta: float) -> void:
 		State.ATTACK: _attack()
 		State.RETURN: _return_home()
 		State.MARCH: _march()
+		State.TREE: _besiege_tree()
 
 	var wish := Vector3.ZERO
 	# The path ends a little early, so the last bit is walked straight.
@@ -125,15 +131,21 @@ func rush_from(spot: Vector3) -> void:
 	_enter(State.MARCH)
 
 
+## Something other than a shot hurt it.
+func take_hit(hit: Hit) -> void:
+	velocity += hit.direction * hit.push
+	health.apply_hit(hit)
+
+
 ## A shot was fired at this monster or one close to it.
 func alert() -> void:
 	match state:
-		State.DEAD:
+		State.DEAD, State.TREE:
 			return
 		State.ALERT, State.CHASE:
 			_lost = 0.0
 			return
-		State.ATTACK when not _hits_house:
+		State.ATTACK when _prey != Prey.HOUSE:
 			return
 	if clock.is_night() and house.shelters(player.global_position, global_position):
 		# It cannot get at him, so it takes it out on the house.
@@ -149,11 +161,15 @@ func is_going_home() -> bool:
 
 
 func is_hunting() -> bool:
-	return state == State.ALERT or state == State.CHASE or (state == State.ATTACK and not _hits_house)
+	return state in [State.ALERT, State.CHASE, State.TREE] or (state == State.ATTACK and _prey != Prey.HOUSE)
 
 
 func is_attacking_house() -> bool:
-	return state == State.ATTACK and _hits_house
+	return state == State.ATTACK and _prey == Prey.HOUSE
+
+
+func is_attacking_tree() -> bool:
+	return state == State.ATTACK and _prey == Prey.TREE
 
 
 func _enter(next: State) -> void:
@@ -166,6 +182,11 @@ func _enter(next: State) -> void:
 		_claim_spot()
 	elif not is_attacking_house():
 		house.release_spot(self)
+	if state == State.TREE:
+		_place = _tree.claim_spot(self)
+	elif _tree != null and not is_attacking_tree():
+		_tree.release_spot(self)
+		_tree = null
 	if state == State.WANDER:
 		_pick_walk()
 	health.unaware = not is_hunting()
@@ -222,8 +243,11 @@ func _chase(delta: float) -> void:
 		_enter(State.MARCH if night and marches else State.RETURN)
 	elif not night and not has_prey:
 		return # It stops at the gate and glares.
+	elif _sees_player and player.climber.tree != null:
+		_tree = player.climber.tree
+		_enter(State.TREE)
 	elif _can_reach(config.attack_range):
-		_hits_house = false
+		_prey = Prey.ALEX
 		_start_swing()
 	else:
 		_go(prey, config.chase_speed)
@@ -235,18 +259,25 @@ func _start_swing() -> void:
 
 
 func _attack() -> void:
-	_face = -_spot.global_basis.z if _hits_house else player.global_position - global_position
+	match _prey:
+		Prey.HOUSE: _face = -_spot.global_basis.z
+		Prey.TREE: _face = _tree.global_position - global_position
+		_: _face = player.global_position - global_position
 	var length := config.windup_time + config.recover_time
 	_body.swing(_timer, config.windup_time, length)
 	if not _has_struck and _timer >= config.windup_time:
 		_has_struck = true
-		if _hits_house:
+		if _prey == Prey.HOUSE:
 			_strike_house()
+		elif _prey == Prey.TREE:
+			_strike_tree()
 		elif _can_reach(config.attack_range + STRIKE_MARGIN):
 			_strike_player()
 	if _timer < length:
 		return
-	if not _hits_house:
+	if _prey == Prey.TREE:
+		_enter(State.TREE)
+	elif _prey == Prey.ALEX:
 		_enter(State.CHASE)
 	elif not clock.is_night():
 		_enter(State.RETURN)
@@ -276,6 +307,33 @@ func _strike_house() -> void:
 		_body.burst_dust(wall.position)
 
 
+func _strike_tree() -> void:
+	var out := _flat(global_position - _tree.global_position).normalized() * _tree.trunk_radius
+	_body.burst_dust(_tree.global_position + out + Vector3.UP * EYE_HEIGHT)
+	_tree.strike(global_position)
+
+
+## Alex is up there. The first to come beat on the trunk, the others wait
+## behind them for a place. They only give up at dawn.
+func _besiege_tree() -> void:
+	if not clock.is_night():
+		_enter(State.RETURN)
+		return
+	if player.climber.tree != _tree:
+		_enter(State.CHASE)
+		return
+	_face = _tree.global_position - global_position
+	if (not _tree.is_front(_place) and _tree.has_free_front()) or _stuck > STUCK_TIME * 2.0:
+		_place = _tree.claim_spot(self)
+		_stuck = 0.0
+	var at := _tree.spot_position(_place)
+	if not _arrived(at, ARRIVE_AT_WALL):
+		_go(at, config.chase_speed)
+	elif _tree.is_front(_place):
+		_prey = Prey.TREE
+		_start_swing()
+
+
 func _return_home() -> void:
 	if _night_calls():
 		return
@@ -291,19 +349,21 @@ func _march() -> void:
 	elif _sees_player:
 		_enter(State.ALERT)
 	elif _stuck > STUCK_TIME and not _arrived(_spot.global_position, ARRIVE_AT_WALL):
-		_claim_spot()
+		# Others are in the way. It tries another place, unless there is an
+		# open door to press through.
+		_claim_spot(null if house.door.is_passable() else _spot)
 		_stuck = 0.0
 	elif house.is_spot_spent(_spot) and not house.is_inside(player.global_position):
 		_claim_spot() # He is not in there, so it goes for a wall.
 	elif _arrived(_spot.global_position, ARRIVE_AT_WALL):
-		_hits_house = true
+		_prey = Prey.HOUSE
 		_start_swing()
 	else:
 		_go(_spot.global_position, config.march_speed)
 
 
-func _claim_spot() -> void:
-	_spot = house.claim_spot(self, house.is_inside(player.global_position))
+func _claim_spot(blocked: Marker3D = null) -> void:
+	_spot = house.claim_spot(self, house.is_inside(player.global_position), blocked)
 
 
 func _go(to: Vector3, speed: float) -> void:
@@ -327,7 +387,10 @@ func _look() -> bool:
 	var sight := config.lose_range
 	if state != State.CHASE and state != State.ALERT:
 		sight = config.sight_range * (config.crouch_sight_scale if player.is_crouching else 1.0)
-	return global_position.distance_to(spot) <= sight and _has_clear_line()
+	if global_position.distance_to(spot) > sight:
+		return false
+	var tree := player.climber.tree
+	return (tree != null and tree.is_besieged()) or _has_clear_line()
 
 
 func _has_clear_line() -> bool:
@@ -374,7 +437,8 @@ func _climb_step(ahead: Vector3) -> void:
 func _on_damaged(hit: Hit) -> void:
 	_stagger = config.stagger_time
 	_body.react(hit)
-	alarmed.emit(self)
+	if hit.from_alex:
+		alarmed.emit(self)
 
 
 func _on_died(hit: Hit) -> void:

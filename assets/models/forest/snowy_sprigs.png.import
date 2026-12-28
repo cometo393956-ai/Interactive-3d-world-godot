@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://iou5vqoko72"
-path.s3tc="res://.godot/imported/bush.png-1d8254233c7758eacb95ae52d9a5ce8c.s3tc.ctex"
+uid="uid://o18naxhfpt87"
+path.s3tc="res://.godot/imported/snowy_sprigs.png-1a327defcb483fd9f8eacb38183511b2.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://assets/models/nature/bush.png"
-dest_files=["res://.godot/imported/bush.png-1d8254233c7758eacb95ae52d9a5ce8c.s3tc.ctex"]
+source_file="res://assets/models/forest/snowy_sprigs.png"
+dest_files=["res://.godot/imported/snowy_sprigs.png-1a327defcb483fd9f8eacb38183511b2.s3tc.ctex"]
 
 [params]
 

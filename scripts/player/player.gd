@@ -1,7 +1,7 @@
 class_name Player
 extends CharacterBody3D
-## Alex: walk, sprint, crouch, jump, dodge, aim, fire from the hip, get
-## hurt and die.
+## Alex: walk, sprint, crouch, jump, dodge, aim, fire from the hip, sit in
+## a tree, get hurt and die.
 
 ## A monster's blow landed.
 signal was_hit(hit: Hit)
@@ -14,6 +14,8 @@ const MIN_SHOT_GAP := 0.5
 const HIP_FACING := deg_to_rad(15.0)
 # Degrees the view jumps when a blow lands.
 const HIT_JOLT := 4.0
+# Speed out and up with which he drops from a tree.
+const SHAKEN_OFF := Vector2(3.6, 1.5)
 
 @export var config: PlayerConfig
 @export var input: PlayerInput
@@ -35,6 +37,7 @@ var _unhurt := 0.0
 @onready var gun: Gun = $Gun
 @onready var health: Health = $Health
 @onready var interactor: Interactor = $Interactor
+@onready var climber: Climber = $Climber
 @onready var _collision: CollisionShape3D = $Collision
 @onready var _visual: Node3D = $Visual
 @onready var _camera_rig: CameraRig = $CameraRig
@@ -58,10 +61,13 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	_recover(delta)
-	_update_crouch(delta)
-	is_aiming = input.aim
+	is_aiming = input.aim and not climber.is_moving()
 	_hip_left = maxf(_hip_left - delta, 0.0)
-	is_hip_firing = not is_aiming and (gun.wants_to_fire() or _hip_left > 0.0)
+	is_hip_firing = not is_aiming and not climber.is_moving() and (gun.wants_to_fire() or _hip_left > 0.0)
+	if climber.tree != null:
+		_stay_in_tree(delta)
+		return
+	_update_crouch(delta)
 
 	if not is_on_floor():
 		velocity.y -= config.gravity * delta
@@ -72,6 +78,8 @@ func _physics_process(delta: float) -> void:
 	var local := Vector3(input.move.x, 0.0, -input.move.y).limit_length(1.0)
 	var direction := local.rotated(Vector3.UP, _camera_rig.yaw)
 	var acceleration := config.ground_acceleration if is_on_floor() else config.air_acceleration
+	if climber.is_falling:
+		acceleration = 0.0
 	var horizontal := Vector3(velocity.x, 0.0, velocity.z)
 	_update_dodge(direction, delta)
 	if _dodge_left > 0.0:
@@ -81,6 +89,8 @@ func _physics_process(delta: float) -> void:
 	velocity.x = horizontal.x
 	velocity.z = horizontal.z
 	move_and_slide()
+	if climber.take_landing():
+		_hurt_by_fall()
 
 	if is_aiming:
 		_turn_to(_camera_rig.yaw, config.turn_speed, delta)
@@ -101,10 +111,33 @@ func take_hit(hit: Hit) -> void:
 	if is_dead():
 		return
 	_unhurt = 0.0
-	health.apply_hit(hit)
 	velocity += hit.direction * hit.push
+	health.apply_hit(hit)
 	_camera_rig.add_recoil(HIT_JOLT, randf_range(-HIT_JOLT, HIT_JOLT))
 	was_hit.emit(hit)
+
+
+## Monsters shook him out of his tree.
+func shake_off(tree: ClimbTree) -> void:
+	var out := Vector3.FORWARD.rotated(Vector3.UP, climber.facing(_camera_rig.yaw))
+	if out.dot(global_position - tree.global_position) < 0.0:
+		out = -out
+	climber.fall(out * SHAKEN_OFF.x + Vector3.UP * SHAKEN_OFF.y)
+	_camera_rig.add_recoil(HIT_JOLT, HIT_JOLT)
+
+
+## A small jolt that does not move the crosshair for long.
+func jolt(degrees: float) -> void:
+	_camera_rig.add_recoil(degrees, randf_range(-degrees, degrees))
+
+
+## On his branch he holds the gun still and sees farther through the sights.
+func is_perched() -> bool:
+	return climber.pose == Climber.Pose.SITTING
+
+
+func set_solid(value: bool) -> void:
+	_collision.disabled = not value
 
 
 ## Point the camera orbits around, relative to the feet.
@@ -118,6 +151,8 @@ func aim_blend() -> float:
 
 
 func is_ready_to_fire() -> bool:
+	if climber.is_moving():
+		return false
 	if is_aiming:
 		return _camera_rig.aim_blend >= 1.0
 	var off := absf(angle_difference(_visual.rotation.y, _camera_rig.yaw))
@@ -156,8 +191,28 @@ func _recover(delta: float) -> void:
 		health.heal(config.recovery_speed * delta)
 
 
+## In a tree he can look, aim and shoot, but not walk.
+func _stay_in_tree(delta: float) -> void:
+	input.take_jump()
+	input.take_dodge()
+	velocity = Vector3.ZERO
+	is_crouching = false
+	_grow_to(config.stand_height, delta)
+	climber.update(delta)
+	var yaw := _camera_rig.yaw if is_aiming or is_hip_firing or climber.tree == null else climber.facing(_camera_rig.yaw)
+	_turn_to(yaw, config.hip_turn_speed if is_hip_firing else config.turn_speed, delta)
+
+
+func _hurt_by_fall() -> void:
+	var hit := Hit.new()
+	hit.damage = config.fall_damage
+	hit.position = global_position
+	take_hit(hit)
+
+
 ## He drops where he stands and no longer listens to the controls.
 func _die() -> void:
+	climber.fall(Vector3.ZERO)
 	input = PlayerInput.new()
 	add_child(input)
 	died.emit()
@@ -193,7 +248,10 @@ func _update_crouch(delta: float) -> void:
 		is_crouching = true
 	elif is_crouching and _has_room_to_stand():
 		is_crouching = false
-	var target := config.crouch_height if is_crouching else config.stand_height
+	_grow_to(config.crouch_height if is_crouching else config.stand_height, delta)
+
+
+func _grow_to(target: float, delta: float) -> void:
 	if not is_equal_approx(_height, target):
 		_height = move_toward(_height, target, config.crouch_transition_speed * delta)
 		_apply_height()
@@ -213,6 +271,8 @@ func _on_gun_fired(_end: Vector3, _normal: Vector3, _hit_something: bool) -> voi
 	if not is_aiming:
 		kick = gun.config.hip_recoil_multiplier
 		_hip_left = config.hip_hold_time
+	if is_perched():
+		kick *= config.tree_recoil
 	var side := randf_range(-gun.config.recoil_side, gun.config.recoil_side)
 	_camera_rig.add_recoil(gun.config.recoil_up * kick, side * kick)
 

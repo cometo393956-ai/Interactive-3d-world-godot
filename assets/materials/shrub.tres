@@ -1,12 +1,12 @@
 [gd_resource type="ShaderMaterial" format=3]
 
 [ext_resource type="Shader" path="res://assets/shaders/fir_boughs.gdshader" id="1"]
-[ext_resource type="Texture2D" path="res://assets/models/nature/bush.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/models/forest/snowy_sprigs.png" id="2"]
 
 [resource]
 render_priority = 0
 shader = ExtResource("1")
 shader_parameter/albedo_map = ExtResource("2")
-shader_parameter/tint = Color(1.1, 1.12, 1.2, 1)
-shader_parameter/sway = 0.02
-shader_parameter/round_shape = true
+shader_parameter/has_weights = true
+shader_parameter/trunk_sway = 0.0
+shader_parameter/branch_sway = 0.07

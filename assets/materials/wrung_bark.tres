@@ -1,0 +1,21 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/snowy_bark.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://assets/textures/bark_willow_diffuse.jpg" id="2"]
+[ext_resource type="Texture2D" path="res://assets/textures/bark_willow_normal.jpg" id="3"]
+[ext_resource type="Texture2D" path="res://assets/textures/bark_willow_arm.jpg" id="4"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1")
+shader_parameter/albedo_map = ExtResource("2")
+shader_parameter/normal_map = ExtResource("3")
+shader_parameter/arm_map = ExtResource("4")
+shader_parameter/bark_tint = Color(1.15, 1.0, 1.25, 1)
+shader_parameter/snow_from = 0.75
+shader_parameter/has_weights = true
+shader_parameter/trunk_sway = 0.05
+shader_parameter/branch_sway = 0.08
+shader_parameter/writhe = 0.22
+shader_parameter/crack_glow = Color(0.5, 0.16, 1, 1)
+shader_parameter/glow = 2.6

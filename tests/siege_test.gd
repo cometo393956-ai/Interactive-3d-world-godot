@@ -238,11 +238,13 @@ func _test_nights() -> void:
 	await _put(UPSTAIRS)
 	_house.door.strike(1e9)
 	_pack.rush_house(Vector2(30, 60))
-	var peak := [0]
-	await _until(func() -> bool:
-		peak[0] = maxi(peak[0], _intruders())
-		return peak[0] >= 8, 60.0)
-	_check("a crowd gets through the door and up the stairs (%d inside)" % peak[0], peak[0] >= 8)
+	# Some hear him through the door, the others beat on the walls.
+	var idle := func() -> int:
+		return _pack.attackers().filter(func(m: Monster) -> bool:
+			return not m.is_attacking_house() and not _house.is_inside(m.global_position)).size()
+	await _until(func() -> bool: return _intruders() >= 6 and idle.call() == 0, 60.0)
+	_check("a crowd gets through the door and up the stairs (%d inside)" % _intruders(), _intruders() >= 6)
+	_check("and the others attack the walls (%d do nothing)" % idle.call(), idle.call() == 0)
 
 
 func _test_win() -> void:
