@@ -54,7 +54,7 @@ func _ready() -> void:
 	dens.portal_broken.connect(func() -> void: _show_news("The monster portal is broken! Fewer will attack tonight"))
 	player.gun.ammo_changed.connect(_show_ammo)
 	player.gun.reload_started.connect(func() -> void: _ammo.text = "Reloading")
-	player.gun.ran_dry.connect(func() -> void: _show_alarm_text("No crystals left. Elira sells more by day"))
+	player.gun.ran_dry.connect(func() -> void: _show_alarm_text("No crystals left. A few grow back slowly; Elira sells more by day"))
 	player.gun.switched.connect(func(_gun: GunConfig) -> void: _show_ammo(player.gun.ammo))
 	player.bag.changed.connect(func() -> void: _show_ammo(player.gun.ammo))
 	player.progress.levelled_up.connect(_show_level)

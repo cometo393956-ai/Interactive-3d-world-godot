@@ -10,6 +10,8 @@ signal spoke(text: String)
 
 
 func _ready() -> void:
+	if Sounds.is_mute:
+		$Hum.stop()
 	position.y = ground.height_at(position.x, position.z)
 	var use: Interactable = $Use
 	use.prompt = "Look at the portal to the magic school"

@@ -56,6 +56,8 @@ func _process(delta: float) -> void:
 		if share <= 0.0:
 			player.stop()
 			continue
+		if Sounds.is_mute:
+			continue
 		if not player.playing:
 			player.play()
 		player.volume_db = linear_to_db(maxf(share, 0.001)) + Sounds.config.music_volumes.get(String(player.name), 0.0) + gain

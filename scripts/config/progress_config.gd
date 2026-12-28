@@ -12,6 +12,10 @@ extends Resource
 @export_group("Start")
 @export var start_coins := 50
 @export var start_crystals := 48
+## With an empty gun and an empty bag, a crystal grows back every so many
+## seconds, up to this many. So he is never quite helpless.
+@export var spare_crystals := 4
+@export var spare_time := 2.0
 @export var start_items: Dictionary[StringName, int] = {}
 
 @export_group("Hunger")

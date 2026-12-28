@@ -15,6 +15,7 @@ func _initialize() -> void:
 
 func _run() -> void:
 	Game.use_folder("user://test_sound_%d/" % OS.get_process_id())
+	Sounds.is_mute = false # The players are part of this test.
 	_check_files()
 	_main = load("res://scenes/main.tscn").instantiate()
 	root.add_child(_main)

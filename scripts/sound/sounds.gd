@@ -11,6 +11,10 @@ const BUS := &"Sound"
 const FULL_SHARE := 0.13
 
 static var config: SoundConfig = preload("res://data/config/sounds.tres")
+## Nothing is really played without a screen. The tests run many times faster
+## than real time there, and the engine's sound thread cannot keep up: it
+## frees what is still being mixed.
+static var is_mute := DisplayServer.get_name() == "headless"
 static var _desk: Sounds
 # Name -> its recordings.
 static var _table: Dictionary[String, Array] = {}
@@ -88,7 +92,7 @@ static func _may_play(sound: String) -> bool:
 	if not _desk.is_node_ready() or now - _played.get(sound, -1000) < config.least_gap * 1000.0:
 		return false
 	_played[sound] = now
-	return true
+	return not is_mute
 
 
 ## Everything is loaded at once, so no sound holds up the game later.

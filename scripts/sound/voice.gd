@@ -52,7 +52,8 @@ func say(cry: StringName) -> void:
 	stream = Sounds.pick(sound)
 	volume_db = Sounds.volume_of("voices")
 	pitch_scale = Sounds.any_pitch()
-	play()
+	if not Sounds.is_mute:
+		play()
 
 
 func _process(delta: float) -> void:

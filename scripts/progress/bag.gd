@@ -22,6 +22,8 @@ var has_armour := false
 ## Gun id -> upgrades bought, 0 to 2.
 var guns: Dictionary[StringName, int] = {}
 
+var _spare_left := 0.0
+
 @onready var _player: Player = owner
 
 
@@ -30,6 +32,17 @@ func _ready() -> void:
 	crystals = config.start_crystals
 	items.assign(config.start_items)
 	guns[all_guns[0].id] = 0
+
+
+func _physics_process(delta: float) -> void:
+	if crystals >= config.spare_crystals or _player.gun.ammo > 0 or _player.gun.is_reloading():
+		_spare_left = config.spare_time
+		return
+	_spare_left -= delta
+	if _spare_left <= 0.0:
+		_spare_left = config.spare_time
+		crystals += 1
+		changed.emit()
 
 
 func count(id: StringName) -> int:

@@ -20,6 +20,8 @@ func setup(keeper: Dens) -> void:
 
 
 func _ready() -> void:
+	if Sounds.is_mute:
+		$Hum.stop()
 	_sheet.material_override = _look
 	health.setup(_keeper.config.portal_health)
 	health.damaged.connect(func(_hit: Hit) -> void:

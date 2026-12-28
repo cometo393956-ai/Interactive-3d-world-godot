@@ -30,6 +30,7 @@ func build() -> void:
 	_open.offset = Vector2(0.5, 0.5)
 	_open.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
 	_make()
+	_close_pockets()
 	_place_guards()
 
 
@@ -79,6 +80,26 @@ func spot_near(at: Vector3, reach: float) -> Vector3:
 		if is_open(spot):
 			return spot
 	return at
+
+
+## Free squares that nobody can walk to, such as behind a chest, count as rock.
+## Otherwise a guard would look for a way into them and stop halfway.
+func _close_pockets() -> void:
+	var reached := {_closest_free(_cell(to_global(start.origin))): true}
+	var edge: Array = reached.keys()
+	while not edge.is_empty():
+		var cell: Vector2i = edge.pop_back()
+		for step: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+			var next := cell + step
+			if _is_free(next) and not reached.has(next):
+				reached[next] = true
+				edge.append(next)
+	var region := _open.region
+	for x in range(region.position.x, region.end.x):
+		for y in range(region.position.y, region.end.y):
+			var cell := Vector2i(x, y)
+			if _is_free(cell) and not reached.has(cell):
+				_open.set_point_solid(cell)
 
 
 func _cell(at: Vector3) -> Vector2i:
