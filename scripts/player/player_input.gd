@@ -14,6 +14,7 @@ var fire := false
 
 var _jump_queued := false
 var _reload_queued := false
+var _dodge_queued := false
 var _look := Vector2.ZERO
 
 
@@ -36,6 +37,17 @@ func queue_reload() -> void:
 func take_reload() -> bool:
 	var queued := _reload_queued
 	_reload_queued = false
+	return queued
+
+
+func queue_dodge() -> void:
+	_dodge_queued = true
+
+
+## True once per press.
+func take_dodge() -> bool:
+	var queued := _dodge_queued
+	_dodge_queued = false
 	return queued
 
 

@@ -1,0 +1,291 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/villa.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/world/villa_gate.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/world/block.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/world/wall.gd" id="4"]
+[ext_resource type="Material" path="res://assets/materials/villa_stone.tres" id="5"]
+[ext_resource type="Material" path="res://assets/materials/gunmetal.tres" id="6"]
+[ext_resource type="Material" path="res://assets/materials/wood_dark.tres" id="7"]
+[ext_resource type="Material" path="res://assets/materials/violet_glow.tres" id="8"]
+[ext_resource type="Material" path="res://assets/materials/snow.tres" id="9"]
+
+[sub_resource type="PrismMesh" id="roof"]
+material = ExtResource("9")
+size = Vector3(25.5, 4, 13.5)
+
+[sub_resource type="CylinderMesh" id="spire"]
+material = ExtResource("9")
+top_radius = 0.0
+bottom_radius = 4.0
+height = 6.0
+radial_segments = 4
+
+[sub_resource type="BoxShape3D" id="shut"]
+size = Vector3(5, 3.8, 0.3)
+
+[sub_resource type="BoxShape3D" id="near"]
+size = Vector3(9, 4, 13)
+
+[node name="Villa" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Walls" type="Node3D" parent="." groups=["navigation"]]
+
+[node name="Building" type="Node3D" parent="." groups=["navigation"]]
+
+[node name="Yard" type="Node3D" parent="." groups=["navigation"]]
+
+[node name="Front" type="StaticBody3D" parent="Walls"]
+position = Vector3(0, 0, 22)
+rotation = Vector3(0, 0, 0)
+script = ExtResource("4")
+length = 44.8
+height = 4.5
+thickness = 0.8
+openings = Array[Rect2]([Rect2(19.9, 0, 5, 4.5)])
+material = ExtResource("5")
+
+[node name="Back" type="StaticBody3D" parent="Walls"]
+position = Vector3(0, 0, -22)
+rotation = Vector3(0, 0, 0)
+script = ExtResource("4")
+length = 44.8
+height = 4.5
+thickness = 0.8
+material = ExtResource("5")
+
+[node name="Left" type="StaticBody3D" parent="Walls"]
+position = Vector3(-22, 0, 0)
+rotation = Vector3(0, 1.5707964, 0)
+script = ExtResource("4")
+length = 44.8
+height = 4.5
+thickness = 0.8
+material = ExtResource("5")
+
+[node name="Right" type="StaticBody3D" parent="Walls"]
+position = Vector3(22, 0, 0)
+rotation = Vector3(0, 1.5707964, 0)
+script = ExtResource("4")
+length = 44.8
+height = 4.5
+thickness = 0.8
+material = ExtResource("5")
+
+[node name="PostLeft" type="StaticBody3D" parent="Walls"]
+position = Vector3(-3.1, 2.75, 22)
+script = ExtResource("3")
+size = Vector3(1.2, 5.5, 1.4)
+material = ExtResource("5")
+
+[node name="PostRight" type="StaticBody3D" parent="Walls"]
+position = Vector3(3.1, 2.75, 22)
+script = ExtResource("3")
+size = Vector3(1.2, 5.5, 1.4)
+material = ExtResource("5")
+
+[node name="LampLeft" type="StaticBody3D" parent="Walls"]
+position = Vector3(-3.1, 5.75, 22)
+script = ExtResource("3")
+size = Vector3(0.5, 0.5, 0.5)
+material = ExtResource("8")
+
+[node name="LampRight" type="StaticBody3D" parent="Walls"]
+position = Vector3(3.1, 5.75, 22)
+script = ExtResource("3")
+size = Vector3(0.5, 0.5, 0.5)
+material = ExtResource("8")
+
+[node name="Hall" type="StaticBody3D" parent="Building"]
+position = Vector3(0, 4.5, -14)
+script = ExtResource("3")
+size = Vector3(24, 9, 12)
+material = ExtResource("5")
+
+[node name="Roof" type="MeshInstance3D" parent="Building"]
+position = Vector3(0, 11, -14)
+mesh = SubResource("roof")
+
+[node name="TowerLeft" type="StaticBody3D" parent="Building"]
+position = Vector3(-12.5, 7.5, -10)
+script = ExtResource("3")
+size = Vector3(5.5, 15, 5.5)
+material = ExtResource("5")
+
+[node name="SpireLeft" type="MeshInstance3D" parent="Building"]
+position = Vector3(-12.5, 18, -10)
+rotation = Vector3(0, 0.7853982, 0)
+mesh = SubResource("spire")
+
+[node name="TowerWindowLeft" type="StaticBody3D" parent="Building"]
+position = Vector3(-12.5, 12, -7.2)
+script = ExtResource("3")
+size = Vector3(1.0, 2.2, 0.1)
+material = ExtResource("8")
+
+[node name="TowerRight" type="StaticBody3D" parent="Building"]
+position = Vector3(12.5, 7.5, -10)
+script = ExtResource("3")
+size = Vector3(5.5, 15, 5.5)
+material = ExtResource("5")
+
+[node name="SpireRight" type="MeshInstance3D" parent="Building"]
+position = Vector3(12.5, 18, -10)
+rotation = Vector3(0, 0.7853982, 0)
+mesh = SubResource("spire")
+
+[node name="TowerWindowRight" type="StaticBody3D" parent="Building"]
+position = Vector3(12.5, 12, -7.2)
+script = ExtResource("3")
+size = Vector3(1.0, 2.2, 0.1)
+material = ExtResource("8")
+
+[node name="Door" type="StaticBody3D" parent="Building"]
+position = Vector3(0, 2.75, -7.9)
+script = ExtResource("3")
+size = Vector3(4, 5.5, 0.4)
+material = ExtResource("7")
+
+[node name="DoorStep" type="StaticBody3D" parent="Building"]
+position = Vector3(0, 0.1, -7)
+script = ExtResource("3")
+size = Vector3(6, 0.4, 2)
+material = ExtResource("5")
+
+[node name="Window1" type="StaticBody3D" parent="Building"]
+position = Vector3(-7.5, 5.6, -7.95)
+script = ExtResource("3")
+size = Vector3(1.1, 2.4, 0.1)
+material = ExtResource("8")
+
+[node name="Window2" type="StaticBody3D" parent="Building"]
+position = Vector3(-4.5, 5.6, -7.95)
+script = ExtResource("3")
+size = Vector3(1.1, 2.4, 0.1)
+material = ExtResource("8")
+
+[node name="Window3" type="StaticBody3D" parent="Building"]
+position = Vector3(4.5, 5.6, -7.95)
+script = ExtResource("3")
+size = Vector3(1.1, 2.4, 0.1)
+material = ExtResource("8")
+
+[node name="Window4" type="StaticBody3D" parent="Building"]
+position = Vector3(7.5, 5.6, -7.95)
+script = ExtResource("3")
+size = Vector3(1.1, 2.4, 0.1)
+material = ExtResource("8")
+
+[node name="Stone1" type="StaticBody3D" parent="Yard"]
+position = Vector3(-13, 1.0999999999999999, 2)
+rotation = Vector3(0, 0.3, 0)
+script = ExtResource("3")
+size = Vector3(1.4, 2.4, 1.4)
+material = ExtResource("5")
+
+[node name="Stone2" type="StaticBody3D" parent="Yard"]
+position = Vector3(13, 1.5, 4)
+rotation = Vector3(0, 0.1, 0)
+script = ExtResource("3")
+size = Vector3(1.4, 3.2, 1.4)
+material = ExtResource("5")
+
+[node name="Stone3" type="StaticBody3D" parent="Yard"]
+position = Vector3(-9, 1.7, 12)
+script = ExtResource("3")
+size = Vector3(1.4, 3.6, 1.4)
+material = ExtResource("5")
+
+[node name="Stone4" type="StaticBody3D" parent="Yard"]
+position = Vector3(9, 0.9, 13)
+rotation = Vector3(0, 0.5, 0)
+script = ExtResource("3")
+size = Vector3(1.4, 2.0, 1.4)
+material = ExtResource("5")
+
+[node name="Stone5" type="StaticBody3D" parent="Yard"]
+position = Vector3(-16, 0.5, 10)
+rotation = Vector3(0, 0.2, 0)
+script = ExtResource("3")
+size = Vector3(1.0, 1.2, 0.3)
+material = ExtResource("5")
+
+[node name="Stone6" type="StaticBody3D" parent="Yard"]
+position = Vector3(-17, 0.55, 7)
+rotation = Vector3(0, -0.1, 0)
+script = ExtResource("3")
+size = Vector3(1.0, 1.3, 0.3)
+material = ExtResource("5")
+
+[node name="Stone7" type="StaticBody3D" parent="Yard"]
+position = Vector3(-14.5, 0.4, 14)
+rotation = Vector3(0, 0.4, 0)
+script = ExtResource("3")
+size = Vector3(1.0, 1.0, 0.3)
+material = ExtResource("5")
+
+[node name="Stone8" type="StaticBody3D" parent="Yard"]
+position = Vector3(16, 0.5, -1)
+rotation = Vector3(0, 0.3, 0)
+script = ExtResource("3")
+size = Vector3(1.0, 1.2, 0.3)
+material = ExtResource("5")
+
+[node name="Stone9" type="StaticBody3D" parent="Yard"]
+position = Vector3(17.5, 0.55, 9)
+rotation = Vector3(0, -0.2, 0)
+script = ExtResource("3")
+size = Vector3(1.0, 1.3, 0.3)
+material = ExtResource("5")
+
+[node name="Stone10" type="StaticBody3D" parent="Yard"]
+position = Vector3(5, 0.45000000000000007, 1)
+rotation = Vector3(0, 0.78, 0)
+script = ExtResource("3")
+size = Vector3(3.2, 1.1, 3.2)
+material = ExtResource("5")
+
+[node name="LampLightLeft" type="OmniLight3D" parent="Walls"]
+position = Vector3(-3.1, 6.2, 22.0)
+light_color = Color(0.6, 0.35, 1, 1)
+light_energy = 3.0
+omni_range = 11.0
+
+[node name="LampLightRight" type="OmniLight3D" parent="Walls"]
+position = Vector3(3.1, 6.2, 22.0)
+light_color = Color(0.6, 0.35, 1, 1)
+light_energy = 3.0
+omni_range = 11.0
+
+[node name="DoorLight" type="OmniLight3D" parent="Building"]
+position = Vector3(0, 5, -4)
+light_color = Color(0.6, 0.35, 1, 1)
+light_energy = 3.0
+omni_range = 14.0
+
+[node name="Gate" type="Node3D" parent="."]
+position = Vector3(0, 0, 22)
+script = ExtResource("2")
+iron = ExtResource("6")
+
+[node name="Left" type="Node3D" parent="Gate"]
+position = Vector3(-2.5, 0, 0)
+
+[node name="Right" type="Node3D" parent="Gate"]
+position = Vector3(2.5, 0, 0)
+
+[node name="Solid" type="StaticBody3D" parent="Gate"]
+
+[node name="Shape" type="CollisionShape3D" parent="Gate/Solid"]
+position = Vector3(0, 1.9, 0)
+shape = SubResource("shut")
+
+[node name="Area" type="Area3D" parent="Gate"]
+collision_layer = 0
+collision_mask = 10
+monitorable = false
+
+[node name="Shape" type="CollisionShape3D" parent="Gate/Area"]
+position = Vector3(0, 2, 0)
+shape = SubResource("near")

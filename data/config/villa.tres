@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="VillaConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/config/villa_config.gd" id="1"]
+[ext_resource type="Resource" path="res://data/monsters/ghoul.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+monster = ExtResource("2")
+monster_count = 6
+marcher_count = 3
+spawn_distance = 20.0

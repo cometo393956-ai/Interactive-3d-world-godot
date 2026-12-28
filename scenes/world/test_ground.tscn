@@ -7,7 +7,7 @@
 [ext_resource type="Material" path="res://assets/materials/needles.tres" id="5"]
 [ext_resource type="Material" path="res://assets/materials/stone.tres" id="6"]
 
-[node name="TestGround" type="StaticBody3D"]
+[node name="TestGround" type="StaticBody3D" groups=["navigation"]]
 script = ExtResource("1")
 config = ExtResource("2")
 snow = ExtResource("3")

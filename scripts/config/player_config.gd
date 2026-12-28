@@ -13,6 +13,12 @@ extends Resource
 @export var gravity := 20.0
 @export var turn_speed := 12.0
 
+@export_group("Dodge")
+@export var dodge_speed := 11.0
+@export var dodge_time := 0.22
+## Seconds from one dodge to the next.
+@export var dodge_cooldown := 0.9
+
 @export_group("Body")
 @export var stand_height := 1.8
 @export var crouch_height := 1.1

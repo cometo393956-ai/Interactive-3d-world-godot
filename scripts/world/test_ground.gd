@@ -12,6 +12,7 @@ const BORDER_INSET := 3.0
 @export var stone: Material
 
 var _noise := FastNoiseLite.new()
+var _villa_height := 0.0
 var _rng := RandomNumberGenerator.new()
 
 
@@ -20,6 +21,7 @@ func _ready() -> void:
 	_noise.frequency = config.hill_frequency
 	_noise.fractal_octaves = 3
 	_rng.seed = config.world_seed
+	_villa_height = _noise.get_noise_2dv(config.villa_position) * config.hill_height
 	_build_ground()
 	_build_border()
 	_scatter(_tree_mesh(), config.tree_count, Vector2(0.8, 1.5), _tree_shape(), 1.5)
@@ -28,7 +30,9 @@ func _ready() -> void:
 
 func height_at(x: float, z: float) -> float:
 	var blend := smoothstep(config.flat_radius, config.blend_radius, Vector2(x, z).length())
-	return _noise.get_noise_2d(x, z) * config.hill_height * blend
+	var hills := _noise.get_noise_2d(x, z) * config.hill_height * blend
+	var villa_gap := Vector2(x, z).distance_to(config.villa_position)
+	return lerpf(_villa_height, hills, smoothstep(config.villa_flat_radius, config.villa_blend_radius, villa_gap))
 
 
 func _build_ground() -> void:
@@ -89,7 +93,7 @@ func _scatter(mesh: Mesh, count: int, scale_range: Vector2, shape: Shape3D, shap
 	var limit := config.size * 0.5 - BORDER_INSET * 2.0
 	for i in count:
 		var spot := Vector2.ZERO
-		while spot.length() < config.clear_radius or config.clear_strip.has_point(spot):
+		while _is_kept_clear(spot):
 			spot = Vector2(_rng.randf_range(-limit, limit), _rng.randf_range(-limit, limit))
 		var size := _rng.randf_range(scale_range.x, scale_range.y)
 		var turn := Basis(Vector3.UP, _rng.randf() * TAU)
@@ -100,6 +104,11 @@ func _scatter(mesh: Mesh, count: int, scale_range: Vector2, shape: Shape3D, shap
 	var instance := MultiMeshInstance3D.new()
 	instance.multimesh = multimesh
 	add_child(instance)
+
+
+func _is_kept_clear(spot: Vector2) -> bool:
+	return spot.length() < config.clear_radius or config.clear_strip.has_point(spot) \
+			or spot.distance_to(config.villa_position) < config.villa_flat_radius + 2.0
 
 
 func _scaled_shape(shape: Shape3D, factor: float) -> Shape3D:

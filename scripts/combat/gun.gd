@@ -96,7 +96,9 @@ func _fire() -> void:
 func _hit(hurtbox: Hurtbox, position: Vector3, direction: Vector3) -> void:
 	var hit := Hit.new()
 	hit.headshot = hurtbox.is_head
-	hit.damage = config.damage * (config.headshot_multiplier if hit.headshot else 1.0)
+	hit.stealth = hurtbox.health.unaware
+	hit.damage = config.damage * (config.headshot_multiplier if hit.headshot else 1.0) \
+			* (config.stealth_multiplier if hit.stealth else 1.0)
 	hit.position = position
 	hit.direction = direction
 	hit.burn_damage_per_second = config.burn_damage_per_second
