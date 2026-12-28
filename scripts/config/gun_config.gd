@@ -26,5 +26,12 @@ extends Resource
 @export var recoil_up := 1.3
 @export var recoil_side := 0.45
 @export var recoil_recovery := 9.0
+
+@export_group("Hip fire")
+## A shot lands anywhere within this many degrees of the crosshair's centre.
+@export var hip_spread := 2.5
+@export var hip_recoil_multiplier := 1.7
+
+@export_group("Model")
 ## Metres the gun model jumps back per shot.
 @export var model_kick := 0.07

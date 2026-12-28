@@ -5,7 +5,7 @@ Engine: Godot 4.8 stable, Forward+, Jolt Physics. Plan: GAME_PLAN.md
 - **Milestone 1**: project, Windows export, walk/sprint/jump/crouch,
   third-person camera with wall avoidance, 240 m snowy test ground,
   walk-in two-storey placeholder house with balcony, FPS counter, pause menu
-- **Milestone 2**: first-person aiming, Ember Rifle (magazine, reload, recoil,
+- **Milestone 2**: first-person aiming, hip fire, Ember Rifle (magazine, reload, recoil,
   burn), six targets (two moving), hit markers, headshots, hit reactions
 
 ## Next

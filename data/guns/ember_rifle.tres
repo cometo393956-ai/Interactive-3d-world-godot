@@ -19,4 +19,6 @@ aim_field_of_view = 52.0
 recoil_up = 1.3
 recoil_side = 0.45
 recoil_recovery = 9.0
+hip_spread = 2.5
+hip_recoil_multiplier = 1.7
 model_kick = 0.07

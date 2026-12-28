@@ -39,6 +39,7 @@ func _run() -> void:
 	await _test_aiming()
 	await _test_sight_lines()
 	await _test_damage()
+	await _test_hip_fire()
 	await _test_magazine()
 	await _test_walls()
 
@@ -49,9 +50,11 @@ func _run() -> void:
 ## Real mouse and key events, through the project's input map.
 func _test_bindings() -> void:
 	_mouse(MOUSE_BUTTON_LEFT, true)
-	await _wait(20)
-	_check("does not fire without aiming", _shots == 0)
+	await _wait(2)
 	_mouse(MOUSE_BUTTON_LEFT, false)
+	await _wait(30)
+	_check("a click fires from the hip, in third person", _shots == 1 and _rig.aim_blend == 0.0)
+	_shots = 0
 	_mouse(MOUSE_BUTTON_RIGHT, true)
 	await _wait(20)
 	_check("right mouse aims", _player.is_ready_to_fire())
@@ -105,11 +108,26 @@ func _test_sight_lines() -> void:
 		var blocked: Array[String] = []
 		for target: Target in _range.get_children():
 			for part: String in ["BodyHurtbox", "HeadHurtbox"]:
-				_look_at(target.get_node("Pivot/" + part).global_position, _player.aim_transform().origin)
-				await physics_frame
-				if _collider_ahead() != target.get_node("Pivot/" + part):
+				# A sliding target may be passing in front, so give it time.
+				var clear := false
+				for i in 120:
+					_look_at(target.get_node("Pivot/" + part).global_position, _player.eye_position())
+					clear = _collider_ahead() == target.get_node("Pivot/" + part)
+					if clear:
+						break
+					await physics_frame
+				if not clear:
 					blocked.append("%s %s" % [target.name, part])
 		_check("every target can be hit from the %s %s" % ["yard" if place == YARD else "balcony", blocked], blocked.is_empty())
+		var ground := _range.get("ground") as TestGround
+		var hidden := 0
+		for i in 400:
+			for target_name: String in ["NearMoving", "MiddleMoving"]:
+				_look_at(_target(target_name).get_node("Pivot/BodyHurtbox").global_position, _player.eye_position())
+				if _collider_ahead() == ground:
+					hidden += 1
+			await physics_frame
+		_check("no hill hides a sliding target on its way (%d ticks)" % hidden, hidden == 0)
 
 
 func _test_damage() -> void:
@@ -160,6 +178,109 @@ func _test_damage() -> void:
 		low = minf(low, moving.global_position.x)
 		high = maxf(high, moving.global_position.x)
 	_check("moving target slides (%.1f m)" % (high - low), absf(high - low - moving.config.move_distance * 2.0) < 0.2)
+
+
+func _test_hip_fire() -> void:
+	await _stand(YARD)
+	await _wait(120)
+	var target := _target("Near")
+	target.health.setup(100000.0)
+	var visual: Node3D = _player.get_node("Visual")
+
+	# Face the house, then click at the target behind Alex's back.
+	_look_at(Vector3(3, 1, 0), YARD)
+	_input.move = Vector2(0, 1)
+	await _wait(20)
+	_input.move = Vector2.ZERO
+	await _wait(10)
+	await _aim_camera(target)
+	_check("Alex starts out facing away", absf(angle_difference(visual.rotation.y, _rig.yaw)) > 2.0)
+	_shots = 0
+	_input.fire = true
+	await physics_frame
+	await physics_frame
+	_input.fire = false
+	await _wait(20)
+	_check("a short click still fires once, after he turns", _shots == 1 \
+			and absf(angle_difference(visual.rotation.y, _rig.yaw)) < 0.1)
+	_check("stays in third person with Alex visible", _rig.aim_blend == 0.0 and visual.visible)
+
+	# Without spread the shot must land exactly where the crosshair points.
+	var config := _gun.config
+	var spread := config.hip_spread
+	var recoil := config.recoil_up
+	var side := config.recoil_side
+	config.hip_spread = 0.0
+	# Recoil would move the camera before the shot is measured.
+	config.recoil_up = 0.0
+	config.recoil_side = 0.0
+	var ends: Array[Vector3] = []
+	var record := func(end: Vector3, _normal: Vector3, _hit: bool) -> void: ends.append(end)
+	_gun.fired.connect(record)
+	var hits := _hits.size()
+	await _aim_camera(target)
+	await _click()
+	_check("the shot goes where the crosshair points", _hits.size() == hits + 1 \
+			and _rig.camera.unproject_position(ends[0]).distance_to(root.get_visible_rect().size * 0.5) < 3.0)
+
+	config.hip_spread = spread
+	var widest := 0.0
+	for i in 40:
+		await _aim_camera(target)
+		ends.clear()
+		var seen := _rig.camera.global_position
+		var forward := -_rig.view_basis().z
+		await _click()
+		widest = maxf(widest, rad_to_deg(forward.angle_to(ends[0] - seen)))
+	_check("spread stays inside the crosshair (widest %.1f of %.1f degrees)" % [widest, spread],
+			widest > spread * 0.6 and widest < spread + 0.6)
+	config.recoil_up = recoil
+	config.recoil_side = side
+	_gun.fired.disconnect(record)
+
+	_rig._recoil = Vector2.ZERO
+	_player.is_aiming = false
+	_player._on_gun_fired(Vector3.ZERO, Vector3.UP, false)
+	var hip := _rig._recoil.x
+	_rig._recoil = Vector2.ZERO
+	_player.is_aiming = true
+	_player._on_gun_fired(Vector3.ZERO, Vector3.UP, false)
+	_check("more recoil than aiming", hip > _rig._recoil.x * 1.3)
+
+	_input.sprint = true
+	_input.fire = true
+	_input.move = Vector2(0, -1)
+	await _wait(30)
+	_check("can walk backwards while firing forward", absf(_player.velocity.length() - _player.config.walk_speed) < 0.3 \
+			and absf(angle_difference(visual.rotation.y, _rig.yaw)) < 0.1)
+	_input.fire = false
+	_input.sprint = false
+	_input.move = Vector2.ZERO
+	target.health.setup(target.config.max_health)
+	await _wait(20)
+	_input.aim = true
+	await _wait(20)
+
+
+func _aim_camera(target: Target) -> void:
+	while _gun.is_reloading() or _gun._cooldown > 0.0:
+		await physics_frame
+	_rig._recoil = Vector2.ZERO
+	# The camera moves as it turns, so close in on the target.
+	for i in 6:
+		_look_at(target.global_position + Vector3.UP * 1.1, _rig.camera.global_position)
+		await physics_frame
+		await process_frame
+
+
+func _click() -> void:
+	var before := _shots
+	_input.fire = true
+	for i in 120:
+		await physics_frame
+		if _shots > before:
+			break
+	_input.fire = false
 
 
 func _test_magazine() -> void:
@@ -227,7 +348,7 @@ func _shoot(target: Target, part: String) -> void:
 	while _gun.is_reloading():
 		await physics_frame
 	await _wait(40)
-	_look_at(target.get_node("Pivot/" + part).global_position, _player.aim_transform().origin)
+	_look_at(target.get_node("Pivot/" + part).global_position, _player.eye_position())
 	var ammo := _gun.ammo
 	_input.fire = true
 	while _gun.ammo == ammo and not _gun.is_reloading():
@@ -237,8 +358,8 @@ func _shoot(target: Target, part: String) -> void:
 
 
 func _collider_ahead() -> Object:
-	var aim := _player.aim_transform()
-	var query := PhysicsRayQueryParameters3D.create(aim.origin, aim.origin - aim.basis.z * 220.0, Gun.SHOT_MASK)
+	var eye := _player.eye_position()
+	var query := PhysicsRayQueryParameters3D.create(eye, eye - _rig.view_basis().z * 220.0, Gun.SHOT_MASK)
 	query.collide_with_areas = true
 	return _player.get_world_3d().direct_space_state.intersect_ray(query).get("collider")
 

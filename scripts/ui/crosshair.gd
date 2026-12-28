@@ -7,6 +7,7 @@ const HEADSHOT_COLOR := Color(1, 0.8, 0.2)
 const KILL_COLOR := Color(1, 0.25, 0.15)
 const EMBER := Color(1, 0.62, 0.25)
 const SHADOW := Color(0.05, 0.07, 0.12, 0.85)
+const AIM_GAP := 11.0
 const HIT_TIME := 0.18
 const HEADSHOT_TIME := 0.28
 const KILL_TIME := 0.45
@@ -54,10 +55,9 @@ func _draw() -> void:
 	var aim := player.aim_blend()
 	draw_circle(center, 4.0, Color(SHADOW, lerpf(0.45, 0.85, aim)), true, -1.0, true)
 	draw_circle(center, 2.2, Color(1, 1, 1, lerpf(0.45, 1.0, aim)), true, -1.0, true)
-	if aim > 0.01:
-		var gap := 11.0 + _spread * 12.0
-		for side: Vector2 in [Vector2.LEFT, Vector2.RIGHT, Vector2.DOWN]:
-			_line(center + side * gap, center + side * (gap + 9.0), Color(1, 1, 1, aim), 2.0)
+	var gap := lerpf(_hip_gap(), AIM_GAP, aim) + _spread * 12.0
+	for side: Vector2 in [Vector2.LEFT, Vector2.RIGHT, Vector2.DOWN]:
+		_line(center + side * gap, center + side * (gap + 9.0), Color(1, 1, 1, lerpf(0.75, 1.0, aim)), 2.0)
 
 	if player.gun.is_reloading():
 		var turn := player.gun.reload_progress() * TAU
@@ -70,6 +70,12 @@ func _draw() -> void:
 		var inner := lerpf(12.0, 7.0, minf(age * 4.0, 1.0)) * _marker_size
 		for corner: Vector2 in [Vector2(1, 1), Vector2(-1, 1), Vector2(1, -1), Vector2(-1, -1)]:
 			_line(center + corner * inner, center + corner * (inner + 9.0 * _marker_size), color, 3.0)
+
+
+## The lines stand where the widest hip shots can land.
+func _hip_gap() -> float:
+	var spread := tan(deg_to_rad(player.gun.config.hip_spread))
+	return size.y * 0.5 * spread / tan(deg_to_rad(player.config.field_of_view) * 0.5)
 
 
 func _line(from: Vector2, to: Vector2, color: Color, width: float) -> void:

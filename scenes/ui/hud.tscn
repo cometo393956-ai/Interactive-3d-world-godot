@@ -24,7 +24,7 @@ grow_vertical = 0
 theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
 theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 20
-text = "Snowbound - Milestone 2      WASD move   Hold right mouse to aim   Left mouse fire   R reload   Shift sprint   Space jump   Ctrl / C crouch   F11 window   Esc pause"
+text = "Snowbound - Milestone 2      WASD move   Left mouse fire   Hold right mouse to aim   R reload   Shift sprint   Space jump   Ctrl / C crouch   F11 window   Esc pause"
 
 [node name="Ammo" type="Label" parent="."]
 anchor_left = 1.0

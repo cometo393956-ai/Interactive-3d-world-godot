@@ -6,7 +6,7 @@ extends Node3D
 const HIDE_BODY_DISTANCE := 0.9
 const WORLD_LAYER := 1
 const ALIGN_SPEED := 25.0
-const ALIGN_RANGE := 200.0
+const SIGHT_RANGE := 220.0
 # Closer than this the correction would swing the view too far.
 const ALIGN_MIN_DISTANCE := 2.0
 
@@ -82,18 +82,21 @@ func add_recoil(up_degrees: float, side_degrees: float) -> void:
 	_recoil += Vector2(deg_to_rad(up_degrees), deg_to_rad(side_degrees))
 
 
+## What the camera sees in this direction. Starts level with the eye, so
+## nothing behind Alex counts.
+func point_ahead(forward: Vector3, eye: Vector3) -> Vector3:
+	var from := camera.global_position + forward * maxf(forward.dot(eye - camera.global_position), 0.0)
+	var to := from + forward * SIGHT_RANGE
+	var ray := PhysicsRayQueryParameters3D.create(from, to, Gun.SHOT_MASK)
+	ray.collide_with_areas = true
+	return get_world_3d().direct_space_state.intersect_ray(ray).get("position", to)
+
+
 ## The third-person camera sits beside Alex, so its crosshair and his eyes
 ## point at different spots. Turn his eyes to the spot the player chose.
 func _align_to_crosshair() -> void:
 	var eye := _player.get_global_transform_interpolated().origin + Vector3.UP * _player.pivot_height()
-	var forward := -camera.global_basis.z
-	# Start level with Alex so nothing behind him counts.
-	var from := camera.global_position + forward * maxf(forward.dot(eye - camera.global_position), 0.0)
-	var to := from + forward * ALIGN_RANGE
-	var ray := PhysicsRayQueryParameters3D.create(from, to, Gun.SHOT_MASK)
-	ray.collide_with_areas = true
-	var result := get_world_3d().direct_space_state.intersect_ray(ray)
-	var gap: Vector3 = result.get("position", to) - eye
+	var gap := point_ahead(-camera.global_basis.z, eye) - eye
 	if gap.length() < ALIGN_MIN_DISTANCE:
 		return
 	var new_pitch := asin(gap.normalized().y)

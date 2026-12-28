@@ -36,3 +36,9 @@ extends Resource
 @export var aim_time := 0.16
 ## Mouse speed while aiming, compared with exploring.
 @export var aim_sensitivity_scale := 0.6
+
+@export_group("Hip fire")
+## How fast Alex turns to the crosshair when he fires from the hip.
+@export var hip_turn_speed := 25.0
+## Seconds he keeps facing it after the last shot.
+@export var hip_hold_time := 0.6

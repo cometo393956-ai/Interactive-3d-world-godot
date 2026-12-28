@@ -21,7 +21,7 @@ position = Vector3(-1, 0, 40)
 config = ExtResource("3")
 
 [node name="MiddleMoving" parent="." instance=ExtResource("2")]
-position = Vector3(2, 0, 48)
+position = Vector3(-5, 0, 48)
 config = ExtResource("4")
 
 [node name="FarLeft" parent="." instance=ExtResource("2")]
