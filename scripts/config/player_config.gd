@@ -13,6 +13,13 @@ extends Resource
 @export var gravity := 20.0
 @export var turn_speed := 12.0
 
+@export_group("Health")
+@export var max_health := 100.0
+## Seconds without a blow before he starts to recover.
+@export var recovery_delay := 6.0
+## Health regained per second after that. Sleeping heals him fully.
+@export var recovery_speed := 2.0
+
 @export_group("Dodge")
 @export var dodge_speed := 11.0
 @export var dodge_time := 0.22

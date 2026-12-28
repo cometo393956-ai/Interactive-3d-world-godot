@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="NightConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/config/night_config.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+nights_to_win = 7
+end_delay = 2.0
+attack_key_enabled = true
+attack_key_distance = Vector2(30, 60)

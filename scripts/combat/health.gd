@@ -1,10 +1,10 @@
 class_name Health
 extends Node
-## Hit points with burning, for targets and monsters.
+## Hit points with burning, for Alex, monsters, targets and the house.
 
 signal damaged(hit: Hit)
 signal burning_changed(burning: bool)
-## Sent once per life, with the last hit received.
+## Sent once per life, with the last hit received. Null after plain damage.
 signal died(hit: Hit)
 
 var max_health := 100.0
@@ -45,6 +45,17 @@ func apply_hit(hit: Hit) -> void:
 			burning_changed.emit(true)
 	damaged.emit(hit)
 	_lose(hit.damage)
+
+
+## Plain damage without a hit, for walls and doors.
+func lose(amount: float) -> void:
+	if not is_dead():
+		_lose(amount)
+
+
+func heal(amount: float) -> void:
+	if not is_dead():
+		current = minf(current + amount, max_health)
 
 
 func _physics_process(delta: float) -> void:
