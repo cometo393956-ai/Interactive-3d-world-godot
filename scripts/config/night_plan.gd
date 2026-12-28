@@ -10,6 +10,8 @@ enum Event { NONE, FOG, BLIZZARD, BLOOD_MOON }
 ## 2 sends every other group round to the far side of the house.
 @export_range(1, 2) var sides := 1
 @export var event := Event.NONE
+## What the owl says the evening before.
+@export_multiline var warning := ""
 
 
 func count() -> int:

@@ -20,6 +20,11 @@ From the MakeHuman community, CC0, https://static.makehumancommunity.org/assets/
   (*hair01*), `mj_cloth_shoes`, `light_skin_female_freckles` by toigo
 - **Bats and Giant Bat**: *Vampire Bat Animated* by rubberduck, CC0,
   https://opengameart.org/content/vampire-bat-animated
+- **Doe, stag and rabbit**: *Deer Female*, *Old Deer Male* and *Rabbit* by CDmir, CC0,
+  https://opengameart.org/content/deer-female, https://opengameart.org/content/old-deer-male,
+  https://opengameart.org/content/rabbit-0, with browner fur and shorter clips
+- **Raven**: *Raven* by Teh_Bucket, CC0, https://opengameart.org/content/raven-0
+- **Bartholomew the owl**: made for this project
 - Leather: *Fabric Leather 02* by Rob Tuytel, Poly Haven
 
 ## Animations
@@ -70,7 +75,7 @@ From Poly Haven, CC0, https://polyhaven.com/license. Each is at `https://polyhav
 | dark_wood | Dario Barresi, Dimitrios Savva, Rico Cilliers | panels and desk |
 | quatrefoil_jacquard_fabric, velour_velvet | colormass, Rico Cilliers | wallpaper, curtains, shop awning |
 
-The log house, villa, fir trees, dead trees, frosted, blue, twisted and giant trees, shrubs, giant flytraps, pumpkins, Elira's shop, the study's room, desk and orrery, the new parts of the other guns, item pictures, footprints, fog, shaders, fire,
+The log house, villa, fir trees, dead trees, frosted, blue, twisted and giant trees, shrubs, giant flytraps, pumpkins, Elira's shop, the traps, the study's room, desk and orrery, the new parts of the other guns, item pictures, footprints, fog, shaders, fire,
 icicles and the icon were made for this project.
 
 ## Letters

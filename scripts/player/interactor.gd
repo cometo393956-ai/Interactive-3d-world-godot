@@ -3,7 +3,9 @@ extends Node
 ## Finds the closest thing Alex can use, and uses it when he asks to.
 
 ## Null when nothing is in reach.
-var target: Interactable
+var target: Interactable:
+	get:
+		return target if is_instance_valid(target) else null
 
 @onready var _player: Player = owner
 

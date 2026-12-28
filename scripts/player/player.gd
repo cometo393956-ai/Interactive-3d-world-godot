@@ -172,6 +172,11 @@ func eye_position() -> Vector3:
 	return global_position + Vector3.UP * pivot_height()
 
 
+## The way he looks, seen from above.
+func view_yaw() -> float:
+	return _camera_rig.yaw
+
+
 func view_pitch() -> float:
 	return _camera_rig.pitch
 

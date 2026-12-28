@@ -10,3 +10,4 @@
 script = ExtResource("1")
 attackers = Dictionary[ExtResource("2"), int]({ExtResource("ghoul"): 12, ExtResource("bat"): 8})
 boss = ExtResource("giant_bat")
+warning = "This is the last night, Alex. Everything they have is coming. Stand tall. I have already told everyone that you win."

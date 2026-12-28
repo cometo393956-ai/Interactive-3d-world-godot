@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="OwlConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/config/owl_config.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/config/task_config.gd" id="2"]
+[ext_resource type="Resource" path="res://data/tasks/rabbits.tres" id="rabbits"]
+[ext_resource type="Resource" path="res://data/tasks/headshots.tres" id="headshots"]
+[ext_resource type="Resource" path="res://data/tasks/tree.tres" id="tree"]
+[ext_resource type="Resource" path="res://data/tasks/flytrap.tres" id="flytrap"]
+[ext_resource type="Resource" path="res://data/tasks/traps.tres" id="traps"]
+[ext_resource type="Resource" path="res://data/tasks/deer.tres" id="deer"]
+[ext_resource type="Resource" path="res://data/tasks/ghouls.tres" id="ghouls"]
+[ext_resource type="Resource" path="res://data/tasks/bats.tres" id="bats"]
+[ext_resource type="Resource" path="res://data/tasks/daylight.tres" id="daylight"]
+[ext_resource type="Resource" path="res://data/tasks/ravens.tres" id="ravens"]
+
+[resource]
+script = ExtResource("1")
+owl_name = "Bartholomew"
+tasks = Array[ExtResource("2")]([ExtResource("rabbits"), ExtResource("headshots"), ExtResource("tree"), ExtResource("flytrap"), ExtResource("traps"), ExtResource("deer"), ExtResource("ghouls"), ExtResource("bats"), ExtResource("daylight"), ExtResource("ravens")])
+task_xp = 100
+task_coins = 40
+mornings = Array[String](["Good morning! I am Bartholomew, owl of letters, wisest bird north of the school. Miss Lucy sends her regards and a task.", "You are still here! I had a small bet on it. Miss Lucy is pleased, and so is my purse.", "Two nights done. I told the squirrels you were my pupil. Do not embarrass me.", "Good morning. You look dreadful, I look magnificent. All is as it should be.", "Day five. Miss Lucy has stopped biting her pen. That is a compliment.", "Five nights! The school choir is learning a song about you. It rhymes Alex with galaxies, badly.", "The last day, Alex. Tonight it ends. I would shake your hand, but, well. Wings."])
+chatter = Array[String](["Yes, I can talk. No, I will not fetch.", "I have read every book in Miss Lucy's study. Twice. Upside down.", "My monocle is real glass. The eye behind it is even better.", "A head that turns nearly all the way round, and still I never look back.", "Elira gives me honey for free. She says it is my charm. It is.", "Eat something warm before dark. Heroes faint so untidily.", "The blue trees glow on their own. I have asked them why. They were rude about it."])
+done = Array[String](["Task done! I shall tell Miss Lucy I taught you everything.", "Splendid! Almost as good as I would have done it.", "Miss Lucy will be delighted. I have already written the letter, in my best claw.", "Done? Already? I had not even finished my nap."])
+missed = Array[String](["Yesterday's task was not done. I told Miss Lucy it was the weather.", "No task yesterday, no reward. I am not angry, only very, very wise."])
+speaks_after = 2.5

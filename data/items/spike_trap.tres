@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/config/item_config.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/icons/spike_trap.png" id="icon"]
+
+[resource]
+script = ExtResource("1")
+id = &"spike_trap"
+title = "Spike trap"
+note = "Place it with X. 120 damage, three times"
+icon = ExtResource("icon")
+kind = 4
+price = 20

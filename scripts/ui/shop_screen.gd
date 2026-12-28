@@ -31,10 +31,14 @@ func _fill() -> void:
 	var left := _column(columns, "Food and supplies")
 	var right := _column(columns, "Guns")
 	for item in player.bag.catalog.items:
-		if item.price > 0:
+		if item.price > 0 and item.kind != ItemConfig.Kind.TRAP:
 			_offer_item(left, item)
 	for gun in config.guns:
 		_offer_gun(right, gun)
+	right.add_child(UiKit.label("Traps", 24, UiKit.DIM))
+	for item in player.bag.catalog.items:
+		if item.kind == ItemConfig.Kind.TRAP:
+			_offer_item(right, item)
 	_offer_loot(right)
 	_add_close("Leave")
 
@@ -50,7 +54,7 @@ func _column(columns: Control, title: String) -> VBoxContainer:
 func _offer_item(column: Control, item: ItemConfig) -> void:
 	var title := item.title if item.pieces == 1 else "%s x%d" % [item.title, item.pieces]
 	var owned := player.bag.count(item.id)
-	if owned > 0:
+	if owned > 0 and item.kind != ItemConfig.Kind.CRYSTALS:
 		title += "   (you have %d)" % owned
 	if item.kind == ItemConfig.Kind.ARMOUR and player.bag.has_armour:
 		_add_line(column, item.icon, title, item.note, "Yours", Callable())

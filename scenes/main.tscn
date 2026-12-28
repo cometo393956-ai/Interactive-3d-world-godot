@@ -36,6 +36,16 @@
 [ext_resource type="Resource" path="res://data/config/shop.tres" id="42"]
 [ext_resource type="Script" path="res://scripts/ui/bag_screen.gd" id="43"]
 
+[ext_resource type="Script" path="res://scripts/wildlife/wildlife.gd" id="50"]
+[ext_resource type="Resource" path="res://data/config/wildlife.tres" id="51"]
+[ext_resource type="PackedScene" path="res://scenes/wildlife/owl.tscn" id="52"]
+[ext_resource type="Script" path="res://scripts/game/daily_task.gd" id="53"]
+[ext_resource type="Resource" path="res://data/config/owl.tres" id="54"]
+[ext_resource type="Script" path="res://scripts/traps/trap_layer.gd" id="55"]
+[ext_resource type="Resource" path="res://data/config/traps.tres" id="56"]
+[ext_resource type="Material" path="res://assets/materials/place_good.tres" id="57"]
+[ext_resource type="Material" path="res://assets/materials/place_bad.tres" id="58"]
+
 [sub_resource type="ProceduralSkyMaterial" id="skymat"]
 sky_top_color = Color(0.3, 0.45, 0.68, 1)
 sky_horizon_color = Color(0.74, 0.81, 0.9, 1)
@@ -173,6 +183,44 @@ ground = NodePath("../TestGround")
 forest = NodePath("../Forest")
 player = NodePath("../Player")
 
+[node name="Wildlife" type="Node3D" parent="." node_paths=PackedStringArray("clock", "ground", "player", "nav_ground")]
+script = ExtResource("50")
+config = ExtResource("51")
+clock = NodePath("../Clock")
+ground = NodePath("../TestGround")
+player = NodePath("../Player")
+nav_ground = NodePath("../NavGround")
+
+[node name="Traps" type="Node3D" parent="." node_paths=PackedStringArray("player", "house", "ground")]
+script = ExtResource("55")
+rules = ExtResource("56")
+player = NodePath("../Player")
+house = NodePath("../House")
+ground = NodePath("../TestGround")
+good_look = ExtResource("57")
+bad_look = ExtResource("58")
+
+[node name="Task" type="Node" parent="." node_paths=PackedStringArray("clock", "player", "pack", "house", "wildlife", "flytraps", "trap_layer")]
+script = ExtResource("53")
+config = ExtResource("54")
+clock = NodePath("../Clock")
+player = NodePath("../Player")
+pack = NodePath("../VillaMonsters")
+house = NodePath("../House")
+wildlife = NodePath("../Wildlife")
+flytraps = NodePath("../Flytraps")
+trap_layer = NodePath("../Traps")
+
+[node name="Owl" parent="." node_paths=PackedStringArray("clock", "player", "pack", "task", "ground", "watch") groups=["navigation"] instance=ExtResource("52")]
+position = Vector3(4.6, 0, 9.2)
+rotation = Vector3(0, -2.1, 0)
+clock = NodePath("../Clock")
+player = NodePath("../Player")
+pack = NodePath("../VillaMonsters")
+task = NodePath("../Task")
+ground = NodePath("../TestGround")
+watch = NodePath("../NightWatch")
+
 [node name="Exam" type="Node" parent="." node_paths=PackedStringArray("pack", "house", "player")]
 script = ExtResource("31")
 config = ExtResource("32")
@@ -186,8 +234,9 @@ clock = NodePath("../Clock")
 watch = NodePath("../NightWatch")
 player = NodePath("../Player")
 
-[node name="NightWatch" type="Node" parent="." node_paths=PackedStringArray("clock", "pack", "house", "player", "exam", "world")]
+[node name="NightWatch" type="Node" parent="." node_paths=PackedStringArray("clock", "pack", "house", "player", "exam", "world", "task")]
 script = ExtResource("17")
+task = NodePath("../Task")
 exam = NodePath("../Exam")
 world = NodePath("..")
 config = ExtResource("18")
@@ -196,7 +245,11 @@ pack = NodePath("../VillaMonsters")
 house = NodePath("../House")
 player = NodePath("../Player")
 
-[node name="Hud" parent="." node_paths=PackedStringArray("player", "clock", "house", "watch", "forest") instance=ExtResource("4")]
+[node name="Hud" parent="." node_paths=PackedStringArray("player", "clock", "house", "watch", "forest", "exam", "owl", "task", "trap_layer") instance=ExtResource("4")]
+exam = NodePath("../Exam")
+owl = NodePath("../Owl")
+task = NodePath("../Task")
+trap_layer = NodePath("../Traps")
 player = NodePath("../Player")
 clock = NodePath("../Clock")
 house = NodePath("../House")

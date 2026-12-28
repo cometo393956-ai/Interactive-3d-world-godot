@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="TaskConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/config/task_config.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"traps"
+title = "Catch 3 monsters with traps"
+words = "Catch three monsters with traps. Elira sells them. Do not step on one yourself, I have seen it done."
+kind = 4
+goal = 3
+target = &""

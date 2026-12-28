@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="TrapRules" format=3]
+
+[ext_resource type="Script" path="res://scripts/config/trap_rules.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/config/trap_config.gd" id="2"]
+[ext_resource type="Resource" path="res://data/traps/spike_trap.tres" id="3"]
+[ext_resource type="Resource" path="res://data/traps/frost_rune.tres" id="4"]
+
+[resource]
+script = ExtResource("1")
+kinds = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4")])
+house_range = 45.0
+most = 12
+gap = 1.6
+reach = 2.4

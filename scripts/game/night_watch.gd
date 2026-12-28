@@ -16,6 +16,7 @@ signal ended(won: bool, reason: String)
 @export var player: Player
 @export var exam: Exam
 @export var world: World
+@export var task: DailyTask
 
 var is_over := false
 ## Tonight's attackers are dead and nobody hunts Alex.
@@ -106,11 +107,13 @@ func _on_phase_changed(phase: GameClock.Phase) -> void:
 		if count > 0:
 			announced.emit("Night %d. %d attackers are coming!" % [clock.day, count])
 	elif phase == GameClock.Phase.DAY:
+		task.end_day()
 		exam.note_dawn()
 		if clock.day > config.nights_to_win and Game.mode == Game.Mode.STORY:
 			_end(true, "You held the house for %d nights." % config.nights_to_win)
 		else:
 			house.mend()
+			task.start_day(clock.day)
 			announced.emit("Day %d. The door is mended and the house repaired." % clock.day)
 			world.keep_morning.call_deferred()
 

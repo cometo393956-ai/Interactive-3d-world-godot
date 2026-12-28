@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="AnimalConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/config/animal_config.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/wildlife/raven.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"raven"
+title = "Raven"
+scene = ExtResource("2")
+max_health = 25.0
+loot = Dictionary[StringName, int]({&"feather": 3})
+groups = 3
+group_size = Vector2i(2, 4)
+group_spread = 5.0
+walk_speed = 0.5
+run_speed = 9.0
+acceleration = 16.0
+turn_speed = 5.0
+roam = 4.0
+pause = Vector2(6, 15)
+fear_range = 14.0
+flight = Vector2(35, 65)

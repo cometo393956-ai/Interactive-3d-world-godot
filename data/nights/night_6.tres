@@ -8,3 +8,4 @@
 [resource]
 script = ExtResource("1")
 attackers = Dictionary[ExtResource("2"), int]({ExtResource("ghoul"): 13, ExtResource("bat"): 10})
+warning = "The moon rises red tonight. They will all be faster. I have packed a small bag, only as a precaution."

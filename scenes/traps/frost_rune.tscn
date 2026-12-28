@@ -1,0 +1,59 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/traps/trap.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/traps/trap_look.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/game/interactable.gd" id="3"]
+[ext_resource type="PackedScene" path="res://assets/models/frost_rune/frost_rune.gltf" id="4"]
+[ext_resource type="Material" path="res://assets/materials/frost_glow.tres" id="5"]
+[ext_resource type="AudioStream" path="res://assets/sounds/flytrap/bite.wav" id="6"]
+
+[sub_resource type="BoxMesh" id="bit"]
+material = ExtResource("5")
+size = Vector3(0.09, 0.09, 0.09)
+
+[node name="Trap" type="Node3D" node_paths=PackedStringArray("look")]
+script = ExtResource("1")
+look = NodePath("Look")
+
+[node name="Look" type="Node3D" parent="." node_paths=PackedStringArray("glow", "light", "burst", "sound")]
+script = ExtResource("2")
+glow = NodePath("Model/Glow")
+light = NodePath("Light")
+burst = NodePath("Burst")
+sound = NodePath("Sound")
+
+[node name="Model" parent="Look" instance=ExtResource("4")]
+
+[node name="Sound" type="AudioStreamPlayer3D" parent="Look"]
+stream = ExtResource("6")
+volume_db = 4.0
+pitch_scale = 1.7
+max_distance = 60.0
+
+[node name="Light" type="OmniLight3D" parent="Look"]
+position = Vector3(0, 0.5, 0)
+light_color = Color(0.45, 0.8, 1, 1)
+light_energy = 0.7
+omni_range = 3.5
+
+[node name="Burst" type="CPUParticles3D" parent="Look"]
+position = Vector3(0, 0.3, 0)
+emitting = false
+one_shot = true
+amount = 90
+lifetime = 0.9
+explosiveness = 0.95
+mesh = SubResource("bit")
+emission_shape = 1
+emission_sphere_radius = 0.5
+direction = Vector3(0, 1, 0)
+spread = 80.0
+gravity = Vector3(0, -7, 0)
+initial_velocity_min = 3.0
+initial_velocity_max = 8.0
+scale_amount_min = 0.4
+scale_amount_max = 1.3
+
+[node name="PickUp" type="Node3D" parent="."]
+script = ExtResource("3")
+radius = 1.3

@@ -3,6 +3,9 @@ extends Node
 ## Keeps count of what Alex does during his exam, pays him for the monsters
 ## that die, and works out his grade.
 
+## A new day: what happened since the last one, for the dawn report.
+signal dawned(report: Dictionary)
+
 @export var config: ExamConfig
 @export var pack: VillaMonsters
 @export var house: House
@@ -16,12 +19,16 @@ var deaths := 0
 ## Share of its health the house had left at each dawn.
 var dawns: Array[float] = []
 
+var _today := _new_report()
+
 
 func _ready() -> void:
 	add_to_group(Progress.SAVED)
 	player.gun.shot_done.connect(_on_shot)
 	player.gun.hit_landed.connect(_on_hit)
 	pack.monster_died.connect(_on_monster_died)
+	house.struck.connect(func(damage: float, _at: Vector3) -> void: _today.house_damage += damage)
+	player.progress.coins_changed.connect(func(_coins: int, change: int) -> void: _today.coins += maxi(change, 0))
 
 
 func accuracy() -> float:
@@ -31,11 +38,15 @@ func accuracy() -> float:
 ## Call it before the house is repaired.
 func note_dawn() -> void:
 	dawns.append(house.health.current / house.health.max_health)
+	var report := _today
+	_today = _new_report()
+	dawned.emit(report)
 
 
 ## What he gets for a monster, whoever or whatever killed it.
 func reward(monster: MonsterConfig) -> void:
 	kills += 1
+	_today.kills += 1
 	player.progress.add_coins(monster.coins)
 	player.progress.add_xp(monster.xp)
 
@@ -78,14 +89,21 @@ func from_save(data: Dictionary) -> void:
 
 func _on_shot(hit_a_body: bool) -> void:
 	shots += 1
+	_today.shots += 1
 	if hit_a_body:
 		hits += 1
+		_today.hits += 1
 
 
 func _on_hit(hit: Hit) -> void:
 	if hit.headshot:
 		headshots += 1
+		_today.headshots += 1
 
 
 func _on_monster_died(monster: Monster) -> void:
 	reward(monster.config)
+
+
+func _new_report() -> Dictionary:
+	return {"kills": 0, "shots": 0, "hits": 0, "headshots": 0, "house_damage": 0.0, "coins": 0}

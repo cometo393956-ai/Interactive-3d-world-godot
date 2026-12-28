@@ -11,6 +11,8 @@ var crouch := false
 ## Held down
 var aim := false
 var fire := false
+## Set while he holds a trap: the trigger puts it down instead of firing.
+var places := false
 
 var _jump_queued := false
 var _reload_queued := false
@@ -19,6 +21,8 @@ var _interact_queued := false
 var _gun_choice := 0
 var _food_queued := false
 var _potion_queued := false
+var _trap_queued := false
+var _place_queued := false
 var _look := Vector2.ZERO
 
 
@@ -97,6 +101,28 @@ func queue_potion() -> void:
 func take_potion() -> bool:
 	var queued := _potion_queued
 	_potion_queued = false
+	return queued
+
+
+func queue_trap() -> void:
+	_trap_queued = true
+
+
+## True once per press.
+func take_trap() -> bool:
+	var queued := _trap_queued
+	_trap_queued = false
+	return queued
+
+
+func queue_place() -> void:
+	_place_queued = true
+
+
+## True once per press.
+func take_place() -> bool:
+	var queued := _place_queued
+	_place_queued = false
 	return queued
 
 

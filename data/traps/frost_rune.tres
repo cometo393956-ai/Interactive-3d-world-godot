@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="TrapConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/config/trap_config.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/traps/frost_rune.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"frost_rune"
+title = "Frost rune"
+scene = ExtResource("2")
+trigger_radius = 1.4
+harm_radius = 4.0
+damage = 60.0
+uses = 2
+rearm_time = 6.0
+slow_scale = 0.35
+slow_seconds = 6.0

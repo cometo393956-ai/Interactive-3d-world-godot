@@ -14,6 +14,10 @@ const SLEEP_TIME := 2.0
 @export var house: House
 @export var watch: NightWatch
 @export var forest: Forest
+@export var exam: Exam
+@export var owl: Owl
+@export var task: DailyTask
+@export var trap_layer: TrapLayer
 
 var _elapsed := 0.0
 var _frames := 0
@@ -26,6 +30,7 @@ var _alarm_left := 0.0
 @onready var _effects: Label = $Effects
 @onready var _clock: Label = $Clock
 @onready var _status: Label = $Status
+@onready var _task: Label = $Task
 @onready var _news: Label = $News
 @onready var _alarm: Label = $Alarm
 @onready var _prompt: Label = $Prompt
@@ -55,6 +60,13 @@ func _ready() -> void:
 		tree.struck.connect(_show_grip)
 	watch.announced.connect(_show_news)
 	watch.slept.connect(_show_sleep)
+	exam.dawned.connect(func(report: Dictionary) -> void:
+		if not watch.is_over:
+			$DawnReport.show_day(clock.day, report))
+	owl.spoke.connect(func(text: String) -> void: $Speech.say(owl.config.owl_name, text))
+	task.finished.connect(func(_done: TaskConfig) -> void:
+		_show_news("Task done!   +%d XP, +%d coins" % [owl.config.task_xp, owl.config.task_coins]))
+	trap_layer.said.connect(_show_alarm_text)
 	watch.ended.connect(func(_won: bool, _reason: String) -> void: hide())
 
 
@@ -106,6 +118,7 @@ func _show_sleep() -> void:
 func _process(delta: float) -> void:
 	_clock.text = clock.clock_text()
 	_status.text = watch.status_text()
+	_task.text = task.text()
 	_purse.text = "%d coins    %d crystals%s" % [player.progress.coins, player.bag.crystals, "    armour" if player.bag.has_armour else ""]
 	_effects.text = player.effects.text()
 	_news_left = maxf(_news_left - delta, 0.0)

@@ -12,8 +12,13 @@
 [ext_resource type="Resource" path="res://data/items/potion.tres" id="potion"]
 [ext_resource type="Resource" path="res://data/items/crystals.tres" id="crystals"]
 [ext_resource type="Resource" path="res://data/items/armour.tres" id="armour"]
+[ext_resource type="Resource" path="res://data/items/spike_trap.tres" id="spike_trap"]
+[ext_resource type="Resource" path="res://data/items/frost_rune.tres" id="frost_rune"]
+[ext_resource type="Resource" path="res://data/items/hide.tres" id="hide"]
+[ext_resource type="Resource" path="res://data/items/raw_meat.tres" id="raw_meat"]
+[ext_resource type="Resource" path="res://data/items/feather.tres" id="feather"]
 
 [resource]
 script = ExtResource("1")
-items = Array[ExtResource("3")]([ExtResource("rice"), ExtResource("milk"), ExtResource("fruit"), ExtResource("soup"), ExtResource("honey"), ExtResource("meat"), ExtResource("potion"), ExtResource("crystals"), ExtResource("armour")])
+items = Array[ExtResource("3")]([ExtResource("rice"), ExtResource("milk"), ExtResource("fruit"), ExtResource("soup"), ExtResource("honey"), ExtResource("meat"), ExtResource("potion"), ExtResource("crystals"), ExtResource("armour"), ExtResource("spike_trap"), ExtResource("frost_rune"), ExtResource("hide"), ExtResource("raw_meat"), ExtResource("feather")])
 effects = ExtResource("2")

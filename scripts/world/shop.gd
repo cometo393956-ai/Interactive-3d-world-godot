@@ -4,7 +4,8 @@ extends Node3D
 ## shutter comes down and she goes home by a way of her own.
 
 const SHUT_TIME := 1.2
-const OPEN_HEIGHT := 1.15
+# How much of the shutter is still seen when it is rolled up.
+const ROLLED_UP := 0.06
 const TURN_SPEED := 3.0
 const LOOK_RANGE := 9.0
 const TALK_TIME := 4.0
@@ -55,7 +56,9 @@ func _serve() -> void:
 
 ## The shutter is part of the model, but moves by itself.
 func _model_shutter() -> void:
-	$Model.find_child("shutter").reparent(_shutter, false)
+	var planks: Node3D = $Model.find_child("shutter")
+	planks.reparent(_shutter, false)
+	planks.position.y = -_shutter.position.y
 
 
 func _update(slowly: bool) -> void:
@@ -63,8 +66,9 @@ func _update(slowly: bool) -> void:
 	_counter.is_usable = is_open
 	_counter.prompt = "Shop with Elira" if is_open else "Elira's shop is closed. She opens at 06:00"
 	_elira.visible = is_open
-	var height := OPEN_HEIGHT if is_open else 0.0
+	$Shutter/ShutterBody/Shape.set_deferred("disabled", is_open)
+	var length := ROLLED_UP if is_open else 1.0
 	if slowly:
-		create_tween().tween_property(_shutter, "position:y", height, SHUT_TIME)
+		create_tween().tween_property(_shutter, "scale:y", length, SHUT_TIME)
 	else:
-		_shutter.position.y = height
+		_shutter.scale.y = length

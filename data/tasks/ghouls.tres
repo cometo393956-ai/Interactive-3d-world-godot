@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="TaskConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/config/task_config.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"ghouls"
+title = "Kill 6 ghouls"
+words = "Six ghouls before the next dawn. They are slow, ugly and never read a book. You will manage."
+kind = 5
+goal = 6
+target = &"ghoul"
