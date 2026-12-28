@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="GroundConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/config/ground_config.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+world_seed = 7
+size = 240
+hill_height = 9.0
+tree_count = 170
+rock_count = 45

@@ -1,0 +1,31 @@
+class_name PlayerConfig
+extends Resource
+## Balance values for Alex's movement and camera. Edit data/config/player.tres.
+
+@export_group("Movement")
+@export var walk_speed := 4.0
+@export var sprint_speed := 7.0
+@export var crouch_speed := 2.0
+@export var ground_acceleration := 40.0
+@export var air_acceleration := 10.0
+@export var jump_height := 1.1
+@export var gravity := 20.0
+@export var turn_speed := 12.0
+
+@export_group("Body")
+@export var stand_height := 1.8
+@export var crouch_height := 1.1
+@export var crouch_transition_speed := 10.0
+
+@export_group("Camera")
+## Degrees turned per pixel of mouse movement.
+@export var mouse_sensitivity := 0.12
+@export var min_pitch := -70.0
+@export var max_pitch := 60.0
+@export var camera_distance := 3.6
+@export var shoulder_offset := 0.45
+## Camera pivot below the top of the head.
+@export var pivot_below_head := 0.15
+@export var camera_radius := 0.2
+@export var camera_return_speed := 6.0
+@export var field_of_view := 70.0

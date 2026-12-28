@@ -1,0 +1,85 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/materials/cloth.tres" id="1"]
+[ext_resource type="Material" path="res://assets/materials/skin.tres" id="2"]
+[ext_resource type="Material" path="res://assets/materials/scarf.tres" id="3"]
+[ext_resource type="Material" path="res://assets/materials/wood.tres" id="4"]
+[ext_resource type="Script" path="res://scripts/player/player.gd" id="5"]
+[ext_resource type="Resource" path="res://data/config/player.tres" id="6"]
+[ext_resource type="Script" path="res://scripts/player/keyboard_mouse_input.gd" id="7"]
+[ext_resource type="Script" path="res://scripts/player/camera_rig.gd" id="8"]
+
+[sub_resource type="CapsuleShape3D" id="shape"]
+resource_local_to_scene = true
+radius = 0.35
+height = 1.8
+
+[sub_resource type="CapsuleMesh" id="body"]
+material = ExtResource("1")
+radius = 0.3
+height = 1.45
+
+[sub_resource type="SphereMesh" id="head"]
+material = ExtResource("2")
+radius = 0.17
+height = 0.36
+
+[sub_resource type="TorusMesh" id="scarf"]
+material = ExtResource("3")
+inner_radius = 0.12
+outer_radius = 0.23
+
+[sub_resource type="BoxMesh" id="pack"]
+material = ExtResource("4")
+size = Vector3(0.4, 0.5, 0.2)
+
+[sub_resource type="BoxMesh" id="nose"]
+material = ExtResource("2")
+size = Vector3(0.05, 0.06, 0.08)
+
+[node name="Player" type="CharacterBody3D" node_paths=PackedStringArray("input")]
+collision_layer = 2
+floor_snap_length = 0.35
+floor_max_angle = 0.82
+script = ExtResource("5")
+config = ExtResource("6")
+input = NodePath("Input")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.9, 0)
+shape = SubResource("shape")
+
+[node name="Input" type="Node" parent="."]
+script = ExtResource("7")
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="Body" type="MeshInstance3D" parent="Visual"]
+position = Vector3(0, 0.725, 0)
+mesh = SubResource("body")
+
+[node name="Head" type="MeshInstance3D" parent="Visual"]
+position = Vector3(0, 1.6, 0)
+mesh = SubResource("head")
+
+[node name="Scarf" type="MeshInstance3D" parent="Visual"]
+position = Vector3(0, 1.42, 0)
+mesh = SubResource("scarf")
+
+[node name="Pack" type="MeshInstance3D" parent="Visual"]
+position = Vector3(0, 1.05, 0.32)
+mesh = SubResource("pack")
+
+[node name="Nose" type="MeshInstance3D" parent="Visual"]
+position = Vector3(0, 1.59, -0.18)
+mesh = SubResource("nose")
+
+[node name="CameraRig" type="Node3D" parent="."]
+physics_interpolation_mode = 2
+top_level = true
+script = ExtResource("8")
+
+[node name="Camera" type="Camera3D" parent="CameraRig"]
+current = true
+near = 0.08
+far = 600.0
