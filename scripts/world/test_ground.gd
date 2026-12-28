@@ -1,15 +1,17 @@
 class_name TestGround
 extends StaticBody3D
-## Snowy hills with placeholder trees and rocks, generated from GroundConfig.
+## Snowy hills with fir trees and rocks, generated from GroundConfig.
 
 const BORDER_HEIGHT := 60.0
 const BORDER_INSET := 3.0
+# Trees and rocks are drawn in square patches, so those out of view are skipped.
+const PATCH := 60.0
 
 @export var config: GroundConfig
 @export var snow: Material
-@export var bark: Material
-@export var needles: Material
-@export var stone: Material
+## Scenes whose meshes are the kinds of tree and of rock.
+@export var trees: Array[PackedScene] = []
+@export var rocks: Array[PackedScene] = []
 
 var _noise := FastNoiseLite.new()
 var _villa_height := 0.0
@@ -24,8 +26,9 @@ func _ready() -> void:
 	_villa_height = _noise.get_noise_2dv(config.villa_position) * config.hill_height
 	_build_ground()
 	_build_border()
-	_scatter(_tree_mesh(), config.tree_count, Vector2(0.8, 1.5), _tree_shape(), 1.5)
-	_scatter(_rock_mesh(), config.rock_count, Vector2(0.5, 1.6), _rock_shape(), 0.1)
+	var tree_spots := _scatter(_meshes_in(trees), config.tree_count, Vector2(0.8, 1.5), _tree_shape(), 1.5)
+	_grow_young_trees(tree_spots, _meshes_in(trees))
+	_scatter(_meshes_in(rocks), config.rock_count, Vector2(0.5, 1.6), _rock_shape(), 0.1)
 
 
 func height_at(x: float, z: float) -> float:
@@ -85,25 +88,70 @@ func _build_border() -> void:
 		_add_shape(shape, Transform3D(Basis.IDENTITY, normal * edge))
 
 
-func _scatter(mesh: Mesh, count: int, scale_range: Vector2, shape: Shape3D, shape_height: float) -> void:
-	var multimesh := MultiMesh.new()
-	multimesh.transform_format = MultiMesh.TRANSFORM_3D
-	multimesh.mesh = mesh
-	multimesh.instance_count = count
+## Returns where everything was put.
+func _scatter(meshes: Array[Mesh], count: int, scale_range: Vector2, shape: Shape3D, shape_height: float) -> PackedVector2Array:
+	# (kind, patch x, patch z) -> where that kind stands in that patch.
+	var patches: Dictionary[Vector3i, Array] = {}
+	var spots := PackedVector2Array()
 	var limit := config.size * 0.5 - BORDER_INSET * 2.0
 	for i in count:
 		var spot := Vector2.ZERO
 		while _is_kept_clear(spot):
 			spot = Vector2(_rng.randf_range(-limit, limit), _rng.randf_range(-limit, limit))
+		spots.append(spot)
 		var size := _rng.randf_range(scale_range.x, scale_range.y)
 		var turn := Basis(Vector3.UP, _rng.randf() * TAU)
 		var origin := Vector3(spot.x, height_at(spot.x, spot.y), spot.y)
-		multimesh.set_instance_transform(i, Transform3D(turn.scaled(Vector3.ONE * size), origin))
+		var patch := Vector3i(i % meshes.size(), floori(spot.x / PATCH), floori(spot.y / PATCH))
+		patches.get_or_add(patch, []).append(Transform3D(turn.scaled(Vector3.ONE * size), origin))
 		# Physics shapes must not be scaled, so each size gets its own copy.
 		_add_shape(_scaled_shape(shape, size), Transform3D(turn, origin + Vector3.UP * shape_height * size))
+	for patch in patches:
+		_add_patch(meshes[patch.x], patches[patch])
+	return spots
+
+
+## Little firs round the big ones. They stop nobody.
+func _grow_young_trees(tree_spots: PackedVector2Array, meshes: Array[Mesh]) -> void:
+	# A chance of its own keeps the rocks where the seed always put them.
+	var chance := RandomNumberGenerator.new()
+	chance.seed = config.world_seed + 1
+	var limit := config.size * 0.5 - BORDER_INSET
+	var patches: Dictionary[Vector3i, Array] = {}
+	for tree in tree_spots:
+		for i in chance.randi_range(0, config.young_trees):
+			var spot := tree + Vector2.from_angle(chance.randf() * TAU) * chance.randf_range(1.6, 5.0)
+			var turn := Basis(Vector3.UP, chance.randf() * TAU)
+			var size := chance.randf_range(0.12, 0.34)
+			if _is_kept_clear(spot) or absf(spot.x) > limit or absf(spot.y) > limit:
+				continue
+			var patch := Vector3i(i % meshes.size(), floori(spot.x / PATCH), floori(spot.y / PATCH))
+			var origin := Vector3(spot.x, height_at(spot.x, spot.y), spot.y)
+			patches.get_or_add(patch, []).append(Transform3D(turn.scaled(Vector3.ONE * size), origin))
+	for patch in patches:
+		_add_patch(meshes[patch.x], patches[patch])
+
+
+func _add_patch(mesh: Mesh, places: Array) -> void:
+	var multimesh := MultiMesh.new()
+	multimesh.transform_format = MultiMesh.TRANSFORM_3D
+	multimesh.mesh = mesh
+	multimesh.instance_count = places.size()
+	for i in places.size():
+		multimesh.set_instance_transform(i, places[i])
 	var instance := MultiMeshInstance3D.new()
 	instance.multimesh = multimesh
 	add_child(instance)
+
+
+func _meshes_in(scenes: Array[PackedScene]) -> Array[Mesh]:
+	var meshes: Array[Mesh] = []
+	for scene in scenes:
+		var root := scene.instantiate()
+		for node: MeshInstance3D in root.find_children("*", "MeshInstance3D", true, false):
+			meshes.append(node.mesh)
+		root.free()
+	return meshes
 
 
 func _is_kept_clear(spot: Vector2) -> bool:
@@ -129,45 +177,11 @@ func _add_shape(shape: Shape3D, at: Transform3D) -> void:
 	add_child(collision)
 
 
-func _tree_mesh() -> Mesh:
-	var trunk := _cone(0.16, 0.22, 1.6)
-	var mesh := ArrayMesh.new()
-	var tool := SurfaceTool.new()
-	tool.append_from(trunk, 0, Transform3D(Basis.IDENTITY, Vector3(0, 0.7, 0)))
-	tool.commit(mesh)
-	mesh.surface_set_material(0, bark)
-	tool = SurfaceTool.new()
-	for layer: Vector3 in [Vector3(1.7, 2.2, 2.2), Vector3(1.3, 2.0, 3.4), Vector3(0.85, 1.8, 4.6)]:
-		# x = radius, y = height, z = centre height
-		tool.append_from(_cone(0.0, layer.x, layer.y), 0, Transform3D(Basis.IDENTITY, Vector3(0, layer.z, 0)))
-	tool.commit(mesh)
-	mesh.surface_set_material(1, needles)
-	return mesh
-
-
-func _cone(top: float, bottom: float, height: float) -> CylinderMesh:
-	var cone := CylinderMesh.new()
-	cone.top_radius = top
-	cone.bottom_radius = bottom
-	cone.height = height
-	cone.radial_segments = 10
-	cone.rings = 1
-	return cone
-
-
 func _tree_shape() -> Shape3D:
 	var shape := CylinderShape3D.new()
 	shape.radius = 0.25
 	shape.height = 3.0
 	return shape
-
-
-func _rock_mesh() -> Mesh:
-	var rock := SphereMesh.new()
-	rock.radial_segments = 9
-	rock.rings = 5
-	rock.material = stone
-	return rock
 
 
 func _rock_shape() -> Shape3D:

@@ -1,5 +1,51 @@
 # Credits
-No third-party art, sound or fonts are used yet. All shapes, materials and
-the icon were made for this project.
+Every model, texture and animation from others is **CC0** (public domain, no
+credit required). They are credited here anyway. No site that needs a login was used.
 
+## Characters
+From the MakeHuman community, CC0, https://static.makehumancommunity.org/assets/assetpacks.html
+- **Alex**: MakeHuman base body, skin `young_caucasian_male`, hair `short02`, brows, lashes,
+  eyes, `male_casualsuit05` (pack *makehuman_system_assets*); `viking_boots` by rehmanpolanski
+  (*suits02*); `gloves_short` by toigo (*gloves01*); knit of `fisherman_sweater` by toigo
+  for scarf and blanket (*shirts01*). Backpack, straps and scarf shapes: made for this project
+- **Ghoul**: MakeHuman base body, skin `old_caucasian_male`, `teeth_base`
+  (*makehuman_system_assets*); wounds of `zombie_skin` by naim_abbassi (*skins03*);
+  `monk_robe` by donitz (*suits02*), torn for this project
+- Leather: *Fabric Leather 02* by Rob Tuytel, Poly Haven
+
+## Animations
+By Quaternius, CC0. Moved onto these bodies, with new rifle poses made for this project.
+- Universal Animation Library, https://opengameart.org/content/universal-animation-library
+- Universal Animation Library 2, https://opengameart.org/content/universal-animation-library-2
+
+## Rifle, nature, house and furniture
+From Poly Haven, CC0, https://polyhaven.com/license. Each is at `https://polyhaven.com/a/<id>`.
+
+| id | made by | used for |
+|---|---|---|
+| bolt_action_rifle_7_62 | Mateusz Sadek | Ember Rifle (crystals and runes made for this project) |
+| fir_sapling | Rob Tuytel, Rico Cilliers | boughs of the fir trees |
+| pine_bark | Dimitrios Savva | tree trunks |
+| rock_07, rock_09 | Jenelle van Heerden | rocks |
+| namaqualand_boulder_05 | Jenelle van Heerden, Dario Barresi | rocks |
+| snow_02 | Rob Tuytel | snow |
+| rough_wood | Rob Tuytel | logs, beams, frames, front door |
+| weathered_brown_planks | Dimitrios Savva, Rico Cilliers | inner walls, railings |
+| dark_wooden_planks | Amal Kumar | floors, stairs, porch |
+| stone_wall_04 | Amal Kumar | chimney, fireplace, foundation |
+| castle_wall_slates | Rob Tuytel | villa |
+| dirty_carpet | Rohit Seervi | rug |
+| GothicBed_01, ClassicNightstand_01 | Kirill Sannikov | bedroom |
+| wooden_table_02 | Serhii Khromov | table |
+| painted_wooden_chair_01, wicker_basket_01 | Kuutti Siitonen | chairs, baskets |
+| wooden_bookshelf_worn, wooden_axe_02 | Ulan Cabanilla | shelf, axe |
+| Lantern_01 | Rajil Jose Macatangay | lanterns indoors |
+| wooden_lantern_01, wine_barrel_01, wooden_bucket_01 | James Ray Cock | porch lantern, barrels, buckets |
+| wooden_crate_02 | James Ray Cock, Jurita Burger | crates |
+| tree_stump_01 | Rob Tuytel | chopping block |
+
+The log house, fir trees, shaders, fire, icicles and the icon were made for this project.
+
+## Tools
 - Godot Engine 4.8, MIT licence, https://godotengine.org/license
+- Blender and its MPFB add-on (GPL) built the models. They are not part of the game

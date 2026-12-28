@@ -15,6 +15,8 @@ extends Resource
 @export var villa_flat_radius := 33.0
 @export var villa_blend_radius := 48.0
 @export var tree_count := 170
+## At most this many little firs round each tree. They have no collision.
+@export var young_trees := 3
 @export var rock_count := 45
 ## No trees or rocks closer to the house than this.
 @export var clear_radius := 20.0
