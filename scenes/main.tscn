@@ -60,6 +60,8 @@
 [ext_resource type="Script" path="res://scripts/effects/triumphs.gd" id="83"]
 [ext_resource type="PackedScene" path="res://scenes/effects/kill.tscn" id="84"]
 [ext_resource type="PackedScene" path="res://scenes/effects/level_up.tscn" id="85"]
+[ext_resource type="Script" path="res://scripts/game/hints.gd" id="86"]
+[ext_resource type="Resource" path="res://data/config/hints.tres" id="87"]
 
 [sub_resource type="ProceduralSkyMaterial" id="skymat"]
 sky_top_color = Color(0.3, 0.45, 0.68, 1)
@@ -303,7 +305,7 @@ pack = NodePath("../VillaMonsters")
 house = NodePath("../House")
 player = NodePath("../Player")
 
-[node name="Hud" parent="." node_paths=PackedStringArray("player", "clock", "house", "watch", "forest", "exam", "owl", "task", "trap_layer", "dens", "border", "portal") instance=ExtResource("4")]
+[node name="Hud" parent="." node_paths=PackedStringArray("player", "clock", "house", "watch", "forest", "exam", "owl", "task", "trap_layer", "dens", "border", "portal", "hints") instance=ExtResource("4")]
 dens = NodePath("../Dens")
 border = NodePath("../CloudBorder")
 portal = NodePath("../SchoolPortal")
@@ -316,6 +318,7 @@ clock = NodePath("../Clock")
 house = NodePath("../House")
 watch = NodePath("../NightWatch")
 forest = NodePath("../Forest")
+hints = NodePath("../Hints")
 
 [node name="BagScreen" type="CanvasLayer" parent="." node_paths=PackedStringArray("player")]
 script = ExtResource("43")
@@ -370,3 +373,18 @@ script = ExtResource("83")
 player = NodePath("../Player")
 kill_scene = ExtResource("84")
 level_scene = ExtResource("85")
+
+[node name="Hints" type="Node" parent="." node_paths=PackedStringArray("player", "clock", "watch", "house", "dens", "owl", "weather", "wildlife", "flytraps", "forest")]
+script = ExtResource("86")
+config = ExtResource("87")
+player = NodePath("../Player")
+clock = NodePath("../Clock")
+watch = NodePath("../NightWatch")
+house = NodePath("../House")
+dens = NodePath("../Dens")
+owl = NodePath("../Owl")
+weather = NodePath("../Weather")
+wildlife = NodePath("../Wildlife")
+flytraps = NodePath("../Flytraps")
+forest = NodePath("../Forest")
+places = Dictionary[StringName, NodePath]({&"shop": NodePath("../Shop"), &"owl": NodePath("../Owl"), &"villa": NodePath("../Villa"), &"pumpkins": NodePath("../Pumpkins"), &"swamp": NodePath("../Swamp"), &"lake": NodePath("../Lake")})

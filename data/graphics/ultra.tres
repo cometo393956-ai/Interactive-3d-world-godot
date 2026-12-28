@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="GraphicsConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/config/graphics_config.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+title = "Ultra"
+scale = 1.0
+msaa = 2
+detail_loss = 0.5
+bounce_light = true
+sun_shadow = 8192
+lamp_shadow = 8192
+shadow_softness = 4
+shadow_reach = 1.5
+fog_grid = Vector2i(128, 96)
+forest_reach = 1.5

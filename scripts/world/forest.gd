@@ -67,6 +67,8 @@ var _limit := 0.0
 var _villa := Vector2.ZERO
 # Square of the land -> the plants in it.
 var _tree_cells: Dictionary[Vector2i, Array] = {}
+# Of every group of plants: close by, far away or null, and where they change.
+var _drawn: Array[Array] = []
 var _bush_cells: Dictionary[Vector2i, Array] = {}
 # [mesh, patch x, patch z] -> what grows there.
 var _patches: Dictionary[Array, Array] = {}
@@ -84,6 +86,7 @@ var _creak_left := 3.0
 
 
 func _ready() -> void:
+	add_to_group(Graphics.GROUP)
 	_limit = ground.config.size * 0.5 - EDGE
 	_villa = ground.config.villa_position
 	_set_noise(_groups, 11, 1.0 / config.group_distance, 2)
@@ -361,13 +364,22 @@ func _draw_all() -> void:
 		var mesh: Mesh = patch[0]
 		var sort := _sort_of[mesh]
 		var near := _draw(mesh, _patches[patch])
-		near.visibility_range_end = sort.near_until
+		var far: MultiMeshInstance3D = null
 		if mesh in _far_of:
-			var far := _draw(_far_of[mesh], _patches[patch])
-			far.visibility_range_begin = sort.near_until
+			far = _draw(_far_of[mesh], _patches[patch])
 			far.visibility_range_end = FAR_UNTIL # The haze hides the rest.
 			far.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF # Too far to see.
+		_drawn.append([near, far, sort.near_until])
 	_patches.clear()
+	use_graphics(Graphics.level())
+
+
+func use_graphics(level: GraphicsConfig) -> void:
+	for group in _drawn:
+		var until: float = group[2] * level.forest_reach
+		group[0].visibility_range_end = until
+		if group[1] != null:
+			group[1].visibility_range_begin = until
 
 
 func _draw(mesh: Mesh, places: Array) -> MultiMeshInstance3D:

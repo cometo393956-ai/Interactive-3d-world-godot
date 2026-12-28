@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="HintsConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/config/hints_config.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+notes = Dictionary[StringName, PackedStringArray]({
+&"walk": PackedStringArray("Moving about", "WASD to walk, Shift to run, Space to jump, Ctrl to crouch, Q to dodge."),
+&"shoot": PackedStringArray("Your Ember Rifle", "Hold the right mouse button to aim and press the left one to shoot. R loads it again. Hits on the head do double damage."),
+&"shop": PackedStringArray("Elira the elf", "She sells food, crystals, guns and traps by day, and buys what you hunt. Press E at her counter."),
+&"owl": PackedStringArray("Bartholomew the owl", "Press E to talk to him. He knows which monsters come tonight and gives you a small task each day."),
+&"villa": PackedStringArray("The haunted villa", "Monsters guard it by day and leave you alone until you shoot. Killing some now means fewer tonight. There are rooms inside."),
+&"animal": PackedStringArray("Something to hunt", "Crouch with Ctrl to come closer. Shoot it, then press E to take its meat and hide."),
+&"hungry": PackedStringArray("You are hungry", "Press F to eat. With an empty stomach you stop healing and lose health."),
+&"hurt": PackedStringArray("You are hurt", "Press H to drink a healing potion. Elira sells them."),
+&"crystals": PackedStringArray("Few crystals left", "Crystals are the ammunition for every gun. Buy more from Elira before night."),
+&"flytrap": PackedStringArray("Giant flytrap", "It bites whoever comes close, monsters too. Lead them past it, or shoot it first."),
+&"tree": PackedStringArray("A tree to climb", "Press E to climb up. Monsters shake the trunk until you fall, so do not stay too long."),
+&"pumpkins": PackedStringArray("Pumpkins", "They break when shot. Good for practising your aim."),
+&"cave": PackedStringArray("A cave", "Caves hold coins, gems and lost pages, and something that guards them. Save some crystals for the way back."),
+&"lake": PackedStringArray("The frozen lake", "The ice carries you, but there is nowhere to hide on it."),
+&"swamp": PackedStringArray("The swamp", "The mud slows you down. Do not let something fast catch you here."),
+&"gem": PackedStringArray("A magic gem", "Elira pays well for gems."),
+&"page": PackedStringArray("A lost page", "Every page of the old spell book adds to your grade. There are five."),
+&"portal": PackedStringArray("The monsters' portal", "Shoot it until it breaks and fewer monsters attack tonight. It is whole again in the morning."),
+&"evening": PackedStringArray("Night is coming", "Go home before dark. Shut the front door with E and choose a window or the balcony."),
+&"night": PackedStringArray("The first attack", "The house must stand until morning. Shoot the monsters that beat on its walls and door."),
+&"cleared": PackedStringArray("You made it", "When all attackers are dead, sleep in your bed upstairs. It heals you and brings the morning."),
+&"morning": PackedStringArray("A new day", "Part of the house is repaired. By day you can hunt, shop, explore and do the task of the owl."),
+&"level": PackedStringArray("You are stronger", "Every level gives more health and damage. Monsters, animals and tasks give experience."),
+&"trap": PackedStringArray("A trap", "Press X to choose a place in front of you and the left mouse button to put it down. Good at the door."),
+&"new_gun": PackedStringArray("A new gun", "Press 1 to 5 or turn the mouse wheel to change guns."),
+&"food": PackedStringArray("Food and drink", "Press Tab to open your bag. F eats, H drinks a potion."),
+&"house_hit": PackedStringArray("They are at the house", "The bars on the left show the health of the house and its door. At zero the exam is lost."),
+&"fog": PackedStringArray("Fog tonight", "You see less, and so do the monsters."),
+&"blizzard": PackedStringArray("A blizzard", "Snow hides everybody, and the monsters see badly too. Stay close to the house."),
+&"blood_moon": PackedStringArray("The blood moon", "Every monster is faster tonight."),
+&"ghoul": PackedStringArray("Ghoul", "Slow and strong. It beats on the house until you stop it. Aim for the head."),
+&"bat": PackedStringArray("Bat", "It dives at you or at the windows. Shoot it while it circles. Under a roof you are safe from it."),
+&"vampire": PackedStringArray("Vampire", "It rushes at you and heals with every blow. Dodge with Q. The Light Longrifle burns the undead."),
+&"ghost": PackedStringArray("Ghost", "It floats and throws cold wisps from far away. They fly straight, so step aside."),
+&"giant_bat": PackedStringArray("Giant Bat", "Its chest glows while it dives. Hit it then for triple damage."),
+&"stone_brute": PackedStringArray("Stone Brute", "Stone protects it. Shoot the glowing crystals on its back."),
+&"vampire_lord": PackedStringArray("Vampire Lord", "He feeds to heal himself. Afterwards his heart glows, and hurts most."),
+&"goblin": PackedStringArray("Goblin", "Weak alone, but never alone. A blast or cold hits them all at once."),
+&"spider": PackedStringArray("Cave Spider", "Quick and easily killed. Do not let them come round you."),
+&"frost_spider": PackedStringArray("Frost Spider", "Tougher than its brown cousins, and it bites harder."),
+&"snake": PackedStringArray("Giant Snake", "It strikes from farther away than you think. Keep your distance."),
+&"bone_dragon": PackedStringArray("Bone Dragon", "It breathes blue fire: run to the side, or stand behind a stone pillar. Aim for its skull.")
+})

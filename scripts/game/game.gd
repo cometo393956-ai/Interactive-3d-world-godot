@@ -52,6 +52,8 @@ static func start_new(which: Mode) -> void:
 	morning = {}
 	if which == Mode.FREE_ROAM:
 		morning = _read(FILES[Mode.FREE_ROAM])
+	else:
+		profile.hints = []
 	_go(WORLD)
 
 

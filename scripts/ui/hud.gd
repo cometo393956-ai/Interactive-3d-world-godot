@@ -22,6 +22,7 @@ const CLOUD_WHITE := 0.82
 @export var dens: Dens
 @export var border: CloudBorder
 @export var portal: SchoolPortal
+@export var hints: Hints
 
 var _elapsed := 0.0
 var _frames := 0
@@ -61,6 +62,7 @@ func _ready() -> void:
 	_show_ammo(player.gun.ammo)
 	player.was_hit.connect(_show_hurt)
 	$Gains.setup(player)
+	hints.shown.connect($Hint.say)
 	$Bars/Level.player = player
 	$Bars/Hunger.player = player
 	$Bars/Alex.health = player.health

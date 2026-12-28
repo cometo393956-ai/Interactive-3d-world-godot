@@ -26,9 +26,13 @@ var indoors: DenConfig:
 		_air.ambient_light_color = value.ambient if value != null else _open_ambient
 
 var _sky_left := 0.0
+# Share of the snowflakes that the graphics setting allows.
+var _flakes := 1.0
 
 @onready var _sun: DirectionalLight3D = $Sun
 @onready var _moon: DirectionalLight3D = $Moon
+@onready var _sun_reach := _sun.directional_shadow_max_distance
+@onready var _moon_reach := _moon.directional_shadow_max_distance
 @onready var _moon_color := _moon.light_color
 @onready var _air: Environment = environment.environment
 @onready var _open_ambient := _air.ambient_light_color
@@ -36,6 +40,8 @@ var _sky_left := 0.0
 
 
 func _ready() -> void:
+	add_to_group(Graphics.GROUP)
+	use_graphics(Graphics.level())
 	clock.phase_changed.connect(func(_phase: GameClock.Phase) -> void: _sky_left = 0.0)
 
 
@@ -45,6 +51,14 @@ func _process(delta: float) -> void:
 	if _sky_left <= 0.0:
 		_sky_left = SKY_INTERVAL
 		_colour_air()
+
+
+func use_graphics(level: GraphicsConfig) -> void:
+	Graphics.dress(_air, level)
+	_flakes = level.snowflakes
+	_sun.directional_shadow_max_distance = _sun_reach * level.shadow_reach
+	_moon.directional_shadow_max_distance = _moon_reach * level.shadow_reach
+	_sky_left = 0.0
 
 
 ## The colour of the air far away.
@@ -100,5 +114,5 @@ func _colour_air() -> void:
 	villa_fog.set_thickness(config.villa_fog.sample(hour), _air.ambient_light_energy * horizon.get_luminance())
 	window_glass.emission_energy_multiplier = config.window_glow.sample(hour)
 	snowfall.set_air_color(air)
-	snowfall.amount_ratio = lerpf(config.snowfall.sample(hour), 1.0, weather.storm())
+	snowfall.amount_ratio = lerpf(config.snowfall.sample(hour), 1.0, weather.storm()) * _flakes
 	snowfall.blow(weather.config.storm_wind * weather.storm())

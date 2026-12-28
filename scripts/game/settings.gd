@@ -12,7 +12,11 @@ static var music := 0.6
 static var mouse := 1.0
 static var fullscreen := true
 ## T, N, M, L and K do their work.
-static var test_keys := true
+static var test_keys := false
+## Which of data/graphics/: 0 low, 1 medium, 2 high, 3 ultra.
+static var graphics := 2
+## Short notes the first time something new appears.
+static var hints := true
 
 
 static func _static_init() -> void:
@@ -24,6 +28,8 @@ static func _static_init() -> void:
 	mouse = file.get_value(SECTION, "mouse", mouse)
 	fullscreen = file.get_value(SECTION, "fullscreen", fullscreen)
 	test_keys = file.get_value(SECTION, "test_keys", test_keys)
+	graphics = file.get_value(SECTION, "graphics", graphics)
+	hints = file.get_value(SECTION, "hints", hints)
 
 
 static func keep() -> void:
@@ -33,6 +39,8 @@ static func keep() -> void:
 	file.set_value(SECTION, "mouse", mouse)
 	file.set_value(SECTION, "fullscreen", fullscreen)
 	file.set_value(SECTION, "test_keys", test_keys)
+	file.set_value(SECTION, "graphics", graphics)
+	file.set_value(SECTION, "hints", hints)
 	file.save(FILE)
 	apply()
 
@@ -40,6 +48,7 @@ static func keep() -> void:
 static func apply() -> void:
 	_set_volume(&"Sound", sound)
 	_set_volume(&"Music", music)
+	Graphics.apply()
 	if DisplayServer.get_name() == "headless":
 		return
 	var mode := DisplayServer.window_get_mode()

@@ -12,6 +12,7 @@
 [ext_resource type="Script" path="res://scripts/ui/dawn_report.gd" id="8"]
 [ext_resource type="Script" path="res://scripts/ui/scope.gd" id="9"]
 [ext_resource type="Shader" path="res://assets/shaders/scope.gdshader" id="10"]
+[ext_resource type="Script" path="res://scripts/ui/hint_box.gd" id="20"]
 
 [sub_resource type="ShaderMaterial" id="scope"]
 shader = ExtResource("10")
@@ -47,7 +48,7 @@ theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 26
 text = "-- FPS"
 
-[node name="Hints" type="Label" parent="."]
+[node name="Keys" type="Label" parent="."]
 anchor_top = 1.0
 anchor_bottom = 1.0
 offset_left = 20.0
@@ -274,6 +275,13 @@ script = ExtResource("7")
 offset_left = 20.0
 offset_top = 110.0
 script = ExtResource("8")
+
+[node name="Hint" type="PanelContainer" parent="."]
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 20.0
+offset_top = -90.0
+script = ExtResource("20")
 
 [node name="Sleep" type="ColorRect" parent="."]
 anchor_right = 1.0

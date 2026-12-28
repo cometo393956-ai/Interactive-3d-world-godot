@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="GraphicsConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/config/graphics_config.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+title = "Low"
+scale = 0.7
+msaa = 0
+smooths_edges = true
+detail_loss = 3.0
+corner_shade = false
+glow = true
+sun_shadow = 2048
+lamp_shadow = 1024
+shadow_softness = 0
+shadow_reach = 0.5
+thick_fog = false
+snowflakes = 0.4
+forest_reach = 0.6

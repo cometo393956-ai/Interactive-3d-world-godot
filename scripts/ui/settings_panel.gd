@@ -19,10 +19,13 @@ func _ready() -> void:
 	rows.add_theme_constant_override("h_separation", 40)
 	rows.add_theme_constant_override("v_separation", 16)
 	box.add_child(rows)
+	_add_choice(rows, "Graphics", Graphics.levels.map(func(level: GraphicsConfig) -> String: return level.title), Settings.graphics,
+			func(index: int) -> void: Settings.graphics = index)
 	_add_slider(rows, "Sound", 0.0, 1.0, Settings.sound, func(share: float) -> void: Settings.sound = share)
 	_add_slider(rows, "Music", 0.0, 1.0, Settings.music, func(share: float) -> void: Settings.music = share)
 	_add_slider(rows, "Mouse speed", 0.2, 3.0, Settings.mouse, func(share: float) -> void: Settings.mouse = share)
 	_add_switch(rows, "Fullscreen", Settings.fullscreen, func(is_on: bool) -> void: Settings.fullscreen = is_on)
+	_add_switch(rows, "Hints", Settings.hints, func(is_on: bool) -> void: Settings.hints = is_on)
 	_add_switch(rows, "Test keys (T, N, M, L, K)", Settings.test_keys, func(is_on: bool) -> void: Settings.test_keys = is_on)
 	var back := UiKit.button("Back", close, 220)
 	back.size_flags_horizontal = SIZE_SHRINK_CENTER
@@ -58,6 +61,23 @@ func _add_slider(rows: Control, title: String, least: float, most: float, value:
 		Settings.keep())
 	line.add_child(slider)
 	line.add_child(number)
+	rows.add_child(line)
+
+
+## One button for each choice, side by side.
+func _add_choice(rows: Control, title: String, names: Array, chosen: int, use: Callable) -> void:
+	rows.add_child(UiKit.label(title))
+	var line := HBoxContainer.new()
+	line.add_theme_constant_override("separation", 8)
+	var group := ButtonGroup.new()
+	for i in names.size():
+		var button := UiKit.button(names[i], func() -> void:
+			use.call(i)
+			Settings.keep(), 96)
+		button.toggle_mode = true
+		button.button_group = group
+		button.button_pressed = i == chosen
+		line.add_child(button)
 	rows.add_child(line)
 
 
