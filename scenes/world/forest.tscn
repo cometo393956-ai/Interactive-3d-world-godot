@@ -17,6 +17,7 @@
 [ext_resource type="AudioStream" path="res://assets/sounds/snow/step_5.wav" id="15"]
 [ext_resource type="Resource" path="res://data/plants/giant_tree.tres" id="16"]
 [ext_resource type="PackedScene" path="res://scenes/world/climb_tree.tscn" id="17"]
+[ext_resource type="Resource" path="res://data/config/flytraps.tres" id="18"]
 
 [sub_resource type="Curve" id="grow"]
 _limits = [0.0, 3.0, 0.0, 1.0]
@@ -103,6 +104,7 @@ shrubs = ExtResource("10")
 glow_scene = ExtResource("11")
 giants = ExtResource("16")
 climb_scene = ExtResource("17")
+traps = ExtResource("18")
 
 [node name="BranchSnow" type="Node3D" parent="."]
 physics_interpolation_mode = 2

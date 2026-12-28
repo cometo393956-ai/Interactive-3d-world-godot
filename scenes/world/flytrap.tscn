@@ -1,0 +1,88 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/flytrap.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/combat/health.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/combat/hurtbox.gd" id="3"]
+[ext_resource type="PackedScene" path="res://assets/models/flytrap/flytrap.gltf" id="4"]
+[ext_resource type="Material" path="res://assets/materials/flytrap.tres" id="5"]
+[ext_resource type="AudioStream" path="res://assets/sounds/flytrap/open.wav" id="Open"]
+[ext_resource type="AudioStream" path="res://assets/sounds/flytrap/bite.wav" id="Bite"]
+[ext_resource type="AudioStream" path="res://assets/sounds/flytrap/hurt.wav" id="Hurt"]
+[ext_resource type="AudioStream" path="res://assets/sounds/flytrap/die.wav" id="Die"]
+
+[sub_resource type="CapsuleShape3D" id="solid"]
+radius = 0.26
+height = 1.2
+
+[sub_resource type="SphereShape3D" id="headshape"]
+radius = 0.52
+
+[sub_resource type="CapsuleShape3D" id="stalkshape"]
+radius = 0.3
+height = 1.7
+
+[node name="Flytrap" type="StaticBody3D"]
+script = ExtResource("1")
+look = ExtResource("5")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("2")
+
+[node name="Solid" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.6, 0)
+shape = SubResource("solid")
+
+[node name="Model" parent="." instance=ExtResource("4")]
+
+[node name="HeadHurtbox" type="Area3D" parent="." node_paths=PackedStringArray("health")]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("3")
+health = NodePath("../Health")
+is_head = true
+
+[node name="Shape" type="CollisionShape3D" parent="HeadHurtbox"]
+shape = SubResource("headshape")
+
+[node name="StalkHurtbox" type="Area3D" parent="." node_paths=PackedStringArray("health")]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("3")
+health = NodePath("../Health")
+
+[node name="Shape" type="CollisionShape3D" parent="StalkHurtbox"]
+shape = SubResource("stalkshape")
+
+[node name="Open" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(0, 1.8, 0)
+stream = ExtResource("Open")
+volume_db = 2.0
+pitch_scale = 1.0
+unit_size = 7.0
+max_distance = 45.0
+
+[node name="Bite" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(0, 1.8, 0)
+stream = ExtResource("Bite")
+volume_db = 4.0
+pitch_scale = 1.0
+unit_size = 7.0
+max_distance = 45.0
+
+[node name="Hurt" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(0, 1.8, 0)
+stream = ExtResource("Hurt")
+volume_db = 0.0
+pitch_scale = 1.0
+unit_size = 7.0
+max_distance = 45.0
+
+[node name="Die" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(0, 1.8, 0)
+stream = ExtResource("Die")
+volume_db = 2.0
+pitch_scale = 1.0
+unit_size = 7.0
+max_distance = 45.0

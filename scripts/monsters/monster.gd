@@ -131,6 +131,12 @@ func rush_from(spot: Vector3) -> void:
 	_enter(State.MARCH)
 
 
+## Something other than a shot hurt it.
+func take_hit(hit: Hit) -> void:
+	velocity += hit.direction * hit.push
+	health.apply_hit(hit)
+
+
 ## A shot was fired at this monster or one close to it.
 func alert() -> void:
 	match state:
@@ -343,7 +349,9 @@ func _march() -> void:
 	elif _sees_player:
 		_enter(State.ALERT)
 	elif _stuck > STUCK_TIME and not _arrived(_spot.global_position, ARRIVE_AT_WALL):
-		_claim_spot(_spot) # Others are in the way, so it tries another place.
+		# Others are in the way. It tries another place, unless there is an
+		# open door to press through.
+		_claim_spot(null if house.door.is_passable() else _spot)
 		_stuck = 0.0
 	elif house.is_spot_spent(_spot) and not house.is_inside(player.global_position):
 		_claim_spot() # He is not in there, so it goes for a wall.
@@ -429,7 +437,8 @@ func _climb_step(ahead: Vector3) -> void:
 func _on_damaged(hit: Hit) -> void:
 	_stagger = config.stagger_time
 	_body.react(hit)
-	alarmed.emit(self)
+	if hit.from_alex:
+		alarmed.emit(self)
 
 
 func _on_died(hit: Hit) -> void:

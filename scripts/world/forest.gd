@@ -19,6 +19,8 @@ const SHOT_TREES := 3
 const TWIST_GAP := 4.0
 # The largest `room` of any sort.
 const MOST_ROOM := 6.0
+# Trees keep this far from a flytrap, shrubs half of it.
+const TRAP_ROOM := 4.0
 # How far the view from a giant is kept open, and how far to each side.
 const SIGHTS := Vector2(45.0, 9.0)
 # Shrubs keep this far from a giant's trunk, over its roots.
@@ -31,6 +33,8 @@ const CROWN_ROOM := 4.0
 @export var villa: Villa
 @export var player: Player
 @export var pack: VillaMonsters
+## The flytraps need room round them.
+@export var traps: FlytrapConfig
 
 @export_group("Sorts")
 @export var firs: PlantConfig
@@ -145,6 +149,11 @@ func shake_tree(tree: Plant, way: Vector3, strength: float, bits: Vector2i) -> v
 	_snow.drop(tree, bits)
 
 
+## Snow thrown off by something that moves.
+func puff_snow(at: Vector3) -> void:
+	_snow.burst(at, 14, 16, 0.6)
+
+
 func _grow_giants() -> void:
 	var mesh := _meshes_of(giants)[0]
 	for place in config.giants:
@@ -180,7 +189,7 @@ func _grow_special() -> void:
 		if twisted.size() >= config.twisted_trees:
 			break
 		var spot := _villa + Vector2.from_angle(chance.randf() * TAU) * chance.randf_range(29.0, 41.0)
-		if is_in_view(spot) or not _is_on_land(spot) or not _is_outside_villa(spot, 3.5) or _is_crowded(spot, TWIST_GAP):
+		if is_in_view(spot) or not _is_on_land(spot) or not _is_outside_villa(spot, 3.5) or _is_by_trap(spot, TRAP_ROOM) or _is_crowded(spot, TWIST_GAP):
 			continue
 		var plant := _plant(twisted_trees, kinds[i % kinds.size()], spot, chance.randf_range(twisted_trees.sizes.x, twisted_trees.sizes.y), chance.randf() * TAU)
 		_make_solid(plant)
@@ -241,7 +250,7 @@ func _grow_shrubs() -> void:
 			if is_in_view(spot):
 				size = minf(size, 0.7)
 			if spot.length() < config.shrub_clear_radius or not _is_on_land(spot) or not _is_outside_villa(spot, 1.5) \
-					or trail_gap(spot) < config.trail_width * 0.4 or _is_on_roots(spot):
+					or trail_gap(spot) < config.trail_width * 0.4 or _is_on_roots(spot) or _is_by_trap(spot, TRAP_ROOM * 0.5):
 				continue
 			var plant := _draw_later(shrubs, mesh, spot, size, turn, ground.slope_at(spot))
 			bushes.append(plant)
@@ -251,7 +260,7 @@ func _grow_shrubs() -> void:
 func _may_stand(spot: Vector2) -> bool:
 	return _is_on_land(spot) and spot.length() > config.clear_radius and not is_in_view(spot) \
 			and trail_gap(spot) > config.trail_width * 0.5 and _is_outside_villa(spot, 4.0) \
-			and not ground.is_taken(spot) and not _is_in_sights(spot)
+			and not ground.is_taken(spot) and not _is_in_sights(spot) and not _is_by_trap(spot, TRAP_ROOM)
 
 
 ## In front of Alex when he sits in one of the giants.
@@ -261,6 +270,13 @@ func _is_in_sights(spot: Vector2) -> bool:
 		var way := (Vector2(place.z, place.w) - foot).normalized()
 		var along := (spot - foot).dot(way)
 		if along > 0.0 and along < SIGHTS.x and absf((spot - foot).dot(way.orthogonal())) < minf(along * 0.4 + 2.0, SIGHTS.y):
+			return true
+	return false
+
+
+func _is_by_trap(spot: Vector2, gap: float) -> bool:
+	for place in traps.places:
+		if place.distance_to(spot) < gap:
 			return true
 	return false
 

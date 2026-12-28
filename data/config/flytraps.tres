@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="FlytrapConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/config/flytrap_config.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+places = PackedVector2Array(-52, 50.2, -37.1, 62, -78.9, 54.3, -91.4, 70, -37.6, 92.3, -48.8, 106.4, -88, 28, 21, -61, 71, 28)

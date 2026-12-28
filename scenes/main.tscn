@@ -22,6 +22,9 @@
 [ext_resource type="PackedScene" path="res://scenes/world/forest.tscn" id="21"]
 [ext_resource type="Script" path="res://scripts/world/wind.gd" id="22"]
 [ext_resource type="Resource" path="res://data/config/forest.tres" id="23"]
+[ext_resource type="Script" path="res://scripts/world/flytraps.gd" id="24"]
+[ext_resource type="Resource" path="res://data/config/flytraps.tres" id="25"]
+[ext_resource type="PackedScene" path="res://scenes/world/flytrap.tscn" id="26"]
 
 [sub_resource type="ProceduralSkyMaterial" id="skymat"]
 sky_top_color = Color(0.3, 0.45, 0.68, 1)
@@ -142,6 +145,14 @@ ground = NodePath("../TestGround")
 villa = NodePath("../Villa")
 player = NodePath("../Player")
 pack = NodePath("../VillaMonsters")
+
+[node name="Flytraps" type="Node3D" parent="." node_paths=PackedStringArray("ground", "forest", "player") groups=["navigation"]]
+script = ExtResource("24")
+config = ExtResource("25")
+trap_scene = ExtResource("26")
+ground = NodePath("../TestGround")
+forest = NodePath("../Forest")
+player = NodePath("../Player")
 
 [node name="NightWatch" type="Node" parent="." node_paths=PackedStringArray("clock", "pack", "house", "player")]
 script = ExtResource("17")
