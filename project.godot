@@ -4,7 +4,7 @@ config_version=5
 [application]
 
 config/name="Snowbound"
-config/version="0.10.0"
+config/version="1.0.0"
 run/main_scene="res://scenes/menu/main_menu.tscn"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://icon.svg"

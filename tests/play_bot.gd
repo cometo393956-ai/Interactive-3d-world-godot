@@ -113,7 +113,7 @@ func _choose() -> void:
 			continue
 		var gap := eye.distance_to(enemy.global_position)
 		var box := _box_of(enemy)
-		if gap > skill.range or box == null or not _sees(box.global_position):
+		if gap > skill.range or box == null or not _sees(_middle_of(box)):
 			continue
 		var score := gap * (0.7 if enemy == _target else 1.0) * (2.0 if enemy is MonsterPortal else 1.0)
 		if score < best_score:
@@ -127,6 +127,10 @@ func _choose() -> void:
 	if _box == null or not is_instance_valid(_box) or not best.is_ancestor_of(_box) or randf() < 0.06:
 		_box = _box_of(best)
 	_choose_gun(best_score)
+
+
+func _middle_of(box: Hurtbox) -> Vector3:
+	return (box.get_child(0) as Node3D).global_position if box.get_child_count() > 0 else box.global_position
 
 
 func _sees(at: Vector3) -> bool:
@@ -175,9 +179,7 @@ func _fight(delta: float) -> void:
 	if not is_instance_valid(_box) or not is_instance_valid(_target):
 		_target = null
 		return
-	var at := _box.global_position
-	if _box.get_child_count() > 0:
-		at = (_box.get_child(0) as Node3D).global_position
+	var at := _middle_of(_box)
 	var gap := player.eye_position().distance_to(at)
 	aim = gap > 4.0
 	_turn(at, gap, delta)

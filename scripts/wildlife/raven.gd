@@ -22,7 +22,7 @@ func _enter_run() -> void:
 func _play(clip: StringName, speed: float) -> void:
 	if clip == &"Run":
 		super(&"Fly", 1.6)
-	else:
+	elif clip != &"Die": # It has no such clip: _on_died turns it on its back.
 		super(clip, speed)
 
 
