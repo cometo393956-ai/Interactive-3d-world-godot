@@ -186,6 +186,9 @@ func _test_ways_past() -> void:
 	var arrived := func() -> int: return walkers.filter(func(m: Monster) -> bool: return m.is_attacking_house()).size()
 	await _until(func() -> bool: return arrived.call() == walkers.size(), WALK_TIME)
 	var bitten := walkers.filter(func(m: Monster) -> bool: return m.health.current < 99999.0).size()
+	for monster in walkers:
+		if not monster.is_attacking_house():
+			print("      missing: %s at %s, %d m from the house" % [monster.config.display_name, monster.global_position.round(), monster.global_position.length()])
 	_check("%d of %d monsters came past the flytraps to the house, %d bitten" % [arrived.call(), walkers.size(), bitten], arrived.call() == walkers.size())
 
 

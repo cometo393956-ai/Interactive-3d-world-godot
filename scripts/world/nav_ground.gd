@@ -39,7 +39,8 @@ func _ready() -> void:
 		add_child(region)
 	# The navigation map takes the new meshes in a few ticks later.
 	var at_door := Vector3(0.0, 0.0, 12.0)
-	while NavigationServer3D.map_get_closest_point(get_world_3d().navigation_map, at_door).distance_to(at_door) > 2.0:
+	var ways := get_world_3d().navigation_map
+	while NavigationServer3D.map_get_iteration_id(ways) == 0 or NavigationServer3D.map_get_closest_point(ways, at_door).distance_to(at_door) > 2.0:
 		await get_tree().physics_frame
 	is_walkable = true
 	walkable.emit()

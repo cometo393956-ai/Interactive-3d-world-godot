@@ -17,6 +17,15 @@ const WORLD_MASK := 1
 const GRAVITY := 20.0
 const EYE_HEIGHT := 1.5
 const LOOK_INTERVAL := 0.2
+# The land has many small pieces to walk on; with fewer than this a monster
+# far away finds no way to the house.
+const PATH_REACH := 20000
+# Seconds without getting anywhere before it is helped, and how far.
+const HELD_TIME := 2.0
+const FREE_STEP := 0.7
+const CORNER_NEAR := 0.6
+const CORNER_HEIGHT := 0.4
+const CORNER_HEIGHT_MOST := 2.0
 const REPATH_INTERVAL := 0.3
 const ARRIVE := 0.9
 const ARRIVE_AT_WALL := 0.45
@@ -69,6 +78,7 @@ var _look_left := 0.0
 var _repath_left := 0.0
 var _stagger := 0.0
 var _stuck := 0.0
+var _held := 0.0
 var _night_time := 0.0
 var _goes_straight := false
 var _slow_left := 0.0
@@ -88,6 +98,7 @@ func _ready() -> void:
 	health.burning_changed.connect(_body.show_burning)
 	_body.setup(config)
 	_agent.max_speed = maxf(_agent.max_speed, config.chase_speed * config.dash_scale * TOP_HASTE)
+	_agent.path_search_max_polygons = PATH_REACH
 	_agent.velocity_computed.connect(_on_safe_velocity)
 	_look_left = randf() * LOOK_INTERVAL
 	_enter(State.WANDER)
@@ -122,7 +133,7 @@ func _physics_process(delta: float) -> void:
 	# The path ends a little early, so the last bit is walked straight.
 	_goes_straight = _speed > 0.0 and _agent.is_navigation_finished()
 	if _speed > 0.0 and _stagger <= 0.0:
-		var next := _agent.target_position if _goes_straight else _agent.get_next_path_position()
+		var next := _agent.target_position if _goes_straight else _next_step()
 		wish = _flat(next - global_position).normalized() * _speed
 	var is_blocked := wish != Vector3.ZERO and _flat(velocity).length() < _speed * 0.2
 	_stuck = _stuck + delta if is_blocked else 0.0
@@ -464,6 +475,10 @@ func _move(safe: Vector3) -> void:
 		_stay_above_ground()
 	if is_on_wall() and is_on_floor() and safe.length() > 0.1:
 		_climb_step(safe.normalized() * STEP_AHEAD)
+	_held = _held + delta if _stuck > 0.0 else 0.0
+	if _held > HELD_TIME:
+		_held = 0.0
+		_free_itself()
 	var heading := flat if _speed > 0.0 else _flat(_face)
 	if heading.length() > 0.1:
 		rotation.y = lerp_angle(rotation.y, atan2(-heading.x, -heading.z), 1.0 - exp(-config.turn_speed * delta))
@@ -476,6 +491,28 @@ func _stay_above_ground() -> void:
 	if global_position.y < height - 1.0:
 		global_position.y = height + 0.2
 		velocity.y = 0.0
+
+
+## The next corner of its way. Between two corners the way is straight and the
+## snow is not, so a corner can lie well under or over the monster's feet. The
+## agent would wait there for ever, so it is told how far off the height is.
+func _next_step() -> Vector3:
+	_agent.path_height_offset = 0.0
+	var next := _agent.get_next_path_position()
+	var gap := next.y - global_position.y
+	if absf(gap) > CORNER_HEIGHT and absf(gap) < CORNER_HEIGHT_MOST and _flat(next - global_position).length() < CORNER_NEAR:
+		_agent.path_height_offset = gap
+		next = _agent.get_next_path_position()
+	return next
+
+
+## A crease in the snow can hold a monster for good. It is set down a small
+## step further along its way, if there is room.
+func _free_itself() -> void:
+	var ahead := global_position.move_toward(_agent.get_next_path_position(), FREE_STEP)
+	var place := Transform3D(global_basis, ahead + Vector3.UP * STEP_HEIGHT)
+	if not test_move(place, Vector3.UP * 0.02):
+		global_transform = place
 
 
 ## Steps up a low ledge, such as the side of the porch.

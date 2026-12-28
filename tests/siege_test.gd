@@ -185,8 +185,8 @@ func _test_shut_in() -> void:
 			_kill(monster)
 	await _put(FAR)
 	caught.rush_from(LIVING_ROOM)
-	_check("one shut in breaks the door from inside",
-			await _until(func() -> bool: return _house.door.is_broken, 60.0))
+	_check("one shut in breaks the door from inside", # 49 blows, about 59 seconds.
+			await _until(func() -> bool: return _house.door.is_broken, 75.0))
 	_house.door.mend()
 	caught.rush_from(LIVING_ROOM)
 	await _wait(60)
