@@ -9,6 +9,8 @@ extends Resource
 @export var group_distance := 46.0
 ## 0 fills the land with trees, 1 leaves almost none.
 @export var openness := 0.5
+## The same, far from the house.
+@export var far_openness := 0.56
 ## Trees stand at least this far apart, times their size.
 @export var tree_gap := 2.5
 ## Share of the trees that are firs where the other kind rules.

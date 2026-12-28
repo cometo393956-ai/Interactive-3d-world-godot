@@ -156,14 +156,18 @@ screen = NodePath("../ShopScreen")
 ground = NodePath("../TestGround")
 
 [node name="Villa" parent="." node_paths=PackedStringArray("ground", "clock") instance=ExtResource("13")]
-position = Vector3(-62, 0, 78)
+position = Vector3(-187, 0, 235)
 rotation = Vector3(0, 2.47, 0)
 ground = NodePath("../TestGround")
 clock = NodePath("../Clock")
 
-[node name="NavGround" type="NavigationRegion3D" parent="."]
-navigation_mesh = SubResource("navmesh")
+[node name="NavGround" type="Node3D" parent="." node_paths=PackedStringArray("ground", "forest", "flytraps", "villa")]
 script = ExtResource("14")
+settings = SubResource("navmesh")
+ground = NodePath("../TestGround")
+forest = NodePath("../Forest")
+flytraps = NodePath("../Flytraps")
+villa = NodePath("../Villa")
 
 [node name="Player" parent="." instance=ExtResource("3")]
 position = Vector3(3, 0.1, 14)

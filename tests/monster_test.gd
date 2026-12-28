@@ -3,6 +3,8 @@ extends SceneTree
 ## Run: godot --headless --fixed-fps 60 --script res://tests/monster_test.gd
 ## Add "-- day" or "-- night" to run one half.
 
+# Seconds for the 300 m from the villa to the house.
+const WALK_TIME := 270.0
 const FAR := Vector3(30, 1, -60)
 
 var _clock: GameClock
@@ -167,7 +169,7 @@ func _test_night_march() -> void:
 	var expected := _pack.living().filter(func(m: Monster) -> bool: return m.marches).size()
 	_check("the first group of tonight's %d marches" % expected, expected == 5 and _marchers().size() == _pack.config.group_size)
 	_check("the others stay to guard", _pack.living().size() > expected)
-	var arrived := await _until(func() -> bool: return _attackers().size() == expected, 90.0)
+	var arrived := await _until(func() -> bool: return _attackers().size() == expected, WALK_TIME)
 	_check("they reach the house and beat on its walls (%d)" % _attackers().size(), arrived)
 	_knocks = 0
 	_blows = 0
@@ -219,7 +221,7 @@ func _test_dawn() -> void:
 	# A chase takes a few seconds to give up.
 	_check("the attackers turn back", await _until(func() -> bool: return _pack.living().all(func(m: Monster) -> bool: \
 			return _villa.contains(m.global_position) or m.is_going_home()), 6.0))
-	var home := await _until(func() -> bool: return _all_inside() and _all_in([Monster.State.WANDER]), 100.0)
+	var home := await _until(func() -> bool: return _all_inside() and _all_in([Monster.State.WANDER]), WALK_TIME)
 	_check("they walk home through the gate and wander", home)
 
 

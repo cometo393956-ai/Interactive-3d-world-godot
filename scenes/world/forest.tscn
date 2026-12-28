@@ -93,7 +93,7 @@ streams_count = 2
 stream_0/stream = ExtResource("14")
 stream_1/stream = ExtResource("15")
 
-[node name="Forest" type="StaticBody3D" groups=["navigation"]]
+[node name="Forest" type="Node3D" groups=["navigation"]]
 script = ExtResource("1")
 config = ExtResource("5")
 firs = ExtResource("6")

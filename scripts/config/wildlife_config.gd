@@ -12,3 +12,5 @@ extends Resource
 @export var active_range := 110.0
 ## A dead animal stays this many seconds.
 @export var corpse_time := 180.0
+## Animals live within this distance of the house.
+@export var land_radius := 210.0

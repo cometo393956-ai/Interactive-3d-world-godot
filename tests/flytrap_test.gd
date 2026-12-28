@@ -26,6 +26,9 @@ var _clock: GameClock
 var _traps: Array[Flytrap]
 # These tests are about ghouls.
 var _nights: VillaConfig = preload("res://tests/ghoul_nights.gd").use()
+# Seconds for the 300 m from the villa to the house.
+const WALK_TIME := 270.0
+
 var _failures := 0
 var _bites := 0
 
@@ -181,7 +184,7 @@ func _test_ways_past() -> void:
 		spot.y = _ground.height_at(spot.x, spot.z)
 		walkers[i].rush_from(NavigationServer3D.map_get_closest_point(map, spot))
 	var arrived := func() -> int: return walkers.filter(func(m: Monster) -> bool: return m.is_attacking_house()).size()
-	await _until(func() -> bool: return arrived.call() == walkers.size(), 90.0)
+	await _until(func() -> bool: return arrived.call() == walkers.size(), WALK_TIME)
 	var bitten := walkers.filter(func(m: Monster) -> bool: return m.health.current < 99999.0).size()
 	_check("%d of %d monsters came past the flytraps to the house, %d bitten" % [arrived.call(), walkers.size(), bitten], arrived.call() == walkers.size())
 

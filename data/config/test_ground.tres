@@ -5,6 +5,8 @@
 [resource]
 script = ExtResource("1")
 world_seed = 7
-size = 240
+size = 1000
 hill_height = 9.0
-rock_count = 45
+rock_count = 420
+flats = PackedVector4Array(210, 120, 58, 92, -270, -150, 66, 100, 120, -210, 13, 30, -165, -70, 9, 24, 60, -330, 9, 24, -345, -205, 9, 24, 296, 172, 9, 24, -90, -310, 9, 24, 370, -350, 12, 30)
+flat_depths = PackedFloat32Array(3, 2.5)

@@ -65,6 +65,8 @@ func _test_groups() -> void:
 	var squares := {}
 	for tree in _forest.trees:
 		var square := Vector2i((_flat(tree.position) / 12.0).floor())
+		if not Rect2i(-10, -10, 20, 20).has_point(square):
+			continue # Only the woods round the house are looked at.
 		squares[square] = squares.get(square, 0) + 1
 	var full := squares.values().filter(func(n: int) -> bool: return n >= 5).size()
 	_check("they stand in groups: %d of 400 squares empty, %d crowded" % [400 - squares.size(), full], 400 - squares.size() > 130 and full > 60)

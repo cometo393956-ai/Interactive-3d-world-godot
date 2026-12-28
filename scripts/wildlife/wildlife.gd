@@ -60,12 +60,12 @@ func _fill() -> void:
 
 
 func _free_spot() -> Vector2:
-	var limit := ground.config.size * 0.5 - 14.0
+	var limit := minf(ground.config.size * 0.5 - 14.0, config.land_radius)
 	var best := Vector2(limit, 0.0)
 	for i in TRIES:
 		var spot := Vector2(randf_range(-limit, limit), randf_range(-limit, limit))
 		if spot.length() < config.house_distance or spot.distance_to(ground.config.villa_position) < config.villa_distance \
-				or ground.is_taken(spot):
+				or ground.is_taken(spot) or ground.is_on_flat(spot):
 			continue
 		best = spot
 		if spot.distance_to(Vector2(player.global_position.x, player.global_position.z)) > config.player_distance:
