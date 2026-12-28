@@ -1,6 +1,7 @@
 class_name TargetRange
 extends Node3D
-## Sets its targets down on the snow, wherever they are placed in the editor.
+## Practice dummies for the automated tests; the game has none. Sets them down
+## on the snow, wherever they are placed in the editor.
 
 @export var ground: TestGround
 

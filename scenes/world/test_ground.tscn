@@ -7,6 +7,8 @@
 [ext_resource type="PackedScene" path="res://assets/models/nature/rock_07.gltf" id="5"]
 [ext_resource type="PackedScene" path="res://assets/models/nature/namaqualand_boulder_05.gltf" id="6"]
 [ext_resource type="PackedScene" path="res://assets/models/nature/rock_09.gltf" id="7"]
+[ext_resource type="PackedScene" path="res://assets/models/nature/bushes.gltf" id="8"]
+[ext_resource type="PackedScene" path="res://assets/models/nature/firs_far.gltf" id="9"]
 
 [node name="TestGround" type="StaticBody3D" groups=["navigation"]]
 script = ExtResource("1")
@@ -14,3 +16,5 @@ config = ExtResource("2")
 snow = ExtResource("3")
 trees = Array[PackedScene]([ExtResource("4")])
 rocks = Array[PackedScene]([ExtResource("5"), ExtResource("6"), ExtResource("7")])
+bushes = Array[PackedScene]([ExtResource("8")])
+far_trees = Array[PackedScene]([ExtResource("9")])

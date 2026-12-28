@@ -39,6 +39,11 @@ _limits = [0.0, 0.1, 0.0, 24.0]
 _data = [Vector2(0, 0.026), 0.0, 0.0, 1, 1, Vector2(6, 0.026), 0.0, -0.007, 1, 1, Vector2(9, 0.005), -0.007, 0.0, 1, 1, Vector2(16, 0.005), 0.0, 0.004333, 1, 1, Vector2(19, 0.018), 0.004333, 0.0016, 1, 1, Vector2(24, 0.026), 0.0016, 0.0, 1, 1]
 point_count = 6
 
+[sub_resource type="Curve" id="villa_fog"]
+_limits = [0.0, 1.0, 0.0, 24.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 1, 1, Vector2(5, 1), 0.0, -0.125, 1, 1, Vector2(9, 0.5), -0.125, 0.0, 1, 1, Vector2(16, 0.5), 0.0, 0.125, 1, 1, Vector2(20, 1), 0.125, 0.0, 1, 1, Vector2(24, 1), 0.0, 0.0, 1, 1]
+point_count = 6
+
 [sub_resource type="Curve" id="snowfall"]
 _limits = [0.0, 1.0, 0.0, 24.0]
 _data = [Vector2(0, 1), 0.0, -0.0333333, 1, 1, Vector2(6, 0.8), -0.0333333, -0.116667, 1, 1, Vector2(9, 0.45), -0.116667, 0.0, 1, 1, Vector2(16, 0.45), 0.0, 0.1125, 1, 1, Vector2(20, 0.9), 0.1125, 0.025, 1, 1, Vector2(24, 1), 0.025, 0.0, 1, 1]
@@ -63,5 +68,6 @@ sky_horizon = SubResource("sky_horizon")
 ambient_energy = SubResource("ambient_energy")
 haze_density = SubResource("haze_density")
 fog_density = SubResource("fog_density")
+villa_fog = SubResource("villa_fog")
 snowfall = SubResource("snowfall")
 window_glow = SubResource("window_glow")

@@ -1,5 +1,5 @@
 # Credits
-Every model, texture and animation from others is **CC0** (public domain, no
+Every model, texture, sound and animation from others is **CC0** (public domain, no
 credit required). They are credited here anyway. No site that needs a login was used.
 
 ## Characters
@@ -34,6 +34,11 @@ From Poly Haven, CC0, https://polyhaven.com/license. Each is at `https://polyhav
 | dark_wooden_planks | Amal Kumar | floors, stairs, porch |
 | stone_wall_04 | Amal Kumar | chimney, fireplace, foundation |
 | castle_wall_slates | Rob Tuytel | villa |
+| large_iron_gate | Josh Dean | villa gate |
+| large_castle_door | Tina | villa door |
+| gothic_statue | Benny Weimer | statue in the villa's yard |
+| bark_willow | Dario Barresi, Dimitrios Savva | dead trees, pumpkin stems |
+| wild_rooibos_bush | James Ray Cock, Jenelle van Heerden | snowy bushes |
 | dirty_carpet | Rohit Seervi | rug |
 | GothicBed_01, ClassicNightstand_01 | Kirill Sannikov | bedroom |
 | wooden_table_02 | Serhii Khromov | table |
@@ -44,7 +49,12 @@ From Poly Haven, CC0, https://polyhaven.com/license. Each is at `https://polyhav
 | wooden_crate_02 | James Ray Cock, Jurita Burger | crates |
 | tree_stump_01 | Rob Tuytel | chopping block |
 
-The log house, fir trees, shaders, fire, icicles and the icon were made for this project.
+The log house, villa, fir trees, dead trees, pumpkins, footprints, fog, shaders, fire,
+icicles and the icon were made for this project.
+
+## Sounds
+- Footsteps, landing and pumpkin hits: *4 dry snow steps* by qubodup (Iwan Gabovitch), CC0,
+  https://opengameart.org/content/4-dry-snow-steps, made softer and mixed for this project
 
 ## Tools
 - Godot Engine 4.8, MIT licence, https://godotengine.org/license

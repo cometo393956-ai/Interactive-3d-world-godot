@@ -26,7 +26,10 @@ func _run() -> void:
 	_player = main.get_node("Player")
 	_rig = _player.get_node("CameraRig")
 	_gun = _player.gun
-	_range = main.get_node("TargetRange")
+	# The game has no dummies any more, so the test brings its own.
+	_range = load("res://scenes/targets/target_range.tscn").instantiate()
+	_range.ground = main.get_node("TestGround")
+	main.add_child(_range)
 	_gun.fired.connect(func(_end: Vector3, _normal: Vector3, _hit: bool) -> void: _shots += 1)
 	_gun.hit_landed.connect(func(hit: Hit) -> void: _hits.append(hit))
 	_gun.kill_landed.connect(func(_hit: Hit) -> void: _kills += 1)

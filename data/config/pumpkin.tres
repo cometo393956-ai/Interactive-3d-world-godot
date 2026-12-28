@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="PumpkinConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/config/pumpkin_config.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+shots_to_break = 3
+hole_radius = 0.05
+exit_radius = 0.065
+piece_speed = 2.6
+shot_push = 1.8
+shot_bits = 14
+break_bits = 70
+settle_time = 5.0

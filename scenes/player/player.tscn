@@ -17,6 +17,7 @@
 [ext_resource type="PackedScene" path="res://assets/models/alex/alex.gltf" id="19"]
 [ext_resource type="Script" path="res://scripts/player/alex_body.gd" id="20"]
 [ext_resource type="PackedScene" path="res://assets/models/alex/alex_arms.gltf" id="21"]
+[ext_resource type="PackedScene" path="res://scenes/player/snow_steps.tscn" id="22"]
 
 [sub_resource type="CapsuleShape3D" id="shape"]
 resource_local_to_scene = true
@@ -103,3 +104,5 @@ mesh = SubResource("flash")
 light_color = Color(1, 0.55, 0.2, 1)
 light_energy = 3.0
 omni_range = 6.0
+
+[node name="SnowSteps" parent="." instance=ExtResource("22")]
