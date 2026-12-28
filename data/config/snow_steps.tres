@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="SnowStepConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/config/snow_step_config.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+print_life = 45.0
+max_prints = 220
+walk_puffs = 5
+walk_clumps = 2
+run_puffs = 11
+run_clumps = 16
+run_speed = 5.0
+land_puffs = 34
+land_clumps = 44
+land_speed = 3.0
+walk_volume_db = -13.0
+run_volume_db = -8.0
+sneak_volume_db = -22.0
+land_volume_db = -6.0

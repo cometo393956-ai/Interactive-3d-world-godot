@@ -1,80 +1,10 @@
 [gd_scene format=3]
 
-[ext_resource type="Material" path="res://assets/materials/wood_dark.tres" id="1"]
-[ext_resource type="Material" path="res://assets/materials/gunmetal.tres" id="2"]
-[ext_resource type="Material" path="res://assets/materials/ember_glow.tres" id="3"]
-
-[sub_resource type="BoxMesh" id="stock"]
-material = ExtResource("1")
-size = Vector3(0.045, 0.1, 0.26)
-
-[sub_resource type="BoxMesh" id="grip"]
-material = ExtResource("1")
-size = Vector3(0.04, 0.11, 0.05)
-
-[sub_resource type="BoxMesh" id="receiver"]
-material = ExtResource("2")
-size = Vector3(0.05, 0.075, 0.22)
-
-[sub_resource type="BoxMesh" id="fore"]
-material = ExtResource("1")
-size = Vector3(0.045, 0.045, 0.24)
-
-[sub_resource type="CylinderMesh" id="barrel"]
-material = ExtResource("2")
-top_radius = 0.013
-bottom_radius = 0.015
-height = 0.4
-radial_segments = 12
-
-[sub_resource type="PrismMesh" id="crystal"]
-material = ExtResource("3")
-size = Vector3(0.018, 0.03, 0.06)
-
-[sub_resource type="BoxMesh" id="rune"]
-material = ExtResource("3")
-size = Vector3(0.052, 0.008, 0.14)
-
-[sub_resource type="BoxMesh" id="sight"]
-material = ExtResource("2")
-size = Vector3(0.006, 0.022, 0.01)
+[ext_resource type="PackedScene" path="res://assets/models/ember_rifle/ember_rifle.gltf" id="1"]
 
 [node name="EmberRifle" type="Node3D"]
 
-[node name="Stock" type="MeshInstance3D" parent="."]
-position = Vector3(0, -0.045, 0.26)
-rotation = Vector3(-0.12, 0, 0)
-mesh = SubResource("stock")
-
-[node name="Grip" type="MeshInstance3D" parent="."]
-position = Vector3(0, -0.08, 0.1)
-rotation = Vector3(-0.35, 0, 0)
-mesh = SubResource("grip")
-
-[node name="Receiver" type="MeshInstance3D" parent="."]
-position = Vector3(0, 0, 0.04)
-mesh = SubResource("receiver")
-
-[node name="Fore" type="MeshInstance3D" parent="."]
-position = Vector3(0, -0.012, -0.18)
-mesh = SubResource("fore")
-
-[node name="Barrel" type="MeshInstance3D" parent="."]
-position = Vector3(0, 0.02, -0.27)
-rotation = Vector3(-1.5707964, 0, 0)
-mesh = SubResource("barrel")
-
-[node name="Crystal" type="MeshInstance3D" parent="."]
-position = Vector3(0, 0.05, 0.03)
-mesh = SubResource("crystal")
-
-[node name="Rune" type="MeshInstance3D" parent="."]
-position = Vector3(0, 0.005, 0.04)
-mesh = SubResource("rune")
-
-[node name="Sight" type="MeshInstance3D" parent="."]
-position = Vector3(0, 0.043, -0.45)
-mesh = SubResource("sight")
+[node name="Model" parent="." instance=ExtResource("1")]
 
 [node name="Muzzle" type="Marker3D" parent="."]
-position = Vector3(0, 0.02, -0.5)
+position = Vector3(0, 0.023, -0.665)

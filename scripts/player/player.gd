@@ -14,7 +14,6 @@ const MIN_SHOT_GAP := 0.5
 const HIP_FACING := deg_to_rad(15.0)
 # Degrees the view jumps when a blow lands.
 const HIT_JOLT := 4.0
-const FALL_TIME := 0.6
 
 @export var config: PlayerConfig
 @export var input: PlayerInput
@@ -51,6 +50,7 @@ func _ready() -> void:
 	rotation.y = 0.0
 	_spawn = global_transform
 	$Visual/Hand.setup(gun)
+	$Visual/Alex.setup(self)
 	health.setup(config.max_health)
 	health.died.connect(func(_hit: Hit) -> void: _die())
 	gun.fired.connect(_on_gun_fired)
@@ -160,8 +160,6 @@ func _recover(delta: float) -> void:
 func _die() -> void:
 	input = PlayerInput.new()
 	add_child(input)
-	create_tween().tween_property(_visual, "rotation:x", -PI * 0.5, FALL_TIME) \
-			.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	died.emit()
 
 
@@ -208,7 +206,6 @@ func _has_room_to_stand() -> bool:
 func _apply_height() -> void:
 	_shape.height = _height
 	_collision.position.y = _height * 0.5
-	_visual.scale.y = _height / config.stand_height
 
 
 func _on_gun_fired(_end: Vector3, _normal: Vector3, _hit_something: bool) -> void:

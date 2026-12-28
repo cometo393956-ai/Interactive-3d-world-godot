@@ -1,56 +1,66 @@
 class_name MonsterBody
 extends Node3D
-## How a placeholder monster looks: walking legs, claws, glowing eyes, hit
-## reactions and falling over. A real model replaces this in Milestone 6.
+## How a monster looks: its model and clips, eyes that show its mood, hit
+## reactions and death. The hurtboxes follow its bones.
 
-const STIFFNESS := 120.0
-const DAMPING := 12.0
-const HIT_PUSH := 4.0
-const HEADSHOT_PUSH := 7.0
 const FLASH_TIME := 0.14
-const FALLEN_ANGLE := 1.5
-const FALL_TIME := 0.45
-const STRIDE := 2.6
-const ARMS_REST := 0.35
-const ARMS_RAISED := 2.7
-const ARMS_DOWN := 0.5
+const FLASH_ALPHA := 0.55
+# Speeds at which these clips play unmixed.
+const WALK := 1.12
+const RUN := 7.0
+# Speed -> metres a full stride (two steps) covers, measured on the clips.
+const STRIDES: Dictionary[float, float] = {1.12: 1.5, 2.4: 2.1, 5.4: 4.9}
+const IDLE_TIME := 1.4
+const MIX_SPEED := 8.0
+# Length of the attack clips. Their blow lands after 0.5 s.
+const SWING_LENGTH := 1.2
+# A shot from the front throws it on its back this often.
+const THROWN_CHANCE := 0.5
 
 @export var calm_eyes: Material
 @export var angry_eyes: Material
+@export var dead_eyes: Material
+## Laid over the whole model for a moment when a shot lands.
+@export var flash: StandardMaterial3D
 @export var dust_scene: PackedScene
+## Name of the eyes' material in the model.
+@export var eye_material := "ghoul_eyes"
 
-var _stride := 0.0
-# Lean in radians toward local x and z.
-var _lean := Vector2.ZERO
-var _lean_speed := Vector2.ZERO
-var _fallen := false
+var _tree: AnimationTree
+var _speed := 0.0
+var _swing_time := INF
+var _swings_left := false
+var _eyes := 0
 var _flash: StandardMaterial3D
 
-@onready var _arms: Array[Node3D] = [$ArmLeft, $ArmRight]
-@onready var _legs: Array[Node3D] = [$LegLeft, $LegRight]
-@onready var _eyes: Node3D = $Eyes
+@onready var _skeleton: Skeleton3D = $Model.find_child("Skeleton3D")
+@onready var _mesh: MeshInstance3D = _skeleton.find_children("*", "MeshInstance3D", true, false)[0]
 @onready var _embers: CPUParticles3D = $Embers
+@onready var _chest_box: Hurtbox = $BodyHurtbox
+@onready var _head_box: Hurtbox = $HeadHurtbox
+@onready var _chest: int = _skeleton.find_bone("spine_02")
+@onready var _head: int = _skeleton.find_bone("head")
 
 
 func _ready() -> void:
-	_flash = $Torso.material_overlay.duplicate()
-	for mesh: MeshInstance3D in find_children("*", "MeshInstance3D"):
-		if mesh.get_parent() != _eyes:
-			mesh.material_overlay = _flash
-	_set_arms(ARMS_REST)
+	_flash = flash.duplicate()
+	for i in _mesh.mesh.get_surface_count():
+		if _mesh.mesh.surface_get_material(i).resource_name == eye_material:
+			_eyes = i
+	_build()
 
 
-func _physics_process(delta: float) -> void:
-	if _fallen:
-		return
-	_lean_speed += (-STIFFNESS * _lean - DAMPING * _lean_speed) * delta
-	_set_lean(_lean + _lean_speed * delta)
+func _physics_process(_delta: float) -> void:
+	var to_body := global_transform.affine_inverse() * _skeleton.global_transform
+	var chest := to_body * _skeleton.get_bone_global_pose(_chest).origin
+	_chest_box.position = Vector3(chest.x * 0.6, _chest_box.position.y, chest.z * 0.6)
+	# The head bone sits at the top of the neck; the skull is above it.
+	_head_box.position = to_body * (_skeleton.get_bone_global_pose(_head) * Vector3(0.0, 0.09, 0.02))
 
 
 func show_mood(hunts: bool) -> void:
-	for eye: MeshInstance3D in _eyes.get_children():
-		eye.material_override = angry_eyes if hunts else calm_eyes
-	_set_arms(ARMS_REST)
+	_mesh.set_surface_override_material(_eyes, angry_eyes if hunts else calm_eyes)
+	_swing_time = INF
 
 
 func show_burning(burning: bool) -> void:
@@ -58,36 +68,37 @@ func show_burning(burning: bool) -> void:
 
 
 func walk(speed: float, delta: float) -> void:
-	_stride = fmod(_stride + speed * STRIDE * delta, TAU)
-	var reach := 0.6 * clampf(speed / 3.0, 0.0, 1.0)
-	_legs[0].rotation.x = sin(_stride) * reach
-	_legs[1].rotation.x = -sin(_stride) * reach
+	_speed = lerpf(_speed, speed, 1.0 - exp(-MIX_SPEED * delta))
+	_tree.set("parameters/Move/blend_position", _speed)
+	_tree.set("parameters/Pace/scale", ClipTree.pace(_speed, STRIDES, IDLE_TIME))
 
 
-## Claws go up during the windup, then come down fast.
-func swing(time: float, windup: float, length: float) -> void:
-	if time < windup:
-		_set_arms(lerpf(ARMS_REST, ARMS_RAISED, ease(time / windup, 0.5)))
-	else:
-		var down := minf((time - windup) / 0.12, 1.0)
-		var back := clampf((time - windup - 0.12) / (length - windup - 0.12), 0.0, 1.0)
-		_set_arms(lerpf(lerpf(ARMS_RAISED, ARMS_DOWN, down), ARMS_REST, back))
+## Called all through a blow. Claws go up during the windup, then come down.
+func swing(time: float, _windup: float, length: float) -> void:
+	if time < _swing_time:
+		_swings_left = not _swings_left
+		_tree.set("parameters/SwingPace/scale", SWING_LENGTH / length)
+		_tree.set("parameters/Side/transition_request", "left" if _swings_left else "right")
+		_play(&"Swing")
+	_swing_time = time
 
 
 func react(hit: Hit) -> void:
-	_lean_speed += _toward(hit.direction) * (HEADSHOT_PUSH if hit.headshot else HIT_PUSH)
-	_flash.albedo_color.a = 0.8
-	create_tween().tween_property(_flash, "albedo_color:a", 0.0, FLASH_TIME)
+	_play(&"HeadHurt" if hit.headshot else &"Hurt")
+	_mesh.material_overlay = _flash
+	_flash.albedo_color.a = FLASH_ALPHA
+	var tween := create_tween()
+	tween.tween_property(_flash, "albedo_color:a", 0.0, FLASH_TIME)
+	tween.tween_callback(func() -> void: _mesh.material_overlay = null)
 
 
 func fall(hit: Hit) -> void:
-	_fallen = true
-	for hurtbox: Hurtbox in find_children("*", "Hurtbox"):
+	for hurtbox: Hurtbox in [_chest_box, _head_box]:
 		hurtbox.set_deferred("collision_layer", 0)
-	_eyes.hide()
-	var tween := create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
-	tween.tween_method(_set_lean, _lean, _toward(hit.direction) * FALLEN_ANGLE, FALL_TIME) \
-			.set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
+	_mesh.set_surface_override_material(_eyes, dead_eyes)
+	var from_front := (global_basis.inverse() * hit.direction).z > 0.0
+	var is_thrown := from_front and randf() < THROWN_CHANCE
+	_tree.set("parameters/Life/transition_request", "thrown" if is_thrown else "dead")
 
 
 ## Splinters and snow where the claws hit the house.
@@ -97,19 +108,37 @@ func burst_dust(at: Vector3) -> void:
 	dust.burst(at, global_basis.z.normalized())
 
 
-func _set_arms(angle: float) -> void:
-	for arm in _arms:
-		arm.rotation.x = angle
+func _build() -> void:
+	var clips := ClipTree.new($Model.find_child("AnimationPlayer"), _skeleton)
+	clips.add(&"Move", clips.strides({0.0: &"Idle", WALK: &"Walk", RUN: &"Run"}))
+	clips.add(&"Pace", AnimationNodeTimeScale.new(), [&"Move"])
+
+	clips.add(&"Right", clips.clip(&"Attack"))
+	clips.add(&"Left", clips.clip(&"AttackLeft"))
+	var side := AnimationNodeTransition.new()
+	side.add_input("right")
+	side.add_input("left")
+	side.allow_transition_to_self = true
+	clips.add(&"Side", side, [&"Right", &"Left"])
+	clips.add(&"SwingPace", AnimationNodeTimeScale.new(), [&"Side"])
+	var swing_shot := AnimationNodeOneShot.new()
+	swing_shot.fadein_time = 0.1
+	swing_shot.fadeout_time = 0.2
+	clips.add(&"Swing", swing_shot, [&"Pace", &"SwingPace"])
+	clips.add_shot(&"Hurt", &"HitAdd", &"Swing", true)
+	clips.add_shot(&"HeadHurt", &"HitHeadAdd", &"Hurt", true)
+
+	var life := AnimationNodeTransition.new()
+	for input in ["alive", "dead", "thrown"]:
+		life.add_input(input)
+	life.xfade_time = 0.12
+	clips.add(&"DeadClip", clips.clip(&"Death"))
+	clips.add(&"ThrownClip", clips.clip(&"DeathThrown"))
+	clips.add(&"Life", life, [&"HeadHurt", &"DeadClip", &"ThrownClip"])
+	_tree = clips.start(&"Life")
+	_tree.set("parameters/Life/transition_request", "alive")
+	_tree.set("parameters/Side/transition_request", "right")
 
 
-func _set_lean(value: Vector2) -> void:
-	_lean = value
-	var angle := value.length()
-	basis = Basis.IDENTITY if angle < 0.0001 else Basis(Vector3(value.y, 0.0, -value.x) / angle, angle)
-
-
-## A world direction as a local lean.
-func _toward(direction: Vector3) -> Vector2:
-	var local := (get_parent() as Node3D).global_basis.inverse() * direction
-	var flat := Vector2(local.x, local.z)
-	return flat.normalized() if flat.length() > 0.01 else Vector2(0.0, 1.0)
+func _play(shot: StringName) -> void:
+	_tree.set("parameters/%s/request" % shot, AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)

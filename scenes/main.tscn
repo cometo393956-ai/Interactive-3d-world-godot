@@ -5,7 +5,6 @@
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="3"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="4"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="5"]
-[ext_resource type="PackedScene" path="res://scenes/targets/target_range.tscn" id="6"]
 [ext_resource type="Script" path="res://scripts/time/game_clock.gd" id="7"]
 [ext_resource type="Resource" path="res://data/config/time.tres" id="8"]
 [ext_resource type="Script" path="res://scripts/world/day_night.gd" id="9"]
@@ -19,6 +18,7 @@
 [ext_resource type="Script" path="res://scripts/game/night_watch.gd" id="17"]
 [ext_resource type="Resource" path="res://data/config/nights.tres" id="18"]
 [ext_resource type="PackedScene" path="res://scenes/ui/end_screen.tscn" id="19"]
+[ext_resource type="PackedScene" path="res://scenes/world/pumpkin_patch.tscn" id="20"]
 
 [sub_resource type="ProceduralSkyMaterial" id="skymat"]
 sky_top_color = Color(0.3, 0.45, 0.68, 1)
@@ -47,7 +47,7 @@ fog_density = 0.003
 fog_sky_affect = 0.0
 volumetric_fog_enabled = true
 volumetric_fog_density = 0.004
-volumetric_fog_length = 96.0
+volumetric_fog_length = 112.0
 volumetric_fog_sky_affect = 0.0
 
 [sub_resource type="NavigationMesh" id="navmesh"]
@@ -71,13 +71,14 @@ environment = SubResource("env")
 script = ExtResource("7")
 config = ExtResource("8")
 
-[node name="DayNight" type="Node3D" parent="." node_paths=PackedStringArray("clock", "environment", "snowfall")]
+[node name="DayNight" type="Node3D" parent="." node_paths=PackedStringArray("clock", "environment", "snowfall", "villa_fog")]
 script = ExtResource("9")
 config = ExtResource("10")
 clock = NodePath("../Clock")
 environment = NodePath("../Environment")
 snowfall = NodePath("../Snowfall")
 window_glass = ExtResource("12")
+villa_fog = NodePath("../Villa/Fog")
 
 [node name="Sun" type="DirectionalLight3D" parent="DayNight"]
 rotation = Vector3(-0.6, 0.7, 0)
@@ -101,6 +102,9 @@ directional_shadow_max_distance = 80.0
 
 [node name="House" parent="." instance=ExtResource("2")]
 
+[node name="Pumpkins" parent="." node_paths=PackedStringArray("ground") instance=ExtResource("20")]
+ground = NodePath("../TestGround")
+
 [node name="Villa" parent="." node_paths=PackedStringArray("ground", "clock") instance=ExtResource("13")]
 position = Vector3(-62, 0, 78)
 rotation = Vector3(0, 2.47, 0)
@@ -110,9 +114,6 @@ clock = NodePath("../Clock")
 [node name="NavGround" type="NavigationRegion3D" parent="."]
 navigation_mesh = SubResource("navmesh")
 script = ExtResource("14")
-
-[node name="TargetRange" parent="." node_paths=PackedStringArray("ground") instance=ExtResource("6")]
-ground = NodePath("../TestGround")
 
 [node name="Player" parent="." instance=ExtResource("3")]
 position = Vector3(3, 0.1, 14)

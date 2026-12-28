@@ -1,23 +1,23 @@
 [gd_resource type="StandardMaterial3D" format=3]
 
-[sub_resource type="FastNoiseLite" id="n"]
-frequency = 0.02
-fractal_octaves = 4
-
-[sub_resource type="NoiseTexture2D" id="t"]
-width = 1024
-height = 1024
-seamless = true
-as_normal_map = true
-bump_strength = 8.0
-noise = SubResource("n")
+[ext_resource type="Texture2D" path="res://assets/textures/castle_wall_slates_diffuse.jpg" id="1"]
+[ext_resource type="Texture2D" path="res://assets/textures/castle_wall_slates_normal.jpg" id="2"]
+[ext_resource type="Texture2D" path="res://assets/textures/castle_wall_slates_arm.jpg" id="3"]
 
 [resource]
-albedo_color = Color(0.2, 0.19, 0.25, 1)
-roughness = 0.95
+albedo_color = Color(0.8, 0.78, 0.86, 1)
+albedo_texture = ExtResource("1")
+metallic_specular = 0.35
+roughness_texture = ExtResource("3")
+roughness_texture_channel = 1
 normal_enabled = true
-normal_scale = 1.0
-normal_texture = SubResource("t")
+normal_scale = 1.4
+normal_texture = ExtResource("2")
+ao_enabled = true
+ao_light_affect = 0.3
+ao_texture = ExtResource("3")
+uv1_scale = Vector3(0.3, 0.3, 0.3)
+texture_filter = 5
 uv1_triplanar = true
+uv1_triplanar_sharpness = 4.0
 uv1_world_triplanar = true
-uv1_scale = Vector3(0.5, 0.5, 0.5)

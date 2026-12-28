@@ -1,0 +1,17 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/flame.gdshader" id="1"]
+
+[sub_resource type="FastNoiseLite" id="n"]
+frequency = 0.03
+
+[sub_resource type="NoiseTexture2D" id="t"]
+width = 256
+height = 256
+seamless = true
+noise = SubResource("n")
+
+[resource]
+render_priority = 0
+shader = ExtResource("1")
+shader_parameter/noise = SubResource("t")

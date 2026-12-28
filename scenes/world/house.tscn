@@ -7,9 +7,6 @@
 [ext_resource type="Material" path="res://assets/materials/wood.tres" id="5"]
 [ext_resource type="Script" path="res://scripts/world/stairs.gd" id="6"]
 [ext_resource type="Material" path="res://assets/materials/stone.tres" id="7"]
-[ext_resource type="Material" path="res://assets/materials/snow.tres" id="8"]
-[ext_resource type="Material" path="res://assets/materials/fire.tres" id="9"]
-[ext_resource type="Material" path="res://assets/materials/cloth.tres" id="10"]
 [ext_resource type="Script" path="res://scripts/world/house.gd" id="11"]
 [ext_resource type="Script" path="res://scripts/world/railing.gd" id="12"]
 [ext_resource type="PackedScene" path="res://scenes/world/front_door.tscn" id="13"]
@@ -17,13 +14,59 @@
 [ext_resource type="Script" path="res://scripts/combat/health.gd" id="15"]
 [ext_resource type="Resource" path="res://data/config/house.tres" id="16"]
 [ext_resource type="PackedScene" path="res://scenes/effects/dust.tscn" id="17"]
-
-[sub_resource type="PrismMesh" id="roof"]
-material = ExtResource("8")
-size = Vector3(9.4, 2.7, 11.2)
+[ext_resource type="PackedScene" path="res://assets/models/house/house.gltf" id="20"]
+[ext_resource type="Material" path="res://assets/materials/flame.tres" id="21"]
+[ext_resource type="Script" path="res://scripts/effects/flicker.gd" id="22"]
+[ext_resource type="PackedScene" path="res://assets/models/props/GothicBed_01.gltf" id="30"]
+[ext_resource type="PackedScene" path="res://assets/models/props/wooden_table_02.gltf" id="31"]
+[ext_resource type="PackedScene" path="res://assets/models/props/painted_wooden_chair_01.gltf" id="32"]
+[ext_resource type="PackedScene" path="res://assets/models/props/Lantern_01.gltf" id="33"]
+[ext_resource type="PackedScene" path="res://assets/models/props/wooden_lantern_01.gltf" id="34"]
+[ext_resource type="PackedScene" path="res://assets/models/props/wine_barrel_01.gltf" id="35"]
+[ext_resource type="PackedScene" path="res://assets/models/props/wooden_crate_02.gltf" id="36"]
+[ext_resource type="PackedScene" path="res://assets/models/props/wooden_bookshelf_worn.gltf" id="37"]
+[ext_resource type="PackedScene" path="res://assets/models/props/wicker_basket_01.gltf" id="38"]
+[ext_resource type="PackedScene" path="res://assets/models/props/wooden_bucket_01.gltf" id="39"]
+[ext_resource type="PackedScene" path="res://assets/models/props/tree_stump_01.gltf" id="40"]
+[ext_resource type="PackedScene" path="res://assets/models/props/wooden_axe_02.gltf" id="41"]
+[ext_resource type="PackedScene" path="res://assets/models/props/ClassicNightstand_01.gltf" id="42"]
 
 [sub_resource type="ConvexPolygonShape3D" id="roof_shape"]
 points = PackedVector3Array(-4.7, -1.35, -5.6, 4.7, -1.35, -5.6, 0, 1.35, -5.6, -4.7, -1.35, 5.6, 4.7, -1.35, 5.6, 0, 1.35, 5.6)
+
+[sub_resource type="BoxShape3D" id="table_shape"]
+size = Vector3(1.6, 0.1, 0.9)
+
+[sub_resource type="BoxShape3D" id="tablebase_shape"]
+size = Vector3(0.3, 0.7, 0.3)
+
+[sub_resource type="BoxShape3D" id="hearth_shape"]
+size = Vector3(0.4, 1.2, 1.3)
+
+[sub_resource type="BoxShape3D" id="fire_shape"]
+size = Vector3(0.06, 0.5, 0.7)
+
+[sub_resource type="BoxShape3D" id="kitchencounter_shape"]
+size = Vector3(0.7, 0.9, 3.0)
+
+[sub_resource type="BoxShape3D" id="bed_shape"]
+size = Vector3(2.0, 0.5, 1.4)
+
+[sub_resource type="BoxShape3D" id="barrelbox_shape"]
+size = Vector3(0.75, 0.88, 0.75)
+
+[sub_resource type="BoxShape3D" id="shelfbox_shape"]
+size = Vector3(0.6, 2.0, 1.4)
+
+[sub_resource type="BoxShape3D" id="porchbarrelbox_shape"]
+size = Vector3(0.75, 0.88, 0.75)
+
+[sub_resource type="BoxShape3D" id="stumpbox_shape"]
+size = Vector3(1.0, 0.6, 1.0)
+
+[sub_resource type="QuadMesh" id="flame"]
+material = ExtResource("21")
+size = Vector2(0.62, 0.62)
 
 [node name="House" type="Node3D"]
 script = ExtResource("11")
@@ -257,47 +300,44 @@ material = ExtResource("7")
 position = Vector3(0, 7.65, 0)
 rotation = Vector3(0, 1.5707964, 0)
 
-[node name="Mesh" type="MeshInstance3D" parent="Outside/Roof"]
-mesh = SubResource("roof")
-
 [node name="Shape" type="CollisionShape3D" parent="Outside/Roof"]
 shape = SubResource("roof_shape")
 
 [node name="Table" type="StaticBody3D" parent="Furniture"]
 position = Vector3(-2.0, 1.15, 1.9)
-script = ExtResource("1")
-size = Vector3(1.6, 0.1, 0.9)
-material = ExtResource("2")
+
+[node name="Shape" type="CollisionShape3D" parent="Furniture/Table"]
+shape = SubResource("table_shape")
 
 [node name="TableBase" type="StaticBody3D" parent="Furniture"]
 position = Vector3(-2.0, 0.75, 1.9)
-script = ExtResource("1")
-size = Vector3(0.3, 0.7, 0.3)
-material = ExtResource("2")
+
+[node name="Shape" type="CollisionShape3D" parent="Furniture/TableBase"]
+shape = SubResource("tablebase_shape")
 
 [node name="Hearth" type="StaticBody3D" parent="Furniture"]
 position = Vector3(-4.6, 1.0, -1.3)
-script = ExtResource("1")
-size = Vector3(0.4, 1.2, 1.3)
-material = ExtResource("7")
+
+[node name="Shape" type="CollisionShape3D" parent="Furniture/Hearth"]
+shape = SubResource("hearth_shape")
 
 [node name="Fire" type="StaticBody3D" parent="Furniture"]
 position = Vector3(-4.38, 0.75, -1.3)
-script = ExtResource("1")
-size = Vector3(0.06, 0.5, 0.7)
-material = ExtResource("9")
+
+[node name="Shape" type="CollisionShape3D" parent="Furniture/Fire"]
+shape = SubResource("fire_shape")
 
 [node name="KitchenCounter" type="StaticBody3D" parent="Furniture"]
 position = Vector3(4.45, 0.85, -1.2)
-script = ExtResource("1")
-size = Vector3(0.7, 0.9, 3.0)
-material = ExtResource("7")
+
+[node name="Shape" type="CollisionShape3D" parent="Furniture/KitchenCounter"]
+shape = SubResource("kitchencounter_shape")
 
 [node name="Bed" type="StaticBody3D" parent="Furniture"]
 position = Vector3(-3.7, 3.65, 2.3)
-script = ExtResource("1")
-size = Vector3(2.0, 0.5, 1.4)
-material = ExtResource("10")
+
+[node name="Shape" type="CollisionShape3D" parent="Furniture/Bed"]
+shape = SubResource("bed_shape")
 
 [node name="LivingRoom" type="OmniLight3D" parent="Lights"]
 position = Vector3(-1.5, 2.7, 0.8)
@@ -322,6 +362,159 @@ position = Vector3(0, 2.8, 5.4)
 light_color = Color(1, 0.72, 0.42, 1)
 light_energy = 1.5
 omni_range = 6.0
+
+[node name="Model" parent="." instance=ExtResource("20")]
+
+[node name="Props" type="Node3D" parent="."]
+
+[node name="BarrelBox" type="StaticBody3D" parent="Furniture"]
+position = Vector3(4.35, 0.84, 3.35)
+
+[node name="Shape" type="CollisionShape3D" parent="Furniture/BarrelBox"]
+shape = SubResource("barrelbox_shape")
+
+[node name="ShelfBox" type="StaticBody3D" parent="Furniture"]
+position = Vector3(1.78, 1.4, 2.75)
+
+[node name="Shape" type="CollisionShape3D" parent="Furniture/ShelfBox"]
+shape = SubResource("shelfbox_shape")
+
+[node name="PorchBarrelBox" type="StaticBody3D" parent="Outside"]
+position = Vector3(-2.5, 0.84, 4.62)
+
+[node name="Shape" type="CollisionShape3D" parent="Outside/PorchBarrelBox"]
+shape = SubResource("porchbarrelbox_shape")
+
+[node name="StumpBox" type="StaticBody3D" parent="Outside"]
+position = Vector3(8.4, 0.2, 4.4)
+
+[node name="Shape" type="CollisionShape3D" parent="Outside/StumpBox"]
+shape = SubResource("stumpbox_shape")
+
+[node name="Bed" parent="Props" instance=ExtResource("30")]
+position = Vector3(-3.72, 3.4, 2.3)
+rotation = Vector3(0, 1.5708, 0)
+scale = Vector3(0.97, 0.9, 0.97)
+
+[node name="Nightstand" parent="Props" instance=ExtResource("42")]
+position = Vector3(-4.5, 3.4, 3.35)
+rotation = Vector3(0, 1.5708, 0)
+scale = Vector3(0.85, 0.85, 0.85)
+
+[node name="BedLantern" parent="Props" instance=ExtResource("33")]
+position = Vector3(-4.5, 3.995, 3.35)
+rotation = Vector3(0, 0.4, 0)
+scale = Vector3(1.1, 1.1, 1.1)
+
+[node name="Table" parent="Props" instance=ExtResource("31")]
+position = Vector3(-2.0, 0.4, 1.9)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1.42, 1.127, 1.12)
+
+[node name="ChairLeft" parent="Props" instance=ExtResource("32")]
+position = Vector3(-2.45, 0.4, 2.45)
+rotation = Vector3(0, 3.1416, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="ChairRight" parent="Props" instance=ExtResource("32")]
+position = Vector3(-1.55, 0.4, 1.32)
+rotation = Vector3(0, 0.15, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="TableLantern" parent="Props" instance=ExtResource("33")]
+position = Vector3(-1.75, 1.2, 1.85)
+rotation = Vector3(0, 0.6, 0)
+scale = Vector3(1.25, 1.25, 1.25)
+
+[node name="TableBasket" parent="Props" instance=ExtResource("38")]
+position = Vector3(-2.4, 1.2, 1.95)
+rotation = Vector3(0, 0.3, 0)
+scale = Vector3(0.9, 0.9, 0.9)
+
+[node name="Bookshelf" parent="Props" instance=ExtResource("37")]
+position = Vector3(1.8, 0.4, 2.75)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="Barrel" parent="Props" instance=ExtResource("35")]
+position = Vector3(4.35, 0.4, 3.35)
+rotation = Vector3(0, 0.3, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="Crate" parent="Props" instance=ExtResource("36")]
+position = Vector3(3.3, 0.4, 3.5)
+rotation = Vector3(0, 1.5708, 0)
+scale = Vector3(0.9, 0.9, 0.9)
+
+[node name="Bucket" parent="Props" instance=ExtResource("39")]
+position = Vector3(4.3, 0.4, 0.75)
+rotation = Vector3(0, 0.5, 0)
+scale = Vector3(0.8, 0.8, 0.8)
+
+[node name="CounterBasket" parent="Props" instance=ExtResource("38")]
+position = Vector3(4.45, 1.3, -1.9)
+rotation = Vector3(0, 1.4, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="CounterLantern" parent="Props" instance=ExtResource("33")]
+position = Vector3(4.5, 1.3, -0.2)
+rotation = Vector3(0, 2.0, 0)
+scale = Vector3(1.2, 1.2, 1.2)
+
+[node name="HearthBucket" parent="Props" instance=ExtResource("39")]
+position = Vector3(-4.3, 0.4, -2.4)
+rotation = Vector3(0, 1.2, 0)
+scale = Vector3(0.8, 0.8, 0.8)
+
+[node name="PorchBarrel" parent="Props" instance=ExtResource("35")]
+position = Vector3(-2.5, 0.4, 4.62)
+rotation = Vector3(0, 1.3, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="PorchCrate" parent="Props" instance=ExtResource("36")]
+position = Vector3(2.4, 0.4, 4.45)
+rotation = Vector3(0, 1.5708, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="PorchLantern" parent="Props" instance=ExtResource("34")]
+position = Vector3(0, 2.52, 5.4)
+rotation = Vector3(0, 0.4, 0)
+scale = Vector3(1.05, 1.05, 1.05)
+
+[node name="Stump" parent="Props" instance=ExtResource("40")]
+position = Vector3(8.4, -0.05, 4.4)
+rotation = Vector3(0, 0.4, 0)
+scale = Vector3(0.8, 0.95, 0.8)
+
+[node name="Axe" parent="Props" instance=ExtResource("41")]
+position = Vector3(8.4, 0.42, 4.38)
+rotation = Vector3(0.55, 0.9, 0)
+scale = Vector3(1.1, 1.1, 1.1)
+
+[node name="Flame1" type="MeshInstance3D" parent="Lights"]
+position = Vector3(-4.55, 0.86, -1.3)
+rotation = Vector3(0, 0.9708, 0)
+cast_shadow = 0
+mesh = SubResource("flame")
+
+[node name="Flame2" type="MeshInstance3D" parent="Lights"]
+position = Vector3(-4.55, 0.86, -1.3)
+rotation = Vector3(0, 1.5991, 0)
+cast_shadow = 0
+mesh = SubResource("flame")
+
+[node name="Flame3" type="MeshInstance3D" parent="Lights"]
+position = Vector3(-4.55, 0.86, -1.3)
+rotation = Vector3(0, 2.2274, 0)
+cast_shadow = 0
+mesh = SubResource("flame")
+
+[node name="Fireplace" type="OmniLight3D" parent="Lights"]
+position = Vector3(-4.1, 0.85, -1.3)
+light_color = Color(1, 0.5, 0.18, 1)
+light_energy = 1.6
+omni_range = 4.5
+script = ExtResource("22")
 
 [node name="AttackSpots" type="Node3D" parent="."]
 

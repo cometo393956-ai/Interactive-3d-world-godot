@@ -31,7 +31,7 @@ grow_vertical = 0
 theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
 theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 20
-text = "Milestone 5   WASD move   Left mouse fire   Right mouse aim   R reload   E use   Q dodge   Shift sprint   Space jump   Ctrl / C crouch   Esc pause   F11 window   Testing: N attack now, T skip time"
+text = "Milestone 6   WASD move   Left mouse fire   Right mouse aim   R reload   E use   Q dodge   Shift sprint   Space jump   Ctrl / C crouch   Esc pause   F11 window   Testing: N attack now, T skip time"
 
 [node name="Clock" type="Label" parent="."]
 anchor_left = 0.5

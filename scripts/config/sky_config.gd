@@ -23,6 +23,8 @@ extends Resource
 @export var haze_density: Curve
 ## Thick fog that light shines through.
 @export var fog_density: Curve
+## Purple fog that lies low around the villa. 1 is as thick as it gets.
+@export var villa_fog: Curve
 
 @export_group("Snowfall")
 ## 0 is clear air, 1 is every flake.

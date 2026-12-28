@@ -1,0 +1,150 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/player/snow_steps.gd" id="1"]
+[ext_resource type="Resource" path="res://data/config/snow_steps.tres" id="2"]
+[ext_resource type="Script" path="res://scripts/effects/footprints.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/effects/snow_spray.gd" id="4"]
+[ext_resource type="Shader" path="res://assets/shaders/footprint.gdshader" id="5"]
+[ext_resource type="Texture2D" path="res://assets/textures/footprint.png" id="6"]
+[ext_resource type="Shader" path="res://assets/shaders/snow_puff.gdshader" id="7"]
+[ext_resource type="Texture2D" path="res://assets/textures/snow_puff.png" id="8"]
+[ext_resource type="AudioStream" path="res://assets/sounds/snow/step_1.wav" id="11"]
+[ext_resource type="AudioStream" path="res://assets/sounds/snow/step_2.wav" id="12"]
+[ext_resource type="AudioStream" path="res://assets/sounds/snow/step_3.wav" id="13"]
+[ext_resource type="AudioStream" path="res://assets/sounds/snow/step_4.wav" id="14"]
+[ext_resource type="AudioStream" path="res://assets/sounds/snow/step_5.wav" id="15"]
+[ext_resource type="AudioStream" path="res://assets/sounds/snow/step_6.wav" id="16"]
+[ext_resource type="AudioStream" path="res://assets/sounds/snow/step_7.wav" id="17"]
+[ext_resource type="AudioStream" path="res://assets/sounds/snow/step_8.wav" id="18"]
+[ext_resource type="AudioStream" path="res://assets/sounds/snow/landing.wav" id="19"]
+
+[sub_resource type="ShaderMaterial" id="print_mat"]
+render_priority = 1
+shader = ExtResource("5")
+shader_parameter/print_map = ExtResource("6")
+
+[sub_resource type="PlaneMesh" id="print"]
+material = SubResource("print_mat")
+size = Vector2(0.235, 0.46)
+
+[sub_resource type="MultiMesh" id="prints"]
+transform_format = 1
+use_custom_data = true
+custom_aabb = AABB(-500, -50, -500, 1000, 150, 1000)
+mesh = SubResource("print")
+
+[sub_resource type="Curve" id="grow"]
+_limits = [0.0, 3.0, 0.0, 1.0]
+_data = [Vector2(0, 0.5), 0.0, 3.0, 0, 0, Vector2(1, 2.2), 0.8, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="grow_tex"]
+curve = SubResource("grow")
+
+[sub_resource type="Gradient" id="fade"]
+offsets = PackedFloat32Array(0, 0.12, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="fade_tex"]
+gradient = SubResource("fade")
+
+[sub_resource type="ParticleProcessMaterial" id="puff_process"]
+angle_min = -180.0
+angle_max = 180.0
+gravity = Vector3(0.15, -0.35, 0.05)
+damping_min = 1.2
+damping_max = 2.2
+scale_min = 0.7
+scale_max = 1.4
+scale_curve = SubResource("grow_tex")
+color_ramp = SubResource("fade_tex")
+
+[sub_resource type="ShaderMaterial" id="puff_mat"]
+render_priority = 2
+shader = ExtResource("7")
+shader_parameter/puff = ExtResource("8")
+
+[sub_resource type="QuadMesh" id="puff_mesh"]
+material = SubResource("puff_mat")
+size = Vector2(0.24, 0.24)
+
+[sub_resource type="Curve" id="melt"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.7, 0.9), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="melt_tex"]
+curve = SubResource("melt")
+
+[sub_resource type="ParticleProcessMaterial" id="clump_process"]
+gravity = Vector3(0, -9, 0)
+scale_min = 0.4
+scale_max = 1.5
+scale_curve = SubResource("melt_tex")
+
+[sub_resource type="StandardMaterial3D" id="clump_mat"]
+albedo_color = Color(0.86, 0.9, 0.97, 1)
+roughness = 0.8
+backlight_enabled = true
+backlight = Color(0.4, 0.45, 0.55, 1)
+
+[sub_resource type="SphereMesh" id="clump_mesh"]
+material = SubResource("clump_mat")
+radius = 0.014
+height = 0.022
+radial_segments = 5
+rings = 2
+
+[sub_resource type="AudioStreamRandomizer" id="steps"]
+random_pitch = 1.12
+random_volume_offset_db = 2.0
+streams_count = 8
+stream_0/stream = ExtResource("11")
+stream_1/stream = ExtResource("12")
+stream_2/stream = ExtResource("13")
+stream_3/stream = ExtResource("14")
+stream_4/stream = ExtResource("15")
+stream_5/stream = ExtResource("16")
+stream_6/stream = ExtResource("17")
+stream_7/stream = ExtResource("18")
+
+[node name="SnowSteps" type="Node3D"]
+top_level = true
+physics_interpolation_mode = 2
+script = ExtResource("1")
+config = ExtResource("2")
+
+[node name="Footprints" type="MultiMeshInstance3D" parent="."]
+cast_shadow = 0
+multimesh = SubResource("prints")
+script = ExtResource("3")
+
+[node name="Spray" type="Node3D" parent="."]
+script = ExtResource("4")
+
+[node name="Puffs" type="GPUParticles3D" parent="Spray"]
+cast_shadow = 0
+emitting = false
+amount = 260
+lifetime = 1.3
+local_coords = false
+visibility_aabb = AABB(-500, -50, -500, 1000, 150, 1000)
+process_material = SubResource("puff_process")
+draw_pass_1 = SubResource("puff_mesh")
+
+[node name="Clumps" type="GPUParticles3D" parent="Spray"]
+cast_shadow = 0
+emitting = false
+amount = 320
+lifetime = 0.75
+local_coords = false
+visibility_aabb = AABB(-500, -50, -500, 1000, 150, 1000)
+process_material = SubResource("clump_process")
+draw_pass_1 = SubResource("clump_mesh")
+
+[node name="StepSound" type="AudioStreamPlayer" parent="."]
+stream = SubResource("steps")
+max_polyphony = 4
+
+[node name="LandSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("19")
+max_polyphony = 2

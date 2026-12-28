@@ -5,13 +5,13 @@ extends Node3D
 
 const OPEN_ANGLE := deg_to_rad(100.0)
 const OPEN_TIME := 0.9
-const BARS := 8
 # A monster this far inside is through, and needs the gate no more.
 const PASSED := 1.5
 
 @export var width := 5.0
 @export var height := 3.8
-@export var iron: Material
+## The two leaves, each standing on its hinge.
+@export var leaves: PackedScene
 
 ## Set by the Villa.
 var clock: GameClock
@@ -25,8 +25,10 @@ var openness := 0.0
 
 
 func _ready() -> void:
-	_build_leaf(_left, 1.0)
-	_build_leaf(_right, -1.0)
+	var model := leaves.instantiate()
+	_hang(_left, model.get_node("LeafLeft"))
+	_hang(_right, model.get_node("LeafRight"))
+	model.free()
 
 
 func _physics_process(delta: float) -> void:
@@ -44,21 +46,9 @@ func _is_wanted_open() -> bool:
 				and to_local(body.global_position).z > -PASSED))
 
 
-## side: which way the leaf reaches from its hinge, along local x.
-func _build_leaf(hinge: Node3D, side: float) -> void:
-	var length := width * 0.5
-	for level: float in [0.25, height * 0.55, height - 0.3]:
-		_add_bar(hinge, Vector3(side * length * 0.5, level, 0.0), Vector3(length, 0.1, 0.08))
-	for i in BARS:
-		var x := side * length * (i + 0.5) / BARS
-		_add_bar(hinge, Vector3(x, height * 0.5, 0.0), Vector3(0.06, height, 0.06))
-
-
-func _add_bar(hinge: Node3D, center: Vector3, size: Vector3) -> void:
-	var mesh := BoxMesh.new()
-	mesh.size = size
-	mesh.material = iron
-	var bar := MeshInstance3D.new()
-	bar.mesh = mesh
-	bar.position = center
-	hinge.add_child(bar)
+## Hangs a leaf of the gate model on its hinge.
+func _hang(hinge: Node3D, leaf: MeshInstance3D) -> void:
+	leaf.owner = null
+	leaf.reparent(hinge, false)
+	var full := leaf.get_aabb().size
+	leaf.scale = Vector3(width * 0.5 / full.x, height / full.y, 1.4)

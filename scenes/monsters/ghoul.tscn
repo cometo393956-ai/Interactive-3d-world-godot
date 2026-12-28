@@ -4,47 +4,17 @@
 [ext_resource type="Script" path="res://scripts/monsters/monster_body.gd" id="2"]
 [ext_resource type="Script" path="res://scripts/combat/health.gd" id="3"]
 [ext_resource type="Script" path="res://scripts/combat/hurtbox.gd" id="4"]
-[ext_resource type="Material" path="res://assets/materials/ghoul_skin.tres" id="5"]
-[ext_resource type="Material" path="res://assets/materials/ghoul_rags.tres" id="6"]
 [ext_resource type="Material" path="res://assets/materials/eyes_calm.tres" id="7"]
 [ext_resource type="Material" path="res://assets/materials/eyes_angry.tres" id="8"]
 [ext_resource type="Material" path="res://assets/materials/ember_glow.tres" id="9"]
 [ext_resource type="PackedScene" path="res://scenes/effects/dust.tscn" id="10"]
+[ext_resource type="PackedScene" path="res://assets/models/ghoul/ghoul.gltf" id="11"]
+[ext_resource type="Material" path="res://assets/materials/eyes_dead.tres" id="12"]
 
 [sub_resource type="StandardMaterial3D" id="flash"]
 transparency = 1
 shading_mode = 0
 albedo_color = Color(1, 0.95, 0.85, 0)
-
-[sub_resource type="CapsuleMesh" id="torso"]
-material = ExtResource("6")
-radius = 0.27
-height = 0.95
-
-[sub_resource type="SphereMesh" id="head"]
-material = ExtResource("5")
-radius = 0.18
-height = 0.4
-
-[sub_resource type="CapsuleMesh" id="arm"]
-material = ExtResource("5")
-radius = 0.065
-height = 0.85
-
-[sub_resource type="PrismMesh" id="claw"]
-material = ExtResource("5")
-size = Vector3(0.16, 0.24, 0.05)
-
-[sub_resource type="CapsuleMesh" id="leg"]
-material = ExtResource("5")
-radius = 0.09
-height = 0.8
-
-[sub_resource type="SphereMesh" id="eye"]
-radius = 0.035
-height = 0.07
-radial_segments = 8
-rings = 4
 
 [sub_resource type="BoxMesh" id="spark"]
 material = ExtResource("9")
@@ -89,73 +59,12 @@ max_speed = 6.0
 script = ExtResource("2")
 calm_eyes = ExtResource("7")
 angry_eyes = ExtResource("8")
+dead_eyes = ExtResource("12")
+flash = SubResource("flash")
 dust_scene = ExtResource("10")
 
-[node name="Torso" type="MeshInstance3D" parent="Body"]
-position = Vector3(0, 1.12, -0.08)
-rotation = Vector3(-0.35, 0, 0)
-material_overlay = SubResource("flash")
-mesh = SubResource("torso")
-
-[node name="Head" type="MeshInstance3D" parent="Body"]
-position = Vector3(0, 1.62, -0.32)
-material_overlay = SubResource("flash")
-mesh = SubResource("head")
-
-[node name="Eyes" type="Node3D" parent="Body"]
-position = Vector3(0, 1.65, -0.48)
-
-[node name="Left" type="MeshInstance3D" parent="Body/Eyes"]
-position = Vector3(-0.07, 0, 0)
-mesh = SubResource("eye")
-
-[node name="Right" type="MeshInstance3D" parent="Body/Eyes"]
-position = Vector3(0.07, 0, 0)
-mesh = SubResource("eye")
-
-[node name="ArmLeft" type="Node3D" parent="Body"]
-position = Vector3(-0.33, 1.4, -0.2)
-
-[node name="Upper" type="MeshInstance3D" parent="Body/ArmLeft"]
-position = Vector3(0, -0.4, 0)
-material_overlay = SubResource("flash")
-mesh = SubResource("arm")
-
-[node name="Claw" type="MeshInstance3D" parent="Body/ArmLeft"]
-position = Vector3(0, -0.9, 0)
-rotation = Vector3(3.14159, 0, 0)
-material_overlay = SubResource("flash")
-mesh = SubResource("claw")
-
-[node name="LegLeft" type="Node3D" parent="Body"]
-position = Vector3(-0.15, 0.78, 0)
-
-[node name="Upper" type="MeshInstance3D" parent="Body/LegLeft"]
-position = Vector3(0, -0.39, 0)
-material_overlay = SubResource("flash")
-mesh = SubResource("leg")
-
-[node name="ArmRight" type="Node3D" parent="Body"]
-position = Vector3(0.33, 1.4, -0.2)
-
-[node name="Upper" type="MeshInstance3D" parent="Body/ArmRight"]
-position = Vector3(0, -0.4, 0)
-material_overlay = SubResource("flash")
-mesh = SubResource("arm")
-
-[node name="Claw" type="MeshInstance3D" parent="Body/ArmRight"]
-position = Vector3(0, -0.9, 0)
-rotation = Vector3(3.14159, 0, 0)
-material_overlay = SubResource("flash")
-mesh = SubResource("claw")
-
-[node name="LegRight" type="Node3D" parent="Body"]
-position = Vector3(0.15, 0.78, 0)
-
-[node name="Upper" type="MeshInstance3D" parent="Body/LegRight"]
-position = Vector3(0, -0.39, 0)
-material_overlay = SubResource("flash")
-mesh = SubResource("leg")
+[node name="Model" parent="Body" instance=ExtResource("11")]
+rotation = Vector3(0, 3.1415927, 0)
 
 [node name="Embers" type="CPUParticles3D" parent="Body"]
 position = Vector3(0, 1.1, 0)
