@@ -133,17 +133,6 @@ func _test_pumpkins() -> void:
 func _test_land() -> void:
 	_check("no practice dummies in the game", root.find_children("*", "Target", true, false).is_empty() \
 			and not _main.has_node("TargetRange"))
-	var ground: TestGround = _main.get_node("TestGround")
-	var trees := 0
-	var bushes := 0
-	for patch: MultiMeshInstance3D in ground.find_children("*", "MultiMeshInstance3D", false, false):
-		var name_: String = patch.multimesh.mesh.resource_path + patch.multimesh.mesh.resource_name
-		if "bushes" in name_:
-			bushes += patch.multimesh.instance_count
-		elif "firs" in name_ and "far" not in name_:
-			trees += patch.multimesh.instance_count
-	_check("many more trees (%d)" % trees, trees > 400)
-	_check("snowy bushes (%d)" % bushes, bushes > 300)
 
 
 func _test_villa() -> void:

@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://dek4w57enrjyx"
-path="res://.godot/imported/bushes.gltf-4a0e1c80c4d6f1105a5fef95e6b7b9d2.scn"
+uid="uid://cisp7bt4njsbl"
+path="res://.godot/imported/shrubs.gltf-38f9a1f31cbecfdcfbf908385d496791.scn"
 
 [deps]
 
-source_file="res://assets/models/nature/bushes.gltf"
-dest_files=["res://.godot/imported/bushes.gltf-4a0e1c80c4d6f1105a5fef95e6b7b9d2.scn"]
+source_file="res://assets/models/forest/shrubs.gltf"
+dest_files=["res://.godot/imported/shrubs.gltf-38f9a1f31cbecfdcfbf908385d496791.scn"]
 
 [params]
 
@@ -25,7 +25,7 @@ nodes/import_as_skeleton_bones=false
 nodes/use_name_suffixes=true
 nodes/use_node_type_suffixes=true
 meshes/ensure_tangents=true
-meshes/generate_lods=true
+meshes/generate_lods=false
 meshes/create_shadow_meshes=false
 meshes/light_baking=1
 meshes/lightmap_texel_size=0.2
@@ -42,15 +42,10 @@ materials/extract_format=0
 materials/extract_path=""
 _subresources={
 "materials": {
-"raw": {
+"sprigs": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://assets/materials/bush.tres",
-"use_external/path": "res://assets/materials/bush.tres"
-},
-"snow": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://assets/materials/snow.tres",
-"use_external/path": "res://assets/materials/snow.tres"
+"use_external/fallback_path": "res://assets/materials/shrub.tres",
+"use_external/path": "res://assets/materials/shrub.tres"
 }
 }
 }

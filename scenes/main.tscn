@@ -19,6 +19,9 @@
 [ext_resource type="Resource" path="res://data/config/nights.tres" id="18"]
 [ext_resource type="PackedScene" path="res://scenes/ui/end_screen.tscn" id="19"]
 [ext_resource type="PackedScene" path="res://scenes/world/pumpkin_patch.tscn" id="20"]
+[ext_resource type="PackedScene" path="res://scenes/world/forest.tscn" id="21"]
+[ext_resource type="Script" path="res://scripts/world/wind.gd" id="22"]
+[ext_resource type="Resource" path="res://data/config/forest.tres" id="23"]
 
 [sub_resource type="ProceduralSkyMaterial" id="skymat"]
 sky_top_color = Color(0.3, 0.45, 0.68, 1)
@@ -100,6 +103,12 @@ directional_shadow_max_distance = 80.0
 
 [node name="TestGround" parent="." instance=ExtResource("1")]
 
+[node name="Wind" type="Node" parent="." node_paths=PackedStringArray("clock", "snowfall") groups=["wind"]]
+script = ExtResource("22")
+config = ExtResource("23")
+clock = NodePath("../Clock")
+snowfall = NodePath("../Snowfall")
+
 [node name="House" parent="." instance=ExtResource("2")]
 
 [node name="Pumpkins" parent="." node_paths=PackedStringArray("ground") instance=ExtResource("20")]
@@ -127,6 +136,12 @@ villa = NodePath("../Villa")
 house = NodePath("../House")
 player = NodePath("../Player")
 nav_ground = NodePath("../NavGround")
+
+[node name="Forest" parent="." node_paths=PackedStringArray("ground", "villa", "player", "pack") instance=ExtResource("21")]
+ground = NodePath("../TestGround")
+villa = NodePath("../Villa")
+player = NodePath("../Player")
+pack = NodePath("../VillaMonsters")
 
 [node name="NightWatch" type="Node" parent="." node_paths=PackedStringArray("clock", "pack", "house", "player")]
 script = ExtResource("17")

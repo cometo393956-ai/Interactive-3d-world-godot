@@ -106,3 +106,22 @@ common/physics_interpolation=true
 
 lights_and_shadows/directional_shadow/soft_shadow_filter_quality=3
 anti_aliasing/quality/msaa_3d=1
+
+[shader_globals]
+
+wind_time={
+"type": "float",
+"value": 0.0
+}
+wind_power={
+"type": "float",
+"value": 0.45
+}
+plant_clock={
+"type": "float",
+"value": 0.0
+}
+night_glow={
+"type": "float",
+"value": 0.0
+}

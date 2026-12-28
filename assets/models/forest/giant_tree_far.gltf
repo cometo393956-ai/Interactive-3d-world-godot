@@ -1,0 +1,215 @@
+{
+ "asset": {
+  "version": "2.0",
+  "generator": "Snowbound plant builder"
+ },
+ "scene": 0,
+ "scenes": [
+  {
+   "nodes": [
+    0
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "name": "Giant",
+   "mesh": 0
+  }
+ ],
+ "meshes": [
+  {
+   "name": "Giant",
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 0,
+      "NORMAL": 1,
+      "TEXCOORD_0": 2,
+      "COLOR_0": 3
+     },
+     "indices": 4,
+     "material": 0
+    },
+    {
+     "attributes": {
+      "POSITION": 5,
+      "NORMAL": 6,
+      "TEXCOORD_0": 7,
+      "COLOR_0": 8
+     },
+     "indices": 9,
+     "material": 1
+    }
+   ]
+  }
+ ],
+ "materials": [
+  {
+   "name": "bark",
+   "doubleSided": false,
+   "pbrMetallicRoughness": {
+    "metallicFactor": 0,
+    "roughnessFactor": 0.8
+   }
+  },
+  {
+   "name": "sprigs",
+   "doubleSided": true,
+   "pbrMetallicRoughness": {
+    "metallicFactor": 0,
+    "roughnessFactor": 0.8
+   }
+  }
+ ],
+ "accessors": [
+  {
+   "bufferView": 0,
+   "componentType": 5126,
+   "count": 1651,
+   "type": "VEC3",
+   "min": [
+    -9.58252239227295,
+    -0.9397651553153992,
+    -6.32262659072876
+   ],
+   "max": [
+    6.899667739868164,
+    17.27043914794922,
+    6.608489513397217
+   ]
+  },
+  {
+   "bufferView": 1,
+   "componentType": 5126,
+   "count": 1651,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 2,
+   "componentType": 5126,
+   "count": 1651,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 3,
+   "componentType": 5126,
+   "count": 1651,
+   "type": "VEC4"
+  },
+  {
+   "bufferView": 4,
+   "componentType": 5125,
+   "count": 6846,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 5,
+   "componentType": 5126,
+   "count": 728,
+   "type": "VEC3",
+   "min": [
+    -12.453506469726562,
+    4.351384162902832,
+    -8.033528327941895
+   ],
+   "max": [
+    9.515815734863281,
+    20.972305297851562,
+    9.14085578918457
+   ]
+  },
+  {
+   "bufferView": 6,
+   "componentType": 5126,
+   "count": 728,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 7,
+   "componentType": 5126,
+   "count": 728,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 8,
+   "componentType": 5126,
+   "count": 728,
+   "type": "VEC4"
+  },
+  {
+   "bufferView": 9,
+   "componentType": 5125,
+   "count": 1092,
+   "type": "SCALAR"
+  }
+ ],
+ "bufferViews": [
+  {
+   "buffer": 0,
+   "byteOffset": 0,
+   "byteLength": 19812,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 19812,
+   "byteLength": 19812,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 39624,
+   "byteLength": 13208,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 52832,
+   "byteLength": 26416,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 79248,
+   "byteLength": 27384,
+   "target": 34963
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 106632,
+   "byteLength": 8736,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 115368,
+   "byteLength": 8736,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 124104,
+   "byteLength": 5824,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 129928,
+   "byteLength": 11648,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 141576,
+   "byteLength": 4368,
+   "target": 34963
+  }
+ ],
+ "buffers": [
+  {
+   "uri": "giant_tree_far.bin",
+   "byteLength": 145944
+  }
+ ]
+}
