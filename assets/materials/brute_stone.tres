@@ -1,0 +1,12 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/rock_face_03_diffuse.jpg" id="1"]
+[ext_resource type="Texture2D" path="res://assets/textures/rock_face_03_normal.jpg" id="2"]
+
+[resource]
+albedo_color = Color(0.72, 0.77, 0.86, 1)
+albedo_texture = ExtResource("1")
+roughness = 0.95
+normal_enabled = true
+normal_scale = 1.4
+normal_texture = ExtResource("2")

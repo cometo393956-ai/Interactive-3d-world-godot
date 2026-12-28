@@ -34,6 +34,22 @@ extends Resource
 @export_range(0.0, 1.0) var slow_scale := 1.0
 @export var slow_seconds := 0.0
 
+@export_group("Special")
+## Damage to ghouls, vampires and ghosts, compared with others.
+@export var undead_multiplier := 1.0
+## Its lightning jumps to so many others, within this distance, each time
+## with this share of the damage.
+@export var chain_targets := 0
+@export var chain_range := 7.0
+@export_range(0.0, 1.0) var chain_share := 0.6
+## It explodes: everybody within this distance is hurt, less at the edge.
+@export var blast_radius := 0.0
+@export var blast_damage := 0.0
+## Share of the blast that hurts Alex himself.
+@export_range(0.0, 1.0) var blast_own_share := 0.35
+@export var blast_push := 7.0
+@export var has_scope := false
+
 @export_group("Upgrades")
 ## 0.2 is 20% more damage, and more shots in the magazine, per upgrade.
 @export var damage_per_upgrade := 0.2
@@ -42,6 +58,8 @@ extends Resource
 @export_group("Firing")
 ## Crystals from the bag that load one shot.
 @export var crystals_per_shot := 1
+## For fast guns: shots that one crystal loads.
+@export var shots_per_crystal := 1
 @export var shots_per_second := 5.0
 @export var magazine_size := 12
 @export var reload_time := 1.6

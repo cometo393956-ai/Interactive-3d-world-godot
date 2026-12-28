@@ -6,6 +6,7 @@
 [resource]
 script = ExtResource("1")
 id = &"giant_bat"
+floats = true
 display_name = "Giant Bat"
 scene = ExtResource("2")
 max_health = 1500.0

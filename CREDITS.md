@@ -18,6 +18,10 @@ From the MakeHuman community, CC0, https://static.makehumancommunity.org/assets/
   `light_skin_with_natural_makeup` by toigo
 - **Julie**: MakeHuman base body, `female_elegantsuit01`; `bodysuit-2021` by MatCreator; `curled_under_bob`
   (*hair01*), `mj_cloth_shoes`, `light_skin_female_freckles` by toigo
+- **Vampires, Vampire Lord, ghost**: MakeHuman base body, skin `toigo_light_skin_male_with_goth_makeup` (*skins02*),
+  `short04`, `male_elegantsuit01`, `shoes02` (*makehuman_system_assets*); the Lord's cape was made for this project;
+  the ghost wears `mindfront_kimono` by Mindfront (*dress01*) and the hair `long01` by o4saken (*hair01*),
+  licence CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, recoloured by a shader
 - **Bats and Giant Bat**: *Vampire Bat Animated* by rubberduck, CC0,
   https://opengameart.org/content/vampire-bat-animated
 - **Doe, stag and rabbit**: *Deer Female*, *Old Deer Male* and *Rabbit* by CDmir, CC0,
@@ -71,11 +75,13 @@ From Poly Haven, CC0, https://polyhaven.com/license. Each is at `https://polyhav
 | vintage_grandfather_clock_01 | Yann Kervran, James Ray Cock | clock |
 | vintage_microscope | Luis José Fernández Rodríguez | microscope |
 | vintage_oil_lamp | Monsta3D | desk lamp |
+| rock_face_03 | Dario Barresi, Rico Cilliers | the Stone Brute and the caves |
+| brown_mud_03 | Rob Tuytel | swamp |
 | herringbone_parquet | Jenelle van Heerden, Sergej Majboroda | study floor |
 | dark_wood | Dario Barresi, Dimitrios Savva, Rico Cilliers | panels and desk |
 | quatrefoil_jacquard_fabric, velour_velvet | colormass, Rico Cilliers | wallpaper, curtains, shop awning |
 
-The log house, villa, fir trees, dead trees, frosted, blue, twisted and giant trees, shrubs, giant flytraps, pumpkins, Elira's shop, the traps, the study's room, desk and orrery, the new parts of the other guns, item pictures, footprints, fog, shaders, fire,
+The Stone Brute, the log house, villa, fir trees, dead trees, frosted, blue, twisted and giant trees, shrubs, giant flytraps, pumpkins, Elira's shop, the traps, the study's room, desk and orrery, the new parts of the other guns, item pictures, footprints, fog, shaders, fire,
 icicles and the icon were made for this project.
 
 ## Letters

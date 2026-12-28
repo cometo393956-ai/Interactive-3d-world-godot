@@ -29,6 +29,9 @@ const STEP_AHEAD := 0.2
 const STUCK_TIME := 2.0
 const STUCK_ARRIVE := 2.0
 const VIA_ARRIVE := 5.0
+const FALLING := -12.0
+# Room for the faster nights in the agent's highest speed.
+const TOP_HASTE := 1.4
 
 var config: MonsterConfig
 var clock: GameClock
@@ -43,6 +46,9 @@ var march_delay := 0.0
 var march_via := Vector3.INF
 ## Multiplies its damage. Later nights bring stronger monsters.
 var strength := 1.0
+## Speed and sight on this night, compared with a normal one.
+var haste := 1.0
+var sight_scale := 1.0
 var state := State.WANDER
 
 var _home := Vector3.ZERO
@@ -80,6 +86,8 @@ func _ready() -> void:
 	health.damaged.connect(_on_damaged)
 	health.died.connect(_on_died)
 	health.burning_changed.connect(_body.show_burning)
+	_body.setup(config)
+	_agent.max_speed = maxf(_agent.max_speed, config.chase_speed * config.dash_scale * TOP_HASTE)
 	_agent.velocity_computed.connect(_on_safe_velocity)
 	_look_left = randf() * LOOK_INTERVAL
 	_enter(State.WANDER)
@@ -178,7 +186,7 @@ func alert() -> void:
 
 ## Below 1 while something slows it down.
 func speed_scale() -> float:
-	return _slow_scale if _slow_left > 0.0 else 1.0
+	return haste * (_slow_scale if _slow_left > 0.0 else 1.0)
 
 
 func is_going_home() -> bool:
@@ -424,7 +432,7 @@ func _look() -> bool:
 	var sight := config.lose_range
 	if state != State.CHASE and state != State.ALERT:
 		sight = config.sight_range * (config.crouch_sight_scale if player.is_crouching else 1.0)
-	if global_position.distance_to(spot) > sight:
+	if global_position.distance_to(spot) > sight * sight_scale:
 		return false
 	var tree := player.climber.tree
 	return (tree != null and tree.is_besieged()) or _has_clear_line()
@@ -452,12 +460,22 @@ func _move(safe: Vector3) -> void:
 	var flat := _flat(velocity).move_toward(_flat(safe), config.acceleration * delta)
 	velocity = Vector3(flat.x, velocity.y - GRAVITY * delta, flat.z)
 	move_and_slide()
+	if velocity.y < FALLING:
+		_stay_above_ground()
 	if is_on_wall() and is_on_floor() and safe.length() > 0.1:
 		_climb_step(safe.normalized() * STEP_AHEAD)
 	var heading := flat if _speed > 0.0 else _flat(_face)
 	if heading.length() > 0.1:
 		rotation.y = lerp_angle(rotation.y, atan2(-heading.x, -heading.z), 1.0 - exp(-config.turn_speed * delta))
 	_body.walk(flat.length(), delta)
+
+
+## Whatever pushed it through the snow, it comes out again.
+func _stay_above_ground() -> void:
+	var height := villa.ground.height_at(global_position.x, global_position.z)
+	if global_position.y < height - 1.0:
+		global_position.y = height + 0.2
+		velocity.y = 0.0
 
 
 ## Steps up a low ledge, such as the side of the porch.

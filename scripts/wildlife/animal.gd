@@ -11,7 +11,7 @@ enum State { REST, WALK, RUN, DEAD }
 const GRAVITY := 20.0
 const LOOK_INTERVAL := 0.25
 const ARRIVE := 1.0
-const STUCK_TIME := 0.6
+const STUCK_TIME := 0.3
 const BLEND := 0.25
 const MONSTER_MASK := 8
 const MONSTER_FEAR := 9.0
@@ -185,12 +185,15 @@ func _go(speed: float, delta: float) -> void:
 	move_and_slide()
 	if flat.length() > 0.2:
 		rotation.y = lerp_angle(rotation.y, atan2(-flat.x, -flat.z), 1.0 - exp(-config.turn_speed * delta))
-	# A tree in the way: go round it on the side it slides to.
+	# A tree in the way: go round it on the side that leads away from it.
 	_stuck = _stuck + delta if speed > 0.0 and get_real_velocity().length() < speed * 0.3 else 0.0
 	if _stuck > STUCK_TIME:
 		_stuck = 0.0
-		var side: float = [-TURN_AWAY, TURN_AWAY].pick_random()
-		_goal = global_position + (_goal - global_position).rotated(Vector3.UP, side)
+		var ahead := _goal - global_position
+		var left := ahead.rotated(Vector3.UP, TURN_AWAY)
+		var right := ahead.rotated(Vector3.UP, -TURN_AWAY)
+		var out := get_wall_normal() if is_on_wall() else Vector3(randf() - 0.5, 0.0, randf() - 0.5)
+		_goal = global_position + (left if left.dot(out) > right.dot(out) else right)
 
 
 func _gap_to_goal() -> float:

@@ -84,7 +84,7 @@ func _enter(next: State) -> void:
 	super(next)
 	_wait = randf_range(config.circle_time.x, config.circle_time.y)
 	_near_time = 0.0
-	(_body as BatBody).show_chest(state == State.ATTACK)
+	_body.show_weak_spot(state == State.ATTACK)
 
 
 ## A roof keeps it away from him.

@@ -31,6 +31,11 @@
 [ext_resource type="Script" path="res://scripts/config/gun_config.gd" id="37"]
 
 [ext_resource type="Resource" path="res://data/guns/frost_shotgun.tres" id="51"]
+[ext_resource type="Resource" path="res://data/guns/storm_repeater.tres" id="52"]
+[ext_resource type="Resource" path="res://data/guns/light_longrifle.tres" id="53"]
+[ext_resource type="Resource" path="res://data/guns/rune_launcher.tres" id="54"]
+[ext_resource type="PackedScene" path="res://scenes/effects/blast.tscn" id="55"]
+
 [sub_resource type="CapsuleShape3D" id="shape"]
 resource_local_to_scene = true
 radius = 0.35
@@ -74,7 +79,7 @@ config = ExtResource("34")
 script = ExtResource("32")
 catalog = ExtResource("35")
 config = ExtResource("34")
-all_guns = Array[ExtResource("37")]([ExtResource("10"), ExtResource("51")])
+all_guns = Array[ExtResource("37")]([ExtResource("10"), ExtResource("51"), ExtResource("52"), ExtResource("53"), ExtResource("54")])
 
 [node name="Effects" type="Node" parent="."]
 script = ExtResource("33")
@@ -126,6 +131,7 @@ view_model = NodePath("../CameraRig/Camera/ViewModel")
 hand_gun = NodePath("../Visual/Hand")
 tracer_scene = ExtResource("12")
 impact_scene = ExtResource("13")
+blast_scene = ExtResource("55")
 
 [node name="Flash" type="Node3D" parent="ShotEffects"]
 

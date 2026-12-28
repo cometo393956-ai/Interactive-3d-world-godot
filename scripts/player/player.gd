@@ -145,6 +145,11 @@ func is_perched() -> bool:
 	return climber.pose == Climber.Pose.SITTING
 
 
+## He looks through the scope of his gun.
+func is_scoped() -> bool:
+	return gun.config.has_scope and is_aiming and _camera_rig.aim_blend >= 0.95 and not gun.is_reloading()
+
+
 func set_solid(value: bool) -> void:
 	_collision.disabled = not value
 

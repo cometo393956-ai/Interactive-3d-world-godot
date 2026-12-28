@@ -9,4 +9,5 @@
 script = ExtResource("1")
 attackers = Dictionary[ExtResource("2"), int]({ExtResource("ghoul"): 7, ExtResource("bat"): 6})
 sides = 2
+event = 1
 warning = "Tonight they come from two sides, and fog is on the way. Listen well, Alex. Ears are half the owl."

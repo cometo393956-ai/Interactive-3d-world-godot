@@ -39,7 +39,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	var raised := _rig.aim_blend
-	visible = raised > 0.4
+	visible = raised > 0.4 and not _player.is_scoped()
 	_kick *= exp(-KICK_RECOVERY * delta)
 
 	# Trail a little behind the view.

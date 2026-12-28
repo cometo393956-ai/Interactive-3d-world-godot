@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="GunConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/config/gun_config.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/guns/light_longrifle.tscn" id="2"]
+[ext_resource type="Texture2D" path="res://assets/icons/light_longrifle.png" id="icon"]
+
+[resource]
+script = ExtResource("1")
+id = &"light_longrifle"
+display_name = "Light Longrifle"
+note = "A scope and pure light. The undead hate it"
+model = ExtResource("2")
+icon = ExtResource("icon")
+burn_damage_per_second = 0.0
+burn_duration = 0.0
+price = 500
+color = Color(1, 0.9, 0.55, 1)
+damage = 160.0
+headshot_multiplier = 2.5
+stealth_multiplier = 1.5
+max_range = 450.0
+shots_per_second = 1.0
+magazine_size = 5
+crystals_per_shot = 3
+reload_time = 2.4
+aim_field_of_view = 15.0
+recoil_up = 3.2
+recoil_side = 0.6
+recoil_recovery = 8.0
+hip_spread = 4.5
+hip_recoil_multiplier = 1.4
+model_kick = 0.13
+undead_multiplier = 1.9
+has_scope = true

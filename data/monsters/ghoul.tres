@@ -6,6 +6,7 @@
 [resource]
 script = ExtResource("1")
 id = &"ghoul"
+is_undead = true
 display_name = "Ghoul"
 xp = 50
 coins = 10

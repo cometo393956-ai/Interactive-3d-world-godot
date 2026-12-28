@@ -11,6 +11,11 @@ extends Resource
 @export var xp := 50
 @export var coins := 10
 
+## The Light Longrifle does more damage to the undead.
+@export var is_undead := false
+## It does not walk, so it does not step on traps.
+@export var floats := false
+
 @export_group("Movement")
 @export var wander_speed := 1.1
 @export var march_speed := 2.4
@@ -45,10 +50,35 @@ extends Resource
 @export var windup_time := 0.5
 @export var recover_time := 0.7
 
+## Health it gains when a blow lands on Alex.
+@export var heals_per_blow := 0.0
+
+@export_group("Dash")
+## Speed of a vampire's rush, compared with its run, its seconds, and the
+## seconds between two.
+@export var dash_scale := 1.0
+@export var dash_time := 0.4
+@export var dash_pause := 5.0
+
+@export_group("Throwing")
+@export var shot_speed := 13.0
+@export var shot_pause := 3.0
+@export var shot_range := 24.0
+## Metres a ghost keeps between itself and Alex.
+@export var keep_distance := 13.0
+
 @export_group("Boss")
 @export var is_boss := false
 ## Damage on its weak point, compared with its body.
 @export var weak_multiplier := 3.0
+## Damage on the rest of its body.
+@export var armour_multiplier := 1.0
+## Seconds the Vampire Lord feeds, between two meals, and the health it gives.
+@export var feed_time := 1.6
+@export var feed_pause := 16.0
+@export var feed_heals := 0.0
+## Seconds his heart glows afterwards.
+@export var weak_time := 7.0
 
 @export_group("Flying")
 ## Metres above the ground while it travels.

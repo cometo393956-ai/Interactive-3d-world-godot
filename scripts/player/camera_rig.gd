@@ -3,6 +3,8 @@ extends Node3D
 ## Third-person camera: orbits the player and moves closer when blocked.
 ## While aiming it slides into Alex's eyes and becomes first person.
 
+# View angle of the rifle's plain sights.
+const PLAIN_SIGHTS := 52.0
 const HIDE_BODY_DISTANCE := 0.9
 const WORLD_LAYER := 1
 const ALIGN_SPEED := 25.0
@@ -52,6 +54,8 @@ func _process(delta: float) -> void:
 
 	var is_perched := _player.is_perched()
 	var aim_speed := _config.aim_sensitivity_scale * (_config.tree_sensitivity if is_perched else 1.0)
+	# A strong scope turns more slowly, or nobody could hit anything.
+	aim_speed *= minf(_player.gun.config.aim_field_of_view / PLAIN_SIGHTS, 1.0)
 	var sensitivity := _config.mouse_sensitivity * Settings.mouse * lerpf(1.0, aim_speed, aim_blend)
 	var look := _player.input.take_look() * deg_to_rad(sensitivity)
 	yaw = wrapf(yaw - look.x, -PI, PI)

@@ -40,6 +40,8 @@ var _alarm_left := 0.0
 
 func _ready() -> void:
 	$Crosshair.setup(player)
+	$Scope.player = player
+	watch.pack.boss_came.connect(_show_boss)
 	player.gun.ammo_changed.connect(_show_ammo)
 	player.gun.reload_started.connect(func() -> void: _ammo.text = "Reloading")
 	player.gun.ran_dry.connect(func() -> void: _show_alarm_text("No crystals left. Elira sells more by day"))
@@ -73,6 +75,17 @@ func _ready() -> void:
 func _show_ammo(ammo: int) -> void:
 	if not player.gun.is_reloading():
 		_ammo.text = "%s   %d / %d" % [player.gun.config.display_name, ammo, player.gun.magazine_size()]
+
+
+## His health stands at the top of the screen until he is gone.
+func _show_boss(boss: Monster) -> void:
+	$Boss.title = boss.config.display_name
+	$Boss.health = boss.health
+	$Boss.show()
+	boss.tree_exited.connect(func() -> void:
+		if $Boss.health == boss.health:
+			$Boss.health = null
+			$Boss.hide())
 
 
 func _show_level(level: int) -> void:

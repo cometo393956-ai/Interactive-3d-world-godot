@@ -43,6 +43,8 @@
 [ext_resource type="Resource" path="res://data/config/owl.tres" id="54"]
 [ext_resource type="Script" path="res://scripts/traps/trap_layer.gd" id="55"]
 [ext_resource type="Resource" path="res://data/config/traps.tres" id="56"]
+[ext_resource type="Script" path="res://scripts/world/weather.gd" id="60"]
+[ext_resource type="Resource" path="res://data/config/weather.tres" id="61"]
 [ext_resource type="Material" path="res://assets/materials/place_good.tres" id="57"]
 [ext_resource type="Material" path="res://assets/materials/place_bad.tres" id="58"]
 
@@ -98,7 +100,13 @@ environment = SubResource("env")
 script = ExtResource("7")
 config = ExtResource("8")
 
-[node name="DayNight" type="Node3D" parent="." node_paths=PackedStringArray("clock", "environment", "snowfall", "villa_fog")]
+[node name="Weather" type="Node" parent="." node_paths=PackedStringArray("clock", "pack")]
+script = ExtResource("60")
+config = ExtResource("61")
+clock = NodePath("../Clock")
+pack = NodePath("../VillaMonsters")
+
+[node name="DayNight" type="Node3D" parent="." node_paths=PackedStringArray("clock", "environment", "snowfall", "villa_fog", "weather")]
 script = ExtResource("9")
 config = ExtResource("10")
 clock = NodePath("../Clock")
@@ -106,6 +114,7 @@ environment = NodePath("../Environment")
 snowfall = NodePath("../Snowfall")
 window_glass = ExtResource("12")
 villa_fog = NodePath("../Villa/Fog")
+weather = NodePath("../Weather")
 
 [node name="Sun" type="DirectionalLight3D" parent="DayNight"]
 rotation = Vector3(-0.6, 0.7, 0)

@@ -6,6 +6,9 @@ extends Node
 signal fired(end: Vector3, normal: Vector3, hit_something: bool)
 ## Once per pull of the trigger, whatever the number of pellets.
 signal shot_done(hit_a_body: bool)
+## Lightning jumped from one to the next.
+signal arced(from: Vector3, to: Vector3)
+signal blasted(at: Vector3, radius: float)
 signal hit_landed(hit: Hit)
 signal kill_landed(hit: Hit)
 signal ammo_changed(ammo: int)
@@ -17,6 +20,10 @@ signal switched(config: GunConfig)
 const SHOT_MASK := 1 | 4 # world, hurtbox
 # A click waits this long for Alex to turn or raise the gun.
 const CLICK_MEMORY := 0.3
+const MONSTER_MASK := 8
+const PLAYER_MASK := 2
+# Damage at the edge of a blast, compared with its middle.
+const BLAST_EDGE := 0.3
 const SWITCH_TIME := 0.35
 # Clicks of an empty gun are not heard more often than this.
 const DRY_PAUSE := 0.4
@@ -150,8 +157,8 @@ func _start_reload() -> void:
 func _finish_reload() -> void:
 	_reload_left = 0.0
 	@warning_ignore("integer_division")
-	var shots := mini(magazine_size() - ammo, _player.bag.crystals / config.crystals_per_shot)
-	_player.bag.take_crystals(shots * config.crystals_per_shot)
+	var shots := mini(magazine_size() - ammo, _player.bag.crystals * config.shots_per_crystal / config.crystals_per_shot)
+	_player.bag.take_crystals(ceili(float(shots * config.crystals_per_shot) / config.shots_per_crystal))
 	ammo += shots
 	ammo_changed.emit(ammo)
 
@@ -189,10 +196,85 @@ func _fly(direction: Vector3) -> bool:
 		return false
 	fired.emit(result.position, result.normal, true)
 	var hurtbox := result.collider as Hurtbox
-	if hurtbox == null or hurtbox.health.is_dead():
-		return false
-	_hit(hurtbox, result.position, direction)
-	return true
+	var hit_a_body := hurtbox != null and not hurtbox.health.is_dead()
+	if hit_a_body:
+		_hit(hurtbox, result.position, direction)
+		if config.chain_targets > 0:
+			_jump_on(hurtbox.health.get_parent(), result.position)
+	if config.blast_radius > 0.0:
+		hit_a_body = _explode(result.position + result.normal * 0.2) or hit_a_body
+	return hit_a_body
+
+
+## Lightning goes from one monster to the closest that it has not hit yet.
+func _jump_on(first: Node, at: Vector3) -> void:
+	var done: Array[Node] = [first]
+	for i in config.chain_targets:
+		var next: Node3D = null
+		for body in _bodies_near(at, config.chain_range, MONSTER_MASK):
+			if not body in done and (next == null or at.distance_squared_to(body.global_position) < at.distance_squared_to(next.global_position)):
+				next = body
+		if next == null:
+			return
+		var chest := next.global_position + Vector3.UP * 1.1
+		arced.emit(at, chest)
+		_strike_body(next, body_damage() * config.chain_share, (chest - at).normalized(), 0.0, chest)
+		done.append(next)
+		at = chest
+
+
+## True when it hurt anybody but Alex.
+func _explode(at: Vector3) -> bool:
+	blasted.emit(at, config.blast_radius)
+	var hurt := false
+	var power := config.blast_damage * body_damage() / config.damage
+	for body in _bodies_near(at, config.blast_radius, MONSTER_MASK | PLAYER_MASK):
+		var chest := body.global_position + Vector3.UP * 0.9
+		var share := lerpf(1.0, BLAST_EDGE, clampf(at.distance_to(chest) / config.blast_radius, 0.0, 1.0))
+		var way := (chest - at).normalized()
+		if body == _player:
+			_strike_body(body, config.blast_damage * share * config.blast_own_share, way, config.blast_push, chest)
+		else:
+			_strike_body(body, power * share, way, config.blast_push * share, chest)
+			hurt = true
+	return hurt
+
+
+## Everybody alive there who can be hurt.
+func _bodies_near(at: Vector3, radius: float, mask: int) -> Array[Node3D]:
+	var ball := SphereShape3D.new()
+	ball.radius = radius
+	var query := PhysicsShapeQueryParameters3D.new()
+	query.shape = ball
+	query.collision_mask = mask
+	query.transform = Transform3D(Basis.IDENTITY, at)
+	var found: Array[Node3D] = []
+	for result in _player.get_world_3d().direct_space_state.intersect_shape(query, 32):
+		var body: Node3D = result.collider
+		if body.has_method("take_hit") and not (body.get("health") as Health).is_dead():
+			found.append(body)
+	return found
+
+
+## Damage that does not come from a pellet: lightning and blasts.
+func _strike_body(body: Node3D, damage: float, way: Vector3, push: float, at: Vector3) -> void:
+	var health: Health = body.get("health")
+	var hit := Hit.new()
+	hit.damage = damage * _undead_scale(health)
+	hit.position = at
+	hit.direction = way
+	hit.push = push
+	if body != _player:
+		if not health.died.is_connected(_on_kill):
+			health.died.connect(_on_kill, CONNECT_ONE_SHOT)
+	body.call("take_hit", hit)
+	if body != _player:
+		hit_landed.emit(hit)
+
+
+func _undead_scale(health: Health) -> float:
+	var monster := health.get_parent() as Monster
+	return config.undead_multiplier if monster != null and monster.config.is_undead else 1.0
 
 
 func _hit(hurtbox: Hurtbox, position: Vector3, direction: Vector3) -> void:
@@ -201,7 +283,7 @@ func _hit(hurtbox: Hurtbox, position: Vector3, direction: Vector3) -> void:
 	hit.stealth = hurtbox.health.unaware
 	hit.critical = hit.headshot and randf() < config.critical_chance
 	hit.weak = hurtbox.multiplier > 1.0
-	hit.damage = body_damage() * hurtbox.multiplier * (config.headshot_multiplier if hit.headshot else 1.0) \
+	hit.damage = body_damage() * _undead_scale(hurtbox.health) * hurtbox.multiplier * (config.headshot_multiplier if hit.headshot else 1.0) \
 			* (config.critical_multiplier if hit.critical else 1.0) \
 			* (config.stealth_multiplier if hit.stealth else 1.0)
 	hit.position = position

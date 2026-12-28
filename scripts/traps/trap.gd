@@ -55,7 +55,7 @@ func _bodies_within(radius: float) -> Array[Monster]:
 	var found: Array[Monster] = []
 	for result in get_world_3d().direct_space_state.intersect_shape(_query, 12):
 		var monster := result.collider as Monster
-		if monster != null and not monster.health.is_dead() and not monster is Bat:
+		if monster != null and not monster.health.is_dead() and not monster.config.floats:
 			found.append(monster)
 	return found
 

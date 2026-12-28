@@ -6,10 +6,6 @@ extends MonsterBody
 const BEAT := 1.3
 const LEAN := deg_to_rad(38.0)
 
-## Empty for a bat without a weak point.
-@export var weak_box: Hurtbox
-@export var weak_glow: Node3D
-
 var _anim: AnimationPlayer
 var _pitch := 0.0
 var _shake := 0.0
@@ -25,7 +21,7 @@ func _ready() -> void:
 	_anim.play(&"Flying")
 	_anim.seek(randf() * 0.3)
 	_make_frost()
-	show_chest(false)
+	show_weak_spot(false)
 
 
 func _physics_process(_delta: float) -> void:
@@ -53,12 +49,6 @@ func draw_back(share: float) -> void:
 	_pitch = rotation.x
 
 
-func show_chest(shown: bool) -> void:
-	if weak_box != null:
-		weak_box.set_deferred("collision_layer", 4 if shown else 0)
-		weak_glow.visible = shown
-
-
 func swing(_time: float, _windup: float, _length: float) -> void:
 	_anim.speed_scale = 1.0
 	_anim.play(&"Attack", 0.05)
@@ -73,7 +63,7 @@ func react(_hit: Hit) -> void:
 func fall(_hit: Hit) -> void:
 	for hurtbox: Hurtbox in [_chest_box, _head_box]:
 		hurtbox.set_deferred("collision_layer", 0)
-	show_chest(false)
+	show_weak_spot(false)
 	_anim.speed_scale = 0.7 / sqrt(owner.span)
 	_anim.clear_queue()
 	_anim.play(&"Die", 0.1)

@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="MonsterConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/config/monster_config.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/monsters/ghost.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"ghost"
+display_name = "Ghost"
+scene = ExtResource("2")
+max_health = 250.0
+xp = 75
+coins = 20
+is_undead = true
+floats = true
+wander_speed = 1.4
+march_speed = 2.8
+chase_speed = 4.0
+acceleration = 7.0
+turn_speed = 5.0
+sight_range = 34.0
+alert_time = 0.6
+give_up_time = 4.0
+lose_range = 60.0
+attack_damage = 20.0
+house_damage = 9.0
+attack_push = 3.0
+windup_time = 0.75
+recover_time = 0.6
+shot_speed = 13.0
+shot_pause = 3.6
+shot_range = 24.0
+keep_distance = 13.0
+stagger_time = 0.2
+corpse_time = 2.0
