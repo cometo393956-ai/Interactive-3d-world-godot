@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/config/item_config.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/icons/honey.png" id="icon"]
+
+[resource]
+script = ExtResource("1")
+id = &"honey"
+title = "Honey"
+note = "Faster running for 2 minutes"
+icon = ExtResource("icon")
+kind = 0
+price = 18
+fills = 0.3334
+effect = 2

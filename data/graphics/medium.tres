@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="GraphicsConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/config/graphics_config.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+title = "Medium"
+scale = 0.85
+msaa = 0
+smooths_edges = true
+detail_loss = 2.0
+corner_shade = true
+sun_shadow = 2048
+lamp_shadow = 2048
+shadow_softness = 2
+shadow_reach = 0.75
+thick_fog = true
+fog_grid = Vector2i(48, 48)
+snowflakes = 0.7
+forest_reach = 0.8

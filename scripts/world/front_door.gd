@@ -41,7 +41,9 @@ var _planks: Array[MeshInstance3D] = []
 
 func _ready() -> void:
 	_build_leaf()
-	_handle.used.connect(func() -> void: _wants_open = not _wants_open)
+	_handle.used.connect(func() -> void:
+		_wants_open = not _wants_open
+		Sounds.play_at("world/door_open" if _wants_open else "world/door_close", global_position))
 	health.died.connect(func(_hit: Hit) -> void: _break())
 
 

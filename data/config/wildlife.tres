@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="WildlifeConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/config/wildlife_config.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/config/animal_config.gd" id="2"]
+[ext_resource type="Resource" path="res://data/animals/rabbit.tres" id="rabbit"]
+[ext_resource type="Resource" path="res://data/animals/doe.tres" id="doe"]
+[ext_resource type="Resource" path="res://data/animals/stag.tres" id="stag"]
+[ext_resource type="Resource" path="res://data/animals/raven.tres" id="raven"]
+
+[resource]
+script = ExtResource("1")
+kinds = Array[ExtResource("2")]([ExtResource("rabbit"), ExtResource("doe"), ExtResource("stag"), ExtResource("raven")])
+house_distance = 24.0
+villa_distance = 38.0
+player_distance = 35.0
+active_range = 110.0
+corpse_time = 180.0

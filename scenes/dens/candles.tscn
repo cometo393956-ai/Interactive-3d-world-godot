@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/props/brass_candleholders.gltf" id="1"]
+[ext_resource type="Script" path="res://scripts/effects/flicker.gd" id="2"]
+
+[node name="Candles" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1")]
+
+[node name="Light" type="OmniLight3D" parent="."]
+position = Vector3(0, 0.6, 0.2)
+light_color = Color(1, 0.7, 0.4, 1)
+light_energy = 1.2
+omni_range = 6.5
+omni_attenuation = 1.2
+distance_fade_enabled = true
+distance_fade_begin = 34.0
+distance_fade_length = 8.0
+script = ExtResource("2")

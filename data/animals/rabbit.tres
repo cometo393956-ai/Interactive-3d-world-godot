@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="AnimalConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/config/animal_config.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/wildlife/rabbit.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"rabbit"
+title = "Rabbit"
+cry = "animals/rabbit"
+scene = ExtResource("2")
+max_health = 30.0
+loot = Dictionary[StringName, int]({&"hide": 1, &"raw_meat": 1})
+groups = 5
+group_size = Vector2i(1, 2)
+group_spread = 3.0
+walk_speed = 0.9
+run_speed = 8.5
+acceleration = 26.0
+turn_speed = 10.0
+roam = 9.0
+pause = Vector2(2, 7)
+fear_range = 11.0
+flight = Vector2(18, 32)

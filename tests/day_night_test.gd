@@ -12,6 +12,7 @@ func _initialize() -> void:
 
 
 func _run() -> void:
+	Settings.test_keys = true # Off in normal play; this test presses them.
 	var main: Node = load("res://scenes/main.tscn").instantiate()
 	root.add_child(main)
 	_clock = main.get_node("Clock")

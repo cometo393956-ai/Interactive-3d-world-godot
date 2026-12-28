@@ -9,6 +9,8 @@ extends Resource
 @export var group_distance := 46.0
 ## 0 fills the land with trees, 1 leaves almost none.
 @export var openness := 0.5
+## The same, far from the house.
+@export var far_openness := 0.56
 ## Trees stand at least this far apart, times their size.
 @export var tree_gap := 2.5
 ## Share of the trees that are firs where the other kind rules.
@@ -27,6 +29,8 @@ extends Resource
 @export var shrub_clear_radius := 14.0
 ## No trees in this strip (x, z, width, depth) in front of the balcony.
 @export var open_view := Rect2(-12, 0, 22, 72)
+## Nothing grows around these spots: x, z and how far.
+@export var clearings: Array[Vector3] = []
 ## The way from the house to the villa has no trees, so Alex sees attackers
 ## come and they do not have to split up.
 @export var lane_width := 26.0

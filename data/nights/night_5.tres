@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="NightPlan" format=3]
+
+[ext_resource type="Script" path="res://scripts/config/night_plan.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/config/monster_config.gd" id="2"]
+[ext_resource type="Resource" path="res://data/monsters/ghoul.tres" id="ghoul"]
+[ext_resource type="Resource" path="res://data/monsters/bat.tres" id="bat"]
+[ext_resource type="Resource" path="res://data/monsters/vampire.tres" id="vampire"]
+[ext_resource type="Resource" path="res://data/monsters/stone_brute.tres" id="stone_brute"]
+
+[resource]
+script = ExtResource("1")
+attackers = Dictionary[ExtResource("2"), int]({ExtResource("ghoul"): 8, ExtResource("bat"): 4, ExtResource("vampire"): 3})
+boss = ExtResource("stone_brute")
+warning = "I felt the ground shake at the villa. Something heavy is awake, and it does not like houses. Eat well tonight."

@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="MonsterConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/config/monster_config.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/monsters/bat.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"bat"
+floats = true
+display_name = "Bat"
+scene = ExtResource("2")
+max_health = 100.0
+xp = 25
+coins = 5
+wander_speed = 3.5
+march_speed = 5.5
+chase_speed = 7.0
+acceleration = 14.0
+turn_speed = 6.0
+sight_range = 38.0
+alert_time = 0.3
+give_up_time = 3.0
+lose_range = 70.0
+attack_range = 1.1
+attack_damage = 12.0
+house_damage = 5.0
+attack_push = 2.0
+windup_time = 0.45
+recover_time = 0.8
+fly_height = 9.0
+circle_time = Vector2(1.6, 3.4)
+dive_speed = 11.0
+stagger_time = 0.25

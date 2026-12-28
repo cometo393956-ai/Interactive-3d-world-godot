@@ -6,5 +6,4 @@
 script = ExtResource("1")
 nights_to_win = 7
 end_delay = 2.0
-attack_key_enabled = true
 attack_key_distance = Vector2(30, 60)

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="AnimalConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/config/animal_config.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/wildlife/doe.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"doe"
+title = "Doe"
+cry = "animals/deer"
+scene = ExtResource("2")
+max_health = 90.0
+loot = Dictionary[StringName, int]({&"hide": 2, &"raw_meat": 3})
+groups = 3
+group_size = Vector2i(2, 3)
+group_spread = 7.0
+walk_speed = 1.1
+run_speed = 9.5
+roam = 16.0

@@ -1,0 +1,78 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/monsters/missile.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/textures/snow_puff.png" id="2"]
+
+[sub_resource type="StandardMaterial3D" id="core"]
+shading_mode = 0
+albedo_color = Color(2.70, 0.68, 0.72, 1)
+
+[sub_resource type="SphereMesh" id="ball"]
+material = SubResource("core")
+radius = 0.13
+height = 0.26
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="mist"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("2")
+billboard_mode = 3
+billboard_keep_scale = true
+
+[sub_resource type="QuadMesh" id="puff"]
+material = SubResource("mist")
+size = Vector2(0.58, 0.58)
+
+[sub_resource type="Curve" id="shrink"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -1.0, 0.0, 0, 0]
+point_count = 2
+
+[node name="BloodBolt" type="Node3D" node_paths=PackedStringArray("burst", "glow")]
+script = ExtResource("1")
+burst = NodePath("Burst")
+glow = NodePath("Glow")
+
+[node name="Glow" type="Node3D" parent="."]
+
+[node name="Core" type="MeshInstance3D" parent="Glow"]
+cast_shadow = 0
+mesh = SubResource("ball")
+
+[node name="Light" type="OmniLight3D" parent="Glow"]
+light_color = Color(1, 0.08, 0.1, 1)
+light_energy = 2.0
+omni_range = 5.0
+
+[node name="Trail" type="CPUParticles3D" parent="Glow"]
+physics_interpolation_mode = 2
+cast_shadow = 0
+amount = 24
+lifetime = 0.5
+mesh = SubResource("puff")
+emission_shape = 1
+emission_sphere_radius = 0.04
+spread = 180.0
+gravity = Vector3(0, 0.4, 0)
+initial_velocity_max = 0.4
+scale_amount_curve = SubResource("shrink")
+color = Color(1, 0.08, 0.1, 0.7)
+
+[node name="Burst" type="CPUParticles3D" parent="."]
+physics_interpolation_mode = 2
+cast_shadow = 0
+emitting = false
+amount = 18
+lifetime = 0.45
+one_shot = true
+explosiveness = 1.0
+mesh = SubResource("puff")
+spread = 180.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 1.0
+initial_velocity_max = 3.5
+scale_amount_curve = SubResource("shrink")
+color = Color(1, 0.08, 0.1, 1)

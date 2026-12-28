@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ExamConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/config/exam_config.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+accuracy_points = 60.0
+full_accuracy = 0.75
+house_points = 20.0
+life_points = 20.0
+points_per_death = 10.0
+most_points = 100
+excellent_above = 90
+good_from = 70

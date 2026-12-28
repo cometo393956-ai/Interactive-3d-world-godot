@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/props/fancy_picture_frame_01.gltf" id="1"]
+
+[node name="Picture" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1")]
+scale = Vector3(2.6, 2.6, 2.6)

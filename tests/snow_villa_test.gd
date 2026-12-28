@@ -9,6 +9,8 @@ var _rig: CameraRig
 var _steps: SnowSteps
 var _prints: Footprints
 var _spray: SnowSpray
+# These tests are about ghouls.
+var _nights: VillaConfig = preload("res://tests/ghoul_nights.gd").use()
 var _failures := 0
 
 
@@ -23,6 +25,7 @@ func _run() -> void:
 	_input = PlayerInput.new()
 	_player.add_child(_input)
 	_player.input = _input
+	_player.bag.crystals = 100000
 	_rig = _player.get_node("CameraRig")
 	_steps = _player.get_node("SnowSteps")
 	_prints = _steps.get_node("Footprints")

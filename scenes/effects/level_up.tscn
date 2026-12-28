@@ -1,0 +1,63 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/effects/impact.gd" id="1"]
+
+[sub_resource type="Gradient" id="g"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="t"]
+gradient = SubResource("g")
+width = 32
+height = 32
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="StandardMaterial3D" id="m"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+albedo_color = Color(1, 0.78, 0.3, 1)
+albedo_texture = SubResource("t")
+billboard_mode = 3
+billboard_keep_scale = true
+
+[sub_resource type="QuadMesh" id="b"]
+material = SubResource("m")
+size = Vector2(0.13, 0.13)
+
+[sub_resource type="Curve" id="c"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -1.5, 0.0, 0, 0]
+point_count = 2
+
+[node name="Level_up" type="Node3D"]
+physics_interpolation_mode = 2
+script = ExtResource("1")
+light_time = 1.6
+
+[node name="Sparks" type="CPUParticles3D" parent="."]
+emitting = false
+amount = 110
+lifetime = 1.5
+one_shot = true
+explosiveness = 0.55
+mesh = SubResource("b")
+emission_shape = 6
+emission_ring_axis = Vector3(0, 1, 0)
+emission_ring_height = 0.1
+emission_ring_radius = 0.95
+emission_ring_inner_radius = 0.75
+spread = 8.0
+gravity = Vector3(0, 0.6, 0)
+initial_velocity_min = 0.8
+initial_velocity_max = 3.0
+local_coords = true
+scale_amount_min = 0.4
+scale_amount_max = 1.4
+scale_amount_curve = SubResource("c")
+
+[node name="Light" type="OmniLight3D" parent="."]
+position = Vector3(0, 1, 0)
+light_color = Color(1, 0.78, 0.3, 1)
+light_energy = 4.0
+omni_range = 9.0

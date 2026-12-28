@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/dens/lost_page.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/models/cave/page.gltf" id="2"]
+[ext_resource type="Script" path="res://scripts/game/interactable.gd" id="3"]
+
+[node name="LostPage" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Sheet" type="Node3D" parent="."]
+position = Vector3(0, 0.95, 0)
+
+[node name="Model" parent="Sheet" instance=ExtResource("2")]
+scale = Vector3(1.4, 1.4, 1.4)
+rotation = Vector3(1.0, 0, 0)
+
+[node name="Use" type="Node3D" parent="."]
+script = ExtResource("3")
+position = Vector3(0, 0, 0)
+radius = 1.8
+
+[node name="Glow" type="OmniLight3D" parent="."]
+position = Vector3(0, 1.3, 0)
+light_color = Color(1, 0.86, 0.5, 1)
+light_energy = 1.2
+omni_range = 4.5
+omni_attenuation = 1.2
+distance_fade_enabled = true
+distance_fade_begin = 34.0
+distance_fade_length = 8.0

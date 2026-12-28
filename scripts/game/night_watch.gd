@@ -14,8 +14,10 @@ signal ended(won: bool, reason: String)
 @export var pack: VillaMonsters
 @export var house: House
 @export var player: Player
+@export var exam: Exam
+@export var world: World
+@export var task: DailyTask
 
-var kills := 0
 var is_over := false
 ## Tonight's attackers are dead and nobody hunts Alex.
 var is_cleared := false
@@ -23,8 +25,8 @@ var is_cleared := false
 
 func _ready() -> void:
 	clock.phase_changed.connect(_on_phase_changed)
-	pack.monster_died.connect(func() -> void: kills += 1)
-	player.died.connect(func() -> void: _end(false, "Alex has fallen."))
+	player.died.connect(func() -> void: _end(false, "You have collapsed." if player.hunger.is_empty() else "Alex has fallen."))
+	pack.boss_came.connect(func(boss: Monster) -> void: announced.emit("The %s is coming!" % boss.config.display_name))
 	house.destroyed.connect(func() -> void: _end(false, "The house is destroyed."))
 	house.door.broken.connect(func() -> void: announced.emit("The front door is broken!"))
 	house.bed.used.connect(sleep)
@@ -39,11 +41,6 @@ func _physics_process(_delta: float) -> void:
 	_show_bed()
 
 
-func _unhandled_input(event: InputEvent) -> void:
-	if config.attack_key_enabled and event.is_action_pressed("start_attack"):
-		start_attack_now()
-
-
 func can_sleep() -> bool:
 	return is_cleared and not is_over
 
@@ -52,6 +49,7 @@ func sleep() -> void:
 	if not can_sleep():
 		return
 	player.health.heal(player.health.max_health)
+	player.hunger.sleep()
 	slept.emit()
 	clock.sleep_until_morning()
 
@@ -72,16 +70,29 @@ func start_attack_now() -> void:
 		pack.rush_house(config.attack_key_distance)
 
 
+## For testing: on to nightfall, of the next day if it is night already.
+func go_to_next_night() -> void:
+	if is_over or not pack.is_ready:
+		return
+	clock.skip_to_next_phase()
+	while not clock.is_night() and not is_over:
+		clock.skip_to_next_phase()
+
+
 ## One line about the night, or nothing by day.
 func status_text() -> String:
 	match clock.phase:
 		GameClock.Phase.EVENING:
-			return "Night %d of %d is close. Go home and shut the door" % [clock.day, config.nights_to_win]
+			return "%s is close. Go home and shut the door" % night_name()
 		GameClock.Phase.NIGHT when is_cleared:
 			return "The attack is over. Sleep upstairs until morning"
 		GameClock.Phase.NIGHT:
-			return "Night %d of %d      Attackers left: %d" % [clock.day, config.nights_to_win, pack.attackers().size()]
+			return "%s      Attackers left: %d" % [night_name(), pack.attackers().size()]
 	return ""
+
+
+func night_name() -> String:
+	return "Night %d of %d" % [clock.day, config.nights_to_win] if Game.mode == Game.Mode.STORY else "Night %d" % clock.day
 
 
 func nights_survived() -> int:
@@ -96,11 +107,15 @@ func _on_phase_changed(phase: GameClock.Phase) -> void:
 		if count > 0:
 			announced.emit("Night %d. %d attackers are coming!" % [clock.day, count])
 	elif phase == GameClock.Phase.DAY:
-		if clock.day > config.nights_to_win:
+		task.end_day()
+		exam.note_dawn()
+		if clock.day > config.nights_to_win and Game.mode == Game.Mode.STORY:
 			_end(true, "You held the house for %d nights." % config.nights_to_win)
 		else:
 			house.mend()
+			task.start_day(clock.day)
 			announced.emit("Day %d. The door is mended and the house repaired." % clock.day)
+			world.keep_morning.call_deferred()
 
 
 func _show_bed() -> void:
@@ -117,5 +132,7 @@ func _end(won: bool, reason: String) -> void:
 	if is_over:
 		return
 	is_over = true
+	if not won:
+		Game.note_death()
 	await get_tree().create_timer(config.end_delay, false, true).timeout
 	ended.emit(won, reason)

@@ -1,11 +1,11 @@
 class_name Forest
-extends StaticBody3D
+extends Node3D
 ## The woods: trees in groups with open ground and trails between them, and
 ## shrubs at their edges. Every shape is drawn in square patches of many
 ## plants at once, and the shaders move them. This script only says which
 ## plant was shaken, and when.
 
-const PATCH := 40.0
+const PATCH := 50.0
 const CELL := 3.0
 const EDGE := 6.0
 # Little firs beside the big ones. They have no trunk to walk into.
@@ -16,7 +16,10 @@ const BRUSH_SPEED := 0.6
 # Movers looked at per tick, so many monsters cost no more than a few.
 const MOVERS_PER_TICK := 6
 const SHOT_TREES := 3
+const SHOT_RANGE := 90.0
 const TWIST_GAP := 4.0
+# From here to there the woods become more open.
+const NEAR_WOODS := Vector2(130.0, 230.0)
 # The largest `room` of any sort.
 const MOST_ROOM := 6.0
 # Trees keep this far from a flytrap, shrubs half of it.
@@ -27,6 +30,9 @@ const SIGHTS := Vector2(45.0, 9.0)
 const ROOT_ROOM := 4.0
 # Branches reach this far into the view from trees beside it.
 const CROWN_ROOM := 4.0
+const FAR_UNTIL := 430.0
+# Trees keep this far from the lake, the swamp and the caves.
+const FLAT_ROOM := 3.0
 
 @export var config: ForestConfig
 @export var ground: TestGround
@@ -61,9 +67,13 @@ var _limit := 0.0
 var _villa := Vector2.ZERO
 # Square of the land -> the plants in it.
 var _tree_cells: Dictionary[Vector2i, Array] = {}
+# Of every group of plants: close by, far away or null, and where they change.
+var _drawn: Array[Array] = []
 var _bush_cells: Dictionary[Vector2i, Array] = {}
 # [mesh, patch x, patch z] -> what grows there.
 var _patches: Dictionary[Array, Array] = {}
+# Square of the land -> the trunks in it.
+var _solids: Dictionary[Vector2i, StaticBody3D] = {}
 var _far_of: Dictionary[Mesh, Mesh] = {}
 var _sort_of: Dictionary[Mesh, PlantConfig] = {}
 var _next_mover := 0
@@ -76,6 +86,7 @@ var _creak_left := 3.0
 
 
 func _ready() -> void:
+	add_to_group(Graphics.GROUP)
 	_limit = ground.config.size * 0.5 - EDGE
 	_villa = ground.config.villa_position
 	_set_noise(_groups, 11, 1.0 / config.group_distance, 2)
@@ -86,6 +97,8 @@ func _ready() -> void:
 	_grow_trees()
 	_grow_shrubs()
 	_draw_all()
+	for square in _solids:
+		add_child(_solids[square])
 	for tree in climb_trees:
 		tree.struck.connect(func(_grip: float) -> void: player.jolt(config.hit_jolt))
 	player.gun.fired.connect(_on_shot)
@@ -116,7 +129,7 @@ func _physics_process(_delta: float) -> void:
 
 ## How deep in a group of trees a place is: 0 or less is open ground.
 func density_at(spot: Vector2) -> float:
-	return _groups.get_noise_2dv(spot) * 1.6 + 0.5 - config.openness
+	return _groups.get_noise_2dv(spot) * 1.6 + 0.5 - lerpf(config.openness, config.far_openness, smoothstep(NEAR_WOODS.x, NEAR_WOODS.y, spot.length()))
 
 
 ## Metres to the middle of the closest trail.
@@ -250,7 +263,8 @@ func _grow_shrubs() -> void:
 			if is_in_view(spot):
 				size = minf(size, 0.7)
 			if spot.length() < config.shrub_clear_radius or not _is_on_land(spot) or not _is_outside_villa(spot, 1.5) \
-					or trail_gap(spot) < config.trail_width * 0.4 or _is_on_roots(spot) or _is_by_trap(spot, TRAP_ROOM * 0.5):
+					or trail_gap(spot) < config.trail_width * 0.4 or _is_on_roots(spot) or _is_by_trap(spot, TRAP_ROOM * 0.5) \
+					or _is_clearing(spot):
 				continue
 			var plant := _draw_later(shrubs, mesh, spot, size, turn, ground.slope_at(spot))
 			bushes.append(plant)
@@ -260,7 +274,8 @@ func _grow_shrubs() -> void:
 func _may_stand(spot: Vector2) -> bool:
 	return _is_on_land(spot) and spot.length() > config.clear_radius and not is_in_view(spot) \
 			and trail_gap(spot) > config.trail_width * 0.5 and _is_outside_villa(spot, 4.0) \
-			and not ground.is_taken(spot) and not _is_in_sights(spot) and not _is_by_trap(spot, TRAP_ROOM)
+			and not ground.is_taken(spot) and not _is_in_sights(spot) and not _is_by_trap(spot, TRAP_ROOM) \
+			and not _is_clearing(spot)
 
 
 ## In front of Alex when he sits in one of the giants.
@@ -279,6 +294,10 @@ func _is_by_trap(spot: Vector2, gap: float) -> bool:
 		if place.distance_to(spot) < gap:
 			return true
 	return false
+
+
+func _is_clearing(spot: Vector2) -> bool:
+	return ground.is_on_flat(spot, FLAT_ROOM) or config.clearings.any(func(place: Vector3) -> bool: return Vector2(place.x, place.y).distance_to(spot) < place.z)
 
 
 func _is_on_roots(spot: Vector2) -> bool:
@@ -321,7 +340,12 @@ func _make_solid(plant: Plant) -> void:
 	var shape := CollisionShape3D.new()
 	shape.shape = trunk
 	shape.position = plant.position + Vector3.UP * trunk.height * 0.5
-	add_child(shape)
+	# Each square of the woods is a body of its own: a single one would be
+	# worked out anew with every tree.
+	var square := Vector2i(floori(plant.position.x / PATCH), floori(plant.position.z / PATCH))
+	if not _solids.has(square):
+		_solids[square] = StaticBody3D.new()
+	_solids[square].add_child(shape)
 
 
 func _draw_later(sort: PlantConfig, mesh: Mesh, spot: Vector2, size: float, turn: float, up := Vector3.UP) -> Plant:
@@ -340,12 +364,22 @@ func _draw_all() -> void:
 		var mesh: Mesh = patch[0]
 		var sort := _sort_of[mesh]
 		var near := _draw(mesh, _patches[patch])
-		near.visibility_range_end = sort.near_until
+		var far: MultiMeshInstance3D = null
 		if mesh in _far_of:
-			var far := _draw(_far_of[mesh], _patches[patch])
-			far.visibility_range_begin = sort.near_until
+			far = _draw(_far_of[mesh], _patches[patch])
+			far.visibility_range_end = FAR_UNTIL # The haze hides the rest.
 			far.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF # Too far to see.
+		_drawn.append([near, far, sort.near_until])
 	_patches.clear()
+	use_graphics(Graphics.level())
+
+
+func use_graphics(level: GraphicsConfig) -> void:
+	for group in _drawn:
+		var until: float = group[2] * level.forest_reach
+		group[0].visibility_range_end = until
+		if group[1] != null:
+			group[1].visibility_range_begin = until
 
 
 func _draw(mesh: Mesh, places: Array) -> MultiMeshInstance3D:
@@ -399,7 +433,7 @@ func _on_shot(end: Vector3, _normal: Vector3, _hit: bool) -> void:
 	var to := end + way * 0.5
 	var hit: Array[Array] = []
 	var own := player.climber.tree
-	for tree in trees + bushes:
+	for tree in _along(from, to):
 		var along := tree.crossing(from, to)
 		if along >= 0.0 and not (own != null and tree.position == own.position):
 			hit.append([along, tree])
@@ -412,8 +446,26 @@ func _on_shot(end: Vector3, _normal: Vector3, _hit: bool) -> void:
 			_snow.drop(tree, config.shot_bits if tree.sort != shrubs else config.fall_bits / 2)
 
 
+## Every plant close to this line, up to SHOT_RANGE along it.
+func _along(from: Vector3, to: Vector3) -> Array[Plant]:
+	var found: Array[Plant] = []
+	var seen := {}
+	var way := Vector2(to.x - from.x, to.z - from.z)
+	var length := minf(way.length(), SHOT_RANGE)
+	for i in ceili(length / CELL) + 1:
+		var middle := _cell_of(Vector2(from.x, from.z) + way.normalized() * minf(i * CELL, length))
+		for x in range(-1, 2):
+			for y in range(-1, 2):
+				var cell := middle + Vector2i(x, y)
+				if not seen.has(cell):
+					seen[cell] = true
+					found.append_array(_tree_cells.get(cell, []))
+					found.append_array(_bush_cells.get(cell, []))
+	return found
+
+
 func _let_snow_fall() -> void:
-	var tree := _near_view(trees, config.snow_range)
+	var tree := _near_view(_around(player.global_position, config.snow_range), config.snow_range)
 	if tree != null and tree.sort != twisted_trees:
 		tree.shake(Vector2.from_angle(randf() * TAU), 0.12, now)
 		_snow.drop(tree, config.fall_bits)
@@ -426,6 +478,16 @@ func _creak_one() -> void:
 		tree.shake(Vector2.from_angle(randf() * TAU), 0.35, now)
 		_creak.global_position = tree.position + Vector3.UP * 2.0
 		_creak.play()
+
+
+func _around(at: Vector3, reach: float) -> Array[Plant]:
+	var found: Array[Plant] = []
+	var middle := _cell_of(Vector2(at.x, at.z))
+	var cells := ceili(reach / CELL)
+	for x in range(-cells, cells + 1):
+		for y in range(-cells, cells + 1):
+			found.append_array(_tree_cells.get(middle + Vector2i(x, y), []))
+	return found
 
 
 ## Any plant this close to Alex. Null when there is none.

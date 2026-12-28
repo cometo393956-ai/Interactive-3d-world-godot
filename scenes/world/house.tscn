@@ -559,3 +559,35 @@ rotation = Vector3(0, 3.1415927, 0)
 [node name="InnerDoorSpot" type="Marker3D" parent="."]
 position = Vector3(0, 0.4, 2.85)
 rotation = Vector3(0, 3.1415927, 0)
+
+[node name="BatSpots" type="Node3D" parent="."]
+
+[node name="Balcony" type="Marker3D" parent="BatSpots"]
+position = Vector3(0, 4.6, 5.4)
+
+[node name="FrontLeft" type="Marker3D" parent="BatSpots"]
+position = Vector3(-3.0, 5.0, 4.7)
+
+[node name="FrontRight" type="Marker3D" parent="BatSpots"]
+position = Vector3(3.0, 5.0, 4.7)
+
+[node name="RoofLeft" type="Marker3D" parent="BatSpots"]
+position = Vector3(-2.8, 8.6, 1.5)
+
+[node name="RoofRight" type="Marker3D" parent="BatSpots"]
+position = Vector3(2.8, 8.6, 1.5)
+
+[node name="SideLeft" type="Marker3D" parent="BatSpots"]
+position = Vector3(-5.7, 5.0, -1.0)
+
+[node name="SideRight" type="Marker3D" parent="BatSpots"]
+position = Vector3(5.7, 5.0, 0)
+
+[node name="BackLeft" type="Marker3D" parent="BatSpots"]
+position = Vector3(-3.0, 5.0, -4.7)
+
+[node name="BackRight" type="Marker3D" parent="BatSpots"]
+position = Vector3(3.0, 5.0, -4.7)
+
+[node name="RoofBack" type="Marker3D" parent="BatSpots"]
+position = Vector3(0, 8.6, -1.8)

@@ -18,6 +18,9 @@ const MAX_SWAY := 0.03
 var muzzle: Node3D
 
 var _kick := 0.0
+# 0 just switched to this gun, 1 fully up.
+var _raise := 1.0
+var _models: Dictionary[StringName, Node3D] = {}
 var _sway := Vector2.ZERO
 var _last_view := Vector2.ZERO
 
@@ -26,18 +29,17 @@ var _last_view := Vector2.ZERO
 
 
 func _ready() -> void:
-	var model := gun.config.model.instantiate()
-	add_child(model)
-	muzzle = model.get_node("Muzzle")
-	add_child(arms.instantiate())
-	for mesh: MeshInstance3D in find_children("*", "MeshInstance3D", true, false):
-		_draw_in_front(mesh)
-	gun.fired.connect(_on_fired)
+	var hands := arms.instantiate()
+	add_child(hands)
+	_bring_to_front(hands)
+	_show_gun(gun.config)
+	gun.switched.connect(_show_gun)
+	gun.shot_done.connect(func(_hit: bool) -> void: _kick = gun.config.model_kick)
 
 
 func _process(delta: float) -> void:
 	var raised := _rig.aim_blend
-	visible = raised > 0.4
+	visible = raised > 0.4 and not _player.is_scoped()
 	_kick *= exp(-KICK_RECOVERY * delta)
 
 	# Trail a little behind the view.
@@ -50,13 +52,28 @@ func _process(delta: float) -> void:
 	_sway = _sway.lerp(pull, 1.0 - exp(-10.0 * delta))
 
 	var dip := sin(gun.reload_progress() * PI) if gun.is_reloading() else 0.0
-	position = LOWERED.lerp(REST, smoothstep(0.4, 1.0, raised))
+	_raise = move_toward(_raise, 1.0, delta / Gun.SWITCH_TIME)
+	position = LOWERED.lerp(REST, smoothstep(0.4, 1.0, raised) * smoothstep(0.0, 1.0, _raise))
 	position += Vector3(_sway.x, -_sway.y - dip * 0.1, _kick)
 	rotation = Vector3(_kick * KICK_TILT - dip * RELOAD_TILT * 0.4, 0.0, dip * RELOAD_TILT)
 
 
-func _on_fired(_end: Vector3, _normal: Vector3, _hit_something: bool) -> void:
-	_kick = gun.config.model_kick
+## Each gun's model is built once and then only shown or hidden.
+func _show_gun(config: GunConfig) -> void:
+	if not _models.has(config.id):
+		var model: Node3D = config.model.instantiate()
+		add_child(model)
+		_bring_to_front(model)
+		_models[config.id] = model
+	for id in _models:
+		_models[id].visible = id == config.id
+	muzzle = _models[config.id].get_node("Muzzle")
+	_raise = 0.0
+
+
+func _bring_to_front(model: Node) -> void:
+	for mesh: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
+		_draw_in_front(mesh)
 
 
 ## Stops the gun from poking into walls when Alex stands close to them.

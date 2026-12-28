@@ -12,7 +12,5 @@ extends Resource
 @export var night_starts := 20.0
 
 @export_group("Testing")
-## T skips to the next part of the day. Turn off for the finished game.
-@export var skip_key_enabled := true
-## Hours the skip lands on: day, evening, night.
+## Hours the skip key lands on: day, evening, night.
 @export var skip_hours := Vector3(8.0, 18.0, 20.0)

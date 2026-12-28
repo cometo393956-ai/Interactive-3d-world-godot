@@ -56,6 +56,7 @@ health = NodePath("../Health")
 shape = SubResource("stalkshape")
 
 [node name="Open" type="AudioStreamPlayer3D" parent="."]
+bus = &"Sound"
 position = Vector3(0, 1.8, 0)
 stream = ExtResource("Open")
 volume_db = 2.0
@@ -64,6 +65,7 @@ unit_size = 7.0
 max_distance = 45.0
 
 [node name="Bite" type="AudioStreamPlayer3D" parent="."]
+bus = &"Sound"
 position = Vector3(0, 1.8, 0)
 stream = ExtResource("Bite")
 volume_db = 4.0
@@ -72,6 +74,7 @@ unit_size = 7.0
 max_distance = 45.0
 
 [node name="Hurt" type="AudioStreamPlayer3D" parent="."]
+bus = &"Sound"
 position = Vector3(0, 1.8, 0)
 stream = ExtResource("Hurt")
 volume_db = 0.0
@@ -80,6 +83,7 @@ unit_size = 7.0
 max_distance = 45.0
 
 [node name="Die" type="AudioStreamPlayer3D" parent="."]
+bus = &"Sound"
 position = Vector3(0, 1.8, 0)
 stream = ExtResource("Die")
 volume_db = 2.0

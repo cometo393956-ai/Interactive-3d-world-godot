@@ -7,7 +7,7 @@ const LIFE := 0.09
 
 func shoot(from: Vector3, to: Vector3) -> void:
 	var length := from.distance_to(to)
-	if length < 0.5:
+	if length < 0.05:
 		queue_free()
 		return
 	var up := Vector3.RIGHT if absf((to - from).normalized().y) > 0.99 else Vector3.UP

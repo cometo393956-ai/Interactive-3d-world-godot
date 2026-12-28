@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="TaskConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/config/task_config.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"flytrap"
+title = "Lure a monster into a flytrap"
+words = "Lure a monster into a giant flytrap. Let the plant do the work, that is called biology."
+kind = 3
+goal = 1
+target = &""

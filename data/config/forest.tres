@@ -4,18 +4,20 @@
 
 [resource]
 script = ExtResource("1")
-tree_tries = 13000
+tree_tries = 200000
 group_distance = 46.0
-openness = 0.47
+openness = 0.49
 tree_gap = 2.3
 mixed_share = 0.16
 young_trees = 3
-shrub_clumps = 460
+far_openness = 0.56
+shrub_clumps = 3000
 shrubs_per_clump = Vector2i(2, 7)
-trails = Array[PackedVector2Array]([PackedVector2Array(6, 18, 30, 30, 62, 38, 100, 20), PackedVector2Array(-12, 14, -45, 8, -84, 14, -104, 50, -106, 104), PackedVector2Array(0, -16, 12, -50, -20, -84, -72, -92, -104, -60, -84, 14), PackedVector2Array(30, 30, 40, 70, 12, 104, -22, 106), PackedVector2Array(62, 38, 78, -18, 48, -72, 12, -50), PackedVector2Array(48, -72, 98, -98)])
+trails = Array[PackedVector2Array]([PackedVector2Array(6, 18, 30, 30, 62, 38, 100, 20, 128, 58, 154, 92), PackedVector2Array(-12, 14, -45, 8, -84, 14, -104, 50, -118, 110, -168, 200), PackedVector2Array(0, -16, 12, -50, -20, -84, -72, -92, -104, -60, -84, 14), PackedVector2Array(30, 30, 40, 70, 12, 104, -22, 106), PackedVector2Array(62, 38, 78, -18, 48, -72, 12, -50), PackedVector2Array(48, -72, 98, -98, 112, -150, 120, -196), PackedVector2Array(-104, -60, -152, -66, -186, -98, -214, -116), PackedVector2Array(-322, -186, -345, -205), PackedVector2Array(-20, -84, -52, -170, -40, -240, -86, -298), PackedVector2Array(120, -196, 96, -268, 62, -318), PackedVector2Array(120, -196, 200, -240, 286, -270, 360, -340), PackedVector2Array(262, 150, 290, 166), PackedVector2Array(100, 20, 210, -20, 300, -60, 320, -160, 286, -270)])
 trail_width = 6.0
-glow_trees = PackedVector2Array(37, 21, -52, 0, 20, -58, 47, 77, 85, -25, -80, -82, -101, 40)
+glow_trees = PackedVector2Array(37, 21, -52, 0, 20, -58, 47, 77, 85, -25, -80, -82, -101, 40, -196, -52, 128, 40, 84, -240, 330, -290)
 glow_light = 4.0
 twisted_trees = 12
 giants = PackedVector4Array(-60, 20, -35, 42, 36, 44, -28, 36, 4, -68, 0, -10, -76, -12, -66, 60)
 wind = Vector2(0.25, 1)
+clearings = Array[Vector3]([Vector3(17.5, 7, 6)])

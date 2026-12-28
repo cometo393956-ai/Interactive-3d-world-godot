@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="SoundConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/sound/sound_config.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+volumes = Dictionary[String, float]({
+"animals": 0.0,
+"guns": -6.0,
+"guns/arc": -8.0,
+"guns/storm_repeater": -9.0,
+"guns/reload": -5.0,
+"hits": -5.0,
+"hits/ground": -4.0,
+"hits/kill": -3.0,
+"player": -5.0,
+"ui": -5.0,
+"ui/level": -3.0,
+"voices": 0.0,
+"world": 0.0,
+"world/enter": -4.0,
+"world/place": -4.0,
+"world/house_break": 3.0
+})
+reach = 60.0
+reaches = Dictionary[String, float]({
+"animals/owl": 70.0,
+"guns/blast": 150.0,
+"hits/ground": 60.0,
+"world/door_break": 160.0,
+"world/door_hit": 110.0,
+"world/house_break": 200.0,
+"world/portal_break": 120.0,
+"world/rush": 40.0,
+"world/wall_hit": 110.0
+})
+music_volumes = Dictionary[String, float]({
+"boss": 0.0,
+"calm": -2.0,
+"cave": -1.0,
+"day": -3.0,
+"night": 0.0,
+"villa": 0.0,
+"hall": -10.0,
+"wind": -13.0
+})

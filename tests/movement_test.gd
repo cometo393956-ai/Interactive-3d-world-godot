@@ -70,9 +70,10 @@ func _run() -> void:
 	_check("balcony rail holds", _player.position.z < 7.0 and _player.position.y > 3.3)
 
 	_input.sprint = true
-	await _place(Vector3(60, 12, 60), -PI * 0.75)
+	_player.health.setup(1000000.0) # The clouds there would kill him.
+	await _place(Vector3(470, 30, 470), -PI * 0.75)
 	await _walk(1200, -PI * 0.75)
-	_check("test ground border holds", _player.position.x < 118.0 and _player.position.z < 118.0 and _player.position.y > -12.0)
+	_check("the end of the land holds", _player.position.x > 480.0 and _player.position.x < 499.0 and _player.position.z < 499.0 and _player.position.y > -40.0)
 
 	print("RESULT: %s" % ("ALL PASSED" if _failures == 0 else "%d FAILED" % _failures))
 	quit(mini(_failures, 1))

@@ -33,11 +33,40 @@ func _ready() -> void:
 	health.setup(config.max_health)
 	health.died.connect(func(_hit: Hit) -> void: _collapse())
 	door.setup(config.door_health)
+	add_to_group(Progress.SAVED)
+
+
+func save_key() -> String:
+	return "house"
+
+
+func to_save() -> Dictionary:
+	return {"health": health.current}
+
+
+func from_save(data: Dictionary) -> void:
+	health.current = data.health
 
 
 func is_inside(point: Vector3) -> bool:
 	var local := to_local(point)
 	return shelter.any(func(box: AABB) -> bool: return box.has_point(local))
+
+
+## In a room, not out on the balcony.
+func is_under_roof(point: Vector3) -> bool:
+	return shelter[0].has_point(to_local(point))
+
+
+## A window or a piece of roof for something that flies: one of the closest.
+## The Giant Bat goes for the balcony.
+func bat_spot(from: Vector3, wants_balcony: bool) -> Marker3D:
+	if wants_balcony:
+		return $BatSpots/Balcony
+	var spots := $BatSpots.get_children()
+	spots.sort_custom(func(a: Marker3D, b: Marker3D) -> bool:
+		return a.global_position.distance_squared_to(from) < b.global_position.distance_squared_to(from))
+	return spots[randi() % 4]
 
 
 ## Someone inside cannot be reached from there: the door is shut and holds.
@@ -102,6 +131,10 @@ func mend() -> void:
 ## Which part of the house a blow landed on, in words.
 func place_name(at: Vector3) -> String:
 	var local := to_local(at)
+	if local.y > 6.2:
+		return "roof"
+	if local.y > 3.0 and local.z > 4.2 and absf(local.x) < 1.5:
+		return "balcony"
 	if absf(local.x) < 0.75 and local.z > 3.0:
 		return "front door"
 	if absf(local.x) > 4.7:

@@ -2,13 +2,25 @@
 
 [ext_resource type="Script" path="res://scripts/config/villa_config.gd" id="1"]
 [ext_resource type="Resource" path="res://data/monsters/ghoul.tres" id="2"]
+[ext_resource type="Script" path="res://scripts/config/night_plan.gd" id="3"]
+[ext_resource type="Resource" path="res://data/nights/night_1.tres" id="n1"]
+[ext_resource type="Resource" path="res://data/nights/night_2.tres" id="n2"]
+[ext_resource type="Resource" path="res://data/nights/night_3.tres" id="n3"]
+[ext_resource type="Resource" path="res://data/nights/night_4.tres" id="n4"]
+[ext_resource type="Resource" path="res://data/nights/night_5.tres" id="n5"]
+[ext_resource type="Resource" path="res://data/nights/night_6.tres" id="n6"]
+[ext_resource type="Resource" path="res://data/nights/night_7.tres" id="n7"]
 
 [resource]
 script = ExtResource("1")
-monster = ExtResource("2")
+guard = ExtResource("2")
 guard_count = 3
+most_monsters = 25
 spawn_distance = 20.0
-marchers_by_night = Array[int]([3, 5, 7, 9, 12, 15, 18])
+nights = Array[ExtResource("3")]([ExtResource("n1"), ExtResource("n2"), ExtResource("n3"), ExtResource("n4"), ExtResource("n5"), ExtResource("n6"), ExtResource("n7")])
+repeated_nights = 4
 group_size = 3
-group_gap = 18.0
-strength_per_night = 0.06
+group_gap = Vector2(16, 8)
+damage_per_night = 0.08
+most_missing = 0.3334
+far_side_distance = 34.0

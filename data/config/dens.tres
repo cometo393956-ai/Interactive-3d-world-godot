@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="DensConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/config/dens_config.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/config/den_config.gd" id="dc"]
+[ext_resource type="PackedScene" path="res://scenes/dens/cave_mouth.tscn" id="m"]
+[ext_resource type="Resource" path="res://data/dens/goblin_tunnels.tres" id="goblin_tunnels"]
+[ext_resource type="Resource" path="res://data/dens/old_mine.tres" id="old_mine"]
+[ext_resource type="Resource" path="res://data/dens/snake_den.tres" id="snake_den"]
+[ext_resource type="Resource" path="res://data/dens/ice_cavern.tres" id="ice_cavern"]
+[ext_resource type="Resource" path="res://data/dens/spider_hollow.tres" id="spider_hollow"]
+[ext_resource type="Resource" path="res://data/dens/dragon_cave.tres" id="dragon_cave"]
+[ext_resource type="Resource" path="res://data/dens/villa_rooms.tres" id="villa_rooms"]
+
+[resource]
+script = ExtResource("1")
+places = Array[ExtResource("dc")]([ExtResource("goblin_tunnels"), ExtResource("old_mine"), ExtResource("snake_den"), ExtResource("ice_cavern"), ExtResource("spider_hollow"), ExtResource("dragon_cave"), ExtResource("villa_rooms")])
+mouth_scene = ExtResource("m")
+page_titles = Array[String](["The first page", "The second page", "The third page", "The fourth page", "The last page"])
+page_texts = Array[String](["My name is Edwin Marsh. I am seventeen, and I am the best pupil Miss Lucy has ever had. She said so herself, almost.\n\nToday the portal brought me here for the Seven Nights. A cottage, a rifle and an owl who thinks he is funny. Seven nights! I shall be home before my tea is cold.", "Four nights done. I do not sleep any more. The owl says I should mend the door and eat something. I say I should win faster.\n\nI found an old rune in the mine. If a portal can bring a pupil in, it can bring other things in as well. Things that would fight for me. Why did nobody think of this before?", "They came through! They bowed to me! I had them build me a house, a proper one with towers. The cottage was so small.\n\nMiss Lucy wrote. She asks me to shut the portal. She does not understand. I told the owl to tell her that I am busy.", "They do not bow any more.\n\nThey sit at my table and they wear my coats. The tall one in the cape asked me, very politely, for the key to the cellar. I gave it to him. I do not know why I gave it to him.\n\nThe seventh night was years ago, I think. I never passed. I never went home.", "If you read this, you are the next pupil. Do not be clever as I was clever. Mend the door. Eat something. Listen to the owl. He came every evening to my window, even when I threw things at him.\n\nBreak the portal when you can. It hurts them, and I believe that it lets a little of me go home.\n\nTell Miss Lucy that I am sorry about the exam.\nEdwin"])

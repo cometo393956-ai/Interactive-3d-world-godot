@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="TaskConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/config/task_config.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"headshots"
+title = "Land 8 headshots"
+words = "Eight headshots by dawn, says Miss Lucy. I could do it with a teaspoon, but it is your exam."
+kind = 1
+goal = 8
+target = &""

@@ -1,0 +1,159 @@
+[gd_resource type="Resource" script_class="DenConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/config/den_config.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/config/den_prop.gd" id="x0"]
+[ext_resource type="Script" path="res://scripts/config/monster_config.gd" id="x1"]
+[ext_resource type="PackedScene" path="res://scenes/dens/torch.tscn" id="x2"]
+[ext_resource type="PackedScene" path="res://scenes/dens/table.tscn" id="x3"]
+[ext_resource type="PackedScene" path="res://scenes/dens/chandelier.tscn" id="x4"]
+[ext_resource type="PackedScene" path="res://scenes/dens/candles.tscn" id="x5"]
+[ext_resource type="PackedScene" path="res://assets/models/props/GothicCabinet_01.gltf" id="x6"]
+[ext_resource type="PackedScene" path="res://assets/models/props/wooden_bookshelf_worn.gltf" id="x7"]
+[ext_resource type="PackedScene" path="res://assets/models/props/vintage_grandfather_clock_01.gltf" id="x8"]
+[ext_resource type="PackedScene" path="res://assets/models/props/ArmChair_01.gltf" id="x9"]
+[ext_resource type="PackedScene" path="res://scenes/dens/bust.tscn" id="x10"]
+[ext_resource type="PackedScene" path="res://scenes/dens/picture.tscn" id="x11"]
+[ext_resource type="Material" path="res://assets/materials/villawall.tres" id="x12"]
+[ext_resource type="Material" path="res://assets/materials/panelwood.tres" id="x13"]
+[ext_resource type="Material" path="res://assets/materials/villafloor.tres" id="x14"]
+[ext_resource type="Material" path="res://assets/materials/villaroof.tres" id="x15"]
+[ext_resource type="PackedScene" path="res://scenes/dens/chest.tscn" id="x16"]
+[ext_resource type="PackedScene" path="res://scenes/dens/lost_page.tscn" id="x17"]
+[ext_resource type="PackedScene" path="res://scenes/dens/monster_portal.tscn" id="x18"]
+[ext_resource type="Resource" path="res://data/monsters/hall_ghoul.tres" id="x19"]
+[ext_resource type="Resource" path="res://data/monsters/hall_vampire.tres" id="x20"]
+
+[sub_resource type="Resource" id="p1"]
+script = ExtResource("x0")
+scene = ExtResource("x2")
+place = 0
+count = Vector2i(1, 1)
+scale = Vector2(1, 1)
+height = 1.75
+gap = 0.02
+solid = 0.0
+
+[sub_resource type="Resource" id="p2"]
+script = ExtResource("x0")
+scene = ExtResource("x3")
+place = 1
+count = Vector2i(1, 1)
+scale = Vector2(1.15, 1.15)
+height = 0.0
+gap = 0.8
+solid = 0.6
+
+[sub_resource type="Resource" id="p3"]
+script = ExtResource("x0")
+scene = ExtResource("x4")
+place = 1
+count = Vector2i(1, 1)
+scale = Vector2(1, 1)
+height = 4.35
+gap = 0.8
+solid = 0.0
+
+[sub_resource type="Resource" id="p4"]
+script = ExtResource("x0")
+scene = ExtResource("x5")
+place = 1
+count = Vector2i(1, 1)
+scale = Vector2(1.4, 1.4)
+height = 0.0
+gap = 0.8
+solid = 0.0
+
+[sub_resource type="Resource" id="p5"]
+script = ExtResource("x0")
+scene = ExtResource("x6")
+place = 0
+count = Vector2i(1, 1)
+scale = Vector2(1, 1)
+height = 0.0
+gap = 0.5
+solid = 0.55
+
+[sub_resource type="Resource" id="p6"]
+script = ExtResource("x0")
+scene = ExtResource("x7")
+place = 0
+count = Vector2i(1, 1)
+scale = Vector2(1.2, 1.2)
+height = 0.0
+gap = 0.32
+solid = 0.5
+
+[sub_resource type="Resource" id="p7"]
+script = ExtResource("x0")
+scene = ExtResource("x8")
+place = 0
+count = Vector2i(1, 1)
+scale = Vector2(1, 1)
+height = 0.12
+gap = 0.3
+solid = 0.35
+
+[sub_resource type="Resource" id="p8"]
+script = ExtResource("x0")
+scene = ExtResource("x9")
+place = 1
+count = Vector2i(1, 1)
+scale = Vector2(1.05, 1.05)
+height = 0.0
+gap = 0.8
+solid = 0.42
+
+[sub_resource type="Resource" id="p9"]
+script = ExtResource("x0")
+scene = ExtResource("x10")
+place = 1
+count = Vector2i(1, 1)
+scale = Vector2(1, 1)
+height = 0.0
+gap = 0.8
+solid = 0.35
+
+[sub_resource type="Resource" id="p10"]
+script = ExtResource("x0")
+scene = ExtResource("x11")
+place = 0
+count = Vector2i(1, 1)
+scale = Vector2(1, 1)
+height = 2.3
+gap = 0.03
+solid = 0.0
+
+
+[resource]
+script = ExtResource("1")
+id = &"villa_rooms"
+title = "The haunted villa"
+entry_text = "Enter the villa"
+mouth = Vector2(0.3, -4.6)
+plan = PackedStringArray("######################################  ", "#K.B.B.B.K####PC........K####b.k..T.b#  ", "#..........###..............#........#  ", "#c....5....###......M.......#..6.....#  ", "#..........###..............#........#  ", "#....t.....+..3..........4..+...t....#  ", "#..........###..............#......Qk#  ", "#B.........###T............T#........#  ", "#....a.....###..............#b.......#  ", "#K.B.B.C.K####b.B...++...B.b####..T..#  ", "#####++##########...++...########++###  ", "    #..#       #T.........T#    #..#    ", "#####++##########..........######..#### ", "#k.....T..k######..........###.......k##", "#..........#####b....0.....b##........# ", "#..a.......####............###.a......# ", "#....t..7..++++......h.....+++..1.t...# ", "#..........####............###........# ", "#T.........#####b..........b##.......T# ", "#k..p..p..k######..2.......###k..C...k# ", "#################T........T############ ", "                #....h.....#            ", "                #..........#            ", "                #k........k#            ", "                #####E######            ", "                    ###                 ")
+legend = Dictionary[String, ExtResource("x0")]({
+"T": SubResource("p1"),
+"t": SubResource("p2"),
+"h": SubResource("p3"),
+"k": SubResource("p4"),
+"K": SubResource("p5"),
+"B": SubResource("p6"),
+"c": SubResource("p7"),
+"a": SubResource("p8"),
+"b": SubResource("p9"),
+"p": SubResource("p10")
+})
+wall = ExtResource("x12")
+wainscot = ExtResource("x13")
+floor_look = ExtResource("x14")
+roof_look = ExtResource("x15")
+chest_scene = ExtResource("x16")
+chest_coins = Vector2i(50, 90)
+page = 3
+page_scene = ExtResource("x17")
+prize_scene = ExtResource("x18")
+ambient = Color(0.45, 0.42, 0.6, 1)
+ambient_energy = 2.2
+haze = Color(0.035, 0.02, 0.05, 1)
+haze_density = 0.015
+guards = Array[ExtResource("x1")]([ExtResource("x19"), ExtResource("x19"), ExtResource("x19"), ExtResource("x20"), ExtResource("x20"), ExtResource("x19"), ExtResource("x19"), ExtResource("x19")])

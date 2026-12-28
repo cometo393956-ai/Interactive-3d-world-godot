@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/pause_menu.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/ui/crystal_button.gd" id="2"]
 
 [node name="PauseMenu" type="CanvasLayer"]
 process_mode = 3
@@ -17,19 +18,23 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 
 [node name="Box" type="VBoxContainer" parent="Center"]
-theme_override_constants/separation = 16
-
-[node name="Title" type="Label" parent="Center/Box"]
-theme_override_font_sizes/font_size = 48
-text = "Paused"
-horizontal_alignment = 1
+theme_override_constants/separation = 10
 
 [node name="Resume" type="Button" parent="Center/Box"]
-custom_minimum_size = Vector2(320, 64)
-theme_override_font_sizes/font_size = 28
-text = "Resume"
+script = ExtResource("2")
+words = "Resume"
+
+[node name="Settings" type="Button" parent="Center/Box"]
+script = ExtResource("2")
+words = "Settings"
 
 [node name="Quit" type="Button" parent="Center/Box"]
-custom_minimum_size = Vector2(320, 64)
-theme_override_font_sizes/font_size = 28
-text = "Quit"
+script = ExtResource("2")
+words = "Exit to Menu"
+
+[node name="Note" type="Label" parent="Center/Box"]
+theme_override_colors/font_color = Color(0.7, 0.8, 0.92, 1)
+theme_override_font_sizes/font_size = 20
+text = "The game is saved every morning at 06:00.
+If you leave now, you go on from this morning."
+horizontal_alignment = 1

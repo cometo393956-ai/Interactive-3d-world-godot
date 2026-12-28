@@ -1,6 +1,6 @@
 extends SceneTree
 ## Headless check of Milestone 5: health, the front door, monsters indoors,
-## the balcony, sleeping, bigger nights, winning, losing and restarting.
+## the balcony, sleeping, bigger nights, winning, losing and trying again.
 ## Run: godot --headless --fixed-fps 60 --script res://tests/siege_test.gd
 ## Add "-- house", "-- balcony", "-- nights" or "-- lose" to run one part.
 
@@ -17,6 +17,8 @@ var _house: House
 var _pack: VillaMonsters
 var _watch: NightWatch
 var _end: EndScreen
+# These tests are about ghouls.
+var _nights: VillaConfig = preload("res://tests/ghoul_nights.gd").use()
 var _failures := 0
 var _news: Array[String] = []
 
@@ -26,6 +28,8 @@ func _initialize() -> void:
 
 
 func _run() -> void:
+	Settings.test_keys = true # Off in normal play; this test presses them.
+	Game.use_folder("user://test_siege_%d/" % OS.get_process_id())
 	var parts := {
 		"house": [_test_health, _test_door, _test_attack_key, _test_break_in, _test_sleep, _test_shut_in],
 		"balcony": [_test_balcony],
@@ -42,13 +46,16 @@ func _run() -> void:
 		await _meet_world()
 		for test: Callable in parts[part]:
 			await test.call()
+	Game.forget_folder()
 	print("RESULT: %s" % ("ALL PASSED" if _failures == 0 else "%d FAILED" % _failures))
 	quit(mini(_failures, 1))
 
 
 ## Finds everything again after the scene was loaded.
-func _meet_world() -> void:
+func _meet_world(has_plenty := true) -> void:
 	await scene_changed
+	while not current_scene is World:
+		await scene_changed
 	_main = current_scene
 	_clock = _main.get_node("Clock")
 	_player = _main.get_node("Player")
@@ -59,6 +66,8 @@ func _meet_world() -> void:
 	_input = PlayerInput.new()
 	_player.add_child(_input)
 	_player.input = _input
+	if has_plenty:
+		_player.bag.crystals = 100000
 	_news.clear()
 	_watch.announced.connect(func(text: String) -> void: _news.append(text))
 	# This takes real time, however fast the test runs.
@@ -177,8 +186,8 @@ func _test_shut_in() -> void:
 			_kill(monster)
 	await _put(FAR)
 	caught.rush_from(LIVING_ROOM)
-	_check("one shut in breaks the door from inside",
-			await _until(func() -> bool: return _house.door.is_broken, 60.0))
+	_check("one shut in breaks the door from inside", # 49 blows, about 59 seconds.
+			await _until(func() -> bool: return _house.door.is_broken, 75.0))
 	_house.door.mend()
 	caught.rush_from(LIVING_ROOM)
 	await _wait(60)
@@ -220,7 +229,7 @@ func _test_nights() -> void:
 	_player.health.setup(1000000.0)
 	await _put(FAR)
 	var sizes: Array[int] = []
-	var toughness := _pack.living()[0].health.max_health
+	var strength := _pack.living()[0].strength
 	for night in 7:
 		for monster in _pack.attackers() if night > 0 else []:
 			_kill(monster)
@@ -228,9 +237,9 @@ func _test_nights() -> void:
 		_house.health.setup(1000000.0)
 		await _press(KEY_N)
 		sizes.append(_pack.attackers().size())
-	_check("every night is bigger %s" % [sizes], sizes == _pack.config.marchers_by_night)
+	_check("every night is bigger %s" % [sizes], sizes == preload("res://tests/ghoul_nights.gd").COUNTS)
 	_check("at most 25 monsters at once (%d)" % _pack.living().size(), _pack.living().size() <= 25)
-	_check("later ones are tougher", _pack.living()[0].health.max_health > toughness)
+	_check("later ones hit harder", _pack.living()[0].strength > strength)
 	_house.door.setup(1000000.0)
 	var all_there := await _until(func() -> bool: return _beaters().size() >= 18, 90.0)
 	_check("all 18 of night 7 get at the house (%d)" % _beaters().size(), all_there)
@@ -256,20 +265,47 @@ func _test_win() -> void:
 	_input.queue_interact()
 	await _wait(3)
 	_check("the morning after night 7 wins", _watch.is_over)
-	await _until(func() -> bool: return _end.visible, 5.0)
-	_check("win screen: %s" % _end.get_node("Center/Box/Score").text.replace("\n", ", "), _end.visible and paused \
-			and _end.get_node("Center/Box/Title").text == "You survived")
-	await _press(KEY_ESCAPE)
-	_check("Esc does not carry on behind it", paused and not _main.get_node("PauseMenu").visible)
+	# On to Miss Lucy's study, where he gets his grade.
+	await _until(func() -> bool: return current_scene is Study, 8.0)
+	_check("then comes the ending", current_scene is Study)
+	var grade := Game.result
+	_check("with a grade out of 100: %s" % grade, grade.total == mini(grade.accuracy + grade.house + grade.life, 100) \
+			and grade.words != "" and grade.accuracy <= 60 and grade.house <= 20 and grade.life == 20)
+	_check("and Free Roam is unlocked", Game.profile.passed)
+	await _until(func() -> bool: return current_scene is MainMenu, 90.0)
+	_check("after it the game is back at the menu", current_scene is MainMenu and not paused)
 
 
+## A new exam from the menu, one day played, a death, and that day again.
 func _test_restart() -> void:
-	_end.get_node("Center/Box/Restart").pressed.emit()
+	var menu: MainMenu = current_scene
+	var free := menu.lines().filter(func(line: CrystalButton) -> bool: return line.words == "Free Roam")
+	_check("the menu offers Free Roam now", free.size() == 1 and not free[0].disabled)
+	Game.start_new(Game.Mode.STORY)
 	await _meet_world()
-	_check("restart begins day 1 again", not paused and _clock.day == 1 and _clock.phase == GameClock.Phase.DAY \
-			and not _end.visible and _pack.living().size() == 6 and _watch.kills == 0)
+	_check("a new exam begins on day 1", not paused and _clock.day == 1 and _clock.phase == GameClock.Phase.DAY \
+			and not _end.visible and _pack.living().size() == 6 and _watch.exam.kills == 0)
 	_check("with everything whole", _player.health.current == _player.config.max_health \
 			and _house.health.current == _house.config.max_health and not _house.door.is_broken)
+	_player.bag.crystals = 77
+	_player.progress.add_level()
+	_player.progress.coins = 260
+	_clock.advance(24.0)
+	await _wait(5)
+	_player.progress.coins = 9
+	_player.bag.crystals = 1
+	_hurt_alex(1e9)
+	await _until(func() -> bool: return _end.visible, 5.0)
+	await _press(KEY_ESCAPE)
+	_check("Esc does not carry on behind the lose screen", paused and not _main.get_node("PauseMenu").visible)
+	_check("it offers to try again or exit", _end.get_node("Center/Box/Restart").text == "Try again" \
+			and _end.get_node("Center/Box/Quit").text == "Exit")
+	_end.get_node("Center/Box/Restart").pressed.emit()
+	await _meet_world(false)
+	_check("Try again goes back to that morning", not paused and _clock.day == 2 and _clock.phase == GameClock.Phase.DAY \
+			and not _end.visible and not _player.is_dead() and _player.progress.level == 2)
+	_check("with what he had then", _player.progress.coins == 260 and _player.bag.crystals == 77)
+	_check("but Miss Lucy knows he died", _watch.exam.deaths == 1)
 
 
 ## Without the test key they come in groups, all the way from the villa.
@@ -279,7 +315,7 @@ func _test_groups() -> void:
 	await _put(FAR)
 	await _wait(30)
 	_check("the first group sets out", _pack.attackers().size() == 5 and marching.call() == 3)
-	await _wait(int(_pack.config.group_gap * 60.0))
+	await _wait(int(_pack.config.group_gap.x * 60.0))
 	_check("the next one follows", marching.call() == 5)
 
 
@@ -295,7 +331,7 @@ func _test_lose_alex() -> void:
 	await _until(func() -> bool: return _end.visible, 5.0)
 	_check("lose screen: %s" % _end.get_node("Center/Box/Reason").text, _end.visible and paused \
 			and _end.get_node("Center/Box/Title").text == "You lost" and _end.get_node("Center/Box/Reason").text.contains("Alex"))
-	_end.restart()
+	_end.get_node("Center/Box/Restart").pressed.emit()
 	await _meet_world()
 
 

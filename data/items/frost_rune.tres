@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/config/item_config.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/icons/frost_rune.png" id="icon"]
+
+[resource]
+script = ExtResource("1")
+id = &"frost_rune"
+title = "Frost rune"
+note = "Place it with X. 60 damage, and they freeze for a while"
+icon = ExtResource("icon")
+kind = 4
+price = 30

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ProgressConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/config/progress_config.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+xp_for_next = Array[int]([200, 325, 450, 575, 700, 825, 950, 1075, 1200])
+health_per_level = 50.0
+damage_per_level = 0.05
+start_coins = 50
+start_crystals = 48
+hunger_minutes = 30.0
+hungry_below = 0.2
+starve_per_second = 0.01
+sleep_hunger = 0.06
+armour_share = 0.2

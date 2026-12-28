@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ShopConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/config/shop_config.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/config/gun_config.gd" id="2"]
+[ext_resource type="Resource" path="res://data/guns/ember_rifle.tres" id="3"]
+[ext_resource type="Resource" path="res://data/guns/frost_shotgun.tres" id="4"]
+[ext_resource type="Resource" path="res://data/guns/storm_repeater.tres" id="5"]
+[ext_resource type="Resource" path="res://data/guns/light_longrifle.tres" id="6"]
+
+[resource]
+script = ExtResource("1")
+guns = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6")])
+upgrade_prices = Array[int]([75, 150])
+sells_upgrades = true
+greetings = Array[String](["Good day, Alex! Still alive? Lovely. So is my price list.", "Welcome, welcome. Everything is fresh, except the jokes.", "You smell of burnt ghoul. That means business is good!", "Buy something warm. Heroes catch colds too.", "I close at six. The ghouls never pay."])
+thanks = Array[String](["A fine choice!", "Thank you, dear. Do come back alive.", "Sold! No refunds after midnight.", "Lucy always said you had good taste.", "Wrapped and ready."])
+too_poor = "Come back with more coins, dear. The monsters carry plenty."

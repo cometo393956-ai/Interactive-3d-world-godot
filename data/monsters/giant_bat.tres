@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="MonsterConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/config/monster_config.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/monsters/giant_bat.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"giant_bat"
+floats = true
+display_name = "Giant Bat"
+scene = ExtResource("2")
+max_health = 1500.0
+xp = 300
+coins = 100
+wander_speed = 5.0
+march_speed = 6.5
+chase_speed = 8.0
+acceleration = 11.0
+turn_speed = 3.5
+sight_range = 90.0
+alert_time = 0.6
+give_up_time = 6.0
+lose_range = 140.0
+attack_range = 2.6
+attack_damage = 55.0
+house_damage = 45.0
+attack_push = 9.0
+windup_time = 1.1
+recover_time = 1.2
+is_boss = true
+weak_multiplier = 3.0
+fly_height = 15.0
+circle_time = Vector2(3.0, 5.0)
+dive_speed = 15.0
+stagger_time = 0.0

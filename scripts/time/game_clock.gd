@@ -20,15 +20,11 @@ var phase := Phase.DAY
 func _ready() -> void:
 	hour = config.start_hour
 	phase = _phase_at(hour)
+	add_to_group(Progress.SAVED)
 
 
 func _physics_process(delta: float) -> void:
 	advance(delta * 24.0 / (config.real_minutes_per_day * 60.0))
-
-
-func _unhandled_input(event: InputEvent) -> void:
-	if config.skip_key_enabled and event.is_action_pressed("skip_time"):
-		skip_to_next_phase()
 
 
 func is_night() -> bool:
@@ -60,6 +56,20 @@ func skip_to_next_phase() -> void:
 
 func sleep_until_morning() -> void:
 	advance(fposmod(config.day_starts - hour, 24.0))
+
+
+func save_key() -> String:
+	return "clock"
+
+
+func to_save() -> Dictionary:
+	return {"day": day, "hour": hour}
+
+
+func from_save(data: Dictionary) -> void:
+	day = int(data.day)
+	hour = data.hour
+	phase = _phase_at(hour)
 
 
 func clock_text() -> String:

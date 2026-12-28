@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/config/item_config.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/icons/rice.png" id="icon"]
+
+[resource]
+script = ExtResource("1")
+id = &"rice"
+title = "Rice"
+note = "Fills a third of your hunger"
+icon = ExtResource("icon")
+kind = 0
+price = 10
+fills = 0.3334

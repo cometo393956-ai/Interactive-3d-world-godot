@@ -142,9 +142,11 @@ process_material = SubResource("clump_process")
 draw_pass_1 = SubResource("clump_mesh")
 
 [node name="StepSound" type="AudioStreamPlayer" parent="."]
+bus = &"Sound"
 stream = SubResource("steps")
 max_polyphony = 4
 
 [node name="LandSound" type="AudioStreamPlayer" parent="."]
+bus = &"Sound"
 stream = ExtResource("19")
 max_polyphony = 2

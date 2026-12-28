@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/config/item_config.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/icons/armour.png" id="icon"]
+
+[resource]
+script = ExtResource("1")
+id = &"armour"
+title = "Enchanted armour"
+note = "You take 20% less damage"
+icon = ExtResource("icon")
+kind = 3
+price = 120

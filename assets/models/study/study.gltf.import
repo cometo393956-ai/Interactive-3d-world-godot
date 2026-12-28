@@ -1,0 +1,164 @@
+[remap]
+
+importer="scene"
+importer_version=1
+type="PackedScene"
+uid="uid://ba6vcjrdmmpw0"
+path="res://.godot/imported/study.gltf-4434fff34422ae612cd0072a85db2e9d.scn"
+
+[deps]
+
+source_file="res://assets/models/study/study.gltf"
+dest_files=["res://.godot/imported/study.gltf-4434fff34422ae612cd0072a85db2e9d.scn"]
+
+[params]
+
+nodes/root_type=""
+nodes/root_name=""
+nodes/root_script=null
+mesh_library/use_node_names_as_mesh_names=false
+mesh_library/create_categories_from_hierarchy=false
+array_mesh/deduplicate_surfaces=true
+nodes/apply_root_scale=true
+nodes/root_scale=1.0
+nodes/import_as_skeleton_bones=false
+nodes/use_name_suffixes=true
+nodes/use_node_type_suffixes=true
+meshes/ensure_tangents=true
+meshes/generate_lods=true
+meshes/create_shadow_meshes=false
+meshes/light_baking=1
+meshes/lightmap_texel_size=0.2
+meshes/force_disable_compression=false
+skins/use_named_skins=true
+animation/import=true
+animation/fps=30
+animation/trimming=false
+animation/remove_immutable_tracks=true
+animation/import_rest_as_RESET=false
+import_script/path=""
+materials/extract=0
+materials/extract_format=0
+materials/extract_path=""
+_subresources={
+"materials": {
+"book": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/book.tres",
+"use_external/path": "res://assets/materials/book.tres"
+},
+"brass": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/brass.tres",
+"use_external/path": "res://assets/materials/brass.tres"
+},
+"curtain": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/curtain.tres",
+"use_external/path": "res://assets/materials/curtain.tres"
+},
+"deskwood": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/deskwood.tres",
+"use_external/path": "res://assets/materials/deskwood.tres"
+},
+"feather": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/feather.tres",
+"use_external/path": "res://assets/materials/feather.tres"
+},
+"gilt": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/gilt.tres",
+"use_external/path": "res://assets/materials/gilt.tres"
+},
+"hallstone": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/hallstone.tres",
+"use_external/path": "res://assets/materials/hallstone.tres"
+},
+"inkglass": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/inkglass.tres",
+"use_external/path": "res://assets/materials/inkglass.tres"
+},
+"ivory": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/ivory.tres",
+"use_external/path": "res://assets/materials/ivory.tres"
+},
+"lead": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/lead.tres",
+"use_external/path": "res://assets/materials/lead.tres"
+},
+"leather": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/leather.tres",
+"use_external/path": "res://assets/materials/leather.tres"
+},
+"moon1": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/moon1.tres",
+"use_external/path": "res://assets/materials/moon1.tres"
+},
+"moon2": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/moon2.tres",
+"use_external/path": "res://assets/materials/moon2.tres"
+},
+"moon3": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/moon3.tres",
+"use_external/path": "res://assets/materials/moon3.tres"
+},
+"nightsky": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/nightsky.tres",
+"use_external/path": "res://assets/materials/nightsky.tres"
+},
+"panelwood": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/panelwood.tres",
+"use_external/path": "res://assets/materials/panelwood.tres"
+},
+"paper": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/paper.tres",
+"use_external/path": "res://assets/materials/paper.tres"
+},
+"parquet": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/parquet.tres",
+"use_external/path": "res://assets/materials/parquet.tres"
+},
+"plaster": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/plaster.tres",
+"use_external/path": "res://assets/materials/plaster.tres"
+},
+"runner": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/runner.tres",
+"use_external/path": "res://assets/materials/runner.tres"
+},
+"stonefloor": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/stonefloor.tres",
+"use_external/path": "res://assets/materials/stonefloor.tres"
+},
+"sunglow": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/sunglow.tres",
+"use_external/path": "res://assets/materials/sunglow.tres"
+},
+"wallpaper": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/wallpaper.tres",
+"use_external/path": "res://assets/materials/wallpaper.tres"
+}
+}
+}
+gltf/naming_version=2
+gltf/embedded_image_handling=1
+gltf/texture_map_mode=1

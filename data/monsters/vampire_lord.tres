@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="MonsterConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/config/monster_config.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/monsters/vampire_lord.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"vampire_lord"
+display_name = "Vampire Lord"
+scene = ExtResource("2")
+max_health = 4000.0
+xp = 1200
+coins = 100
+is_undead = true
+wander_speed = 1.4
+march_speed = 3.4
+chase_speed = 6.0
+acceleration = 20.0
+turn_speed = 9.0
+sight_range = 45.0
+alert_radius = 35.0
+alert_time = 0.6
+give_up_time = 5.0
+lose_range = 80.0
+attack_range = 2.3
+attack_damage = 48.0
+house_damage = 28.0
+attack_push = 8.0
+windup_time = 0.55
+recover_time = 0.6
+heals_per_blow = 60.0
+dash_scale = 2.2
+dash_time = 0.5
+dash_pause = 5.0
+shot_speed = 17.0
+shot_pause = 4.0
+shot_range = 40.0
+is_boss = true
+weak_multiplier = 3.0
+feed_time = 1.6
+feed_pause = 16.0
+feed_heals = 250.0
+weak_time = 7.0
+stagger_time = 0.0
+corpse_time = 10.0

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="TaskConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/config/task_config.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"ravens"
+title = "Hunt a raven"
+words = "One raven. They have been saying things about me. Miss Lucy only needs the feathers."
+kind = 0
+goal = 1
+target = &"raven"

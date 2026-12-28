@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+
+[sub_resource type="Gradient" id="s1"]
+offsets = PackedFloat32Array(0, 0.55, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.85, 0.93, 1, 0.85, 0.7, 0.85, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="s2"]
+gradient = SubResource("s1")
+fill = 1
+fill_from = Vector2(0.5, 0.6)
+fill_to = Vector2(1, 0.6)
+
+[sub_resource type="StandardMaterial3D" id="s3"]
+transparency = 1
+shading_mode = 0
+albedo_texture = SubResource("s2")
+albedo_color = Color(1.6, 1.75, 2, 1)
+
+[sub_resource type="QuadMesh" id="s4"]
+material = SubResource("s3")
+size = Vector2(4.4, 4.4)
+
+[node name="Daylight" type="Node3D"]
+
+[node name="Sheet" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.4, 0.2)
+mesh = SubResource("s4")
+
+[node name="Light" type="OmniLight3D" parent="."]
+position = Vector3(0, 1.7, 1.8)
+light_color = Color(0.72, 0.85, 1, 1)
+light_energy = 2.6
+omni_range = 12.0
+omni_attenuation = 1.2
+distance_fade_enabled = true
+distance_fade_begin = 34.0
+distance_fade_length = 8.0

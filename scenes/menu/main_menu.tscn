@@ -1,0 +1,58 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/menu/main_menu.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/textures/menu_view.jpg" id="2"]
+[ext_resource type="Script" path="res://scripts/menu/menu_snow.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/sound/music_box.gd" id="82"]
+
+[sub_resource type="Gradient" id="g"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(0.01, 0.03, 0.09, 0.55, 0.01, 0.03, 0.09, 0.35, 0.01, 0.03, 0.09, 0.7)
+
+[sub_resource type="GradientTexture2D" id="shade"]
+gradient = SubResource("g")
+fill_to = Vector2(0, 1)
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1")
+opening = "\"Good morning, Alex. Do sit down. Your last exam will be a practical one.
+
+Beyond this portal lies a valley where it always snows. There is a warm little house. There is also an old villa, and its monsters are very bad neighbours. Every night they will come for the house.
+
+Hold it for seven nights. You have your Ember Rifle, fifty coins and everything I have taught you. Elira keeps a shop close by, and she is fond of students who pay.
+
+I shall read about your progress over tea. Do try not to die. It costs points.\"
+
+Miss Lucy, Teacher of Practical Magic"
+
+[node name="View" type="TextureRect" parent="."]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("2")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Snow" type="Control" parent="."]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("3")
+
+[node name="Shade" type="TextureRect" parent="."]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = SubResource("shade")
+expand_mode = 1
+
+[node name="Music" type="Node" parent="."]
+script = ExtResource("82")
+piece = "calm"

@@ -24,6 +24,11 @@ var _ground: TestGround
 var _pack: VillaMonsters
 var _clock: GameClock
 var _traps: Array[Flytrap]
+# These tests are about ghouls.
+var _nights: VillaConfig = preload("res://tests/ghoul_nights.gd").use()
+# Seconds for the 300 m from the villa to the house.
+const WALK_TIME := 270.0
+
 var _failures := 0
 var _bites := 0
 
@@ -40,6 +45,7 @@ func _run() -> void:
 	_input = PlayerInput.new()
 	_player.add_child(_input)
 	_player.input = _input
+	_player.bag.crystals = 100000
 	_rig = _player.get_node("CameraRig")
 	_ground = _main.get_node("TestGround")
 	_pack = _main.get_node("VillaMonsters")
@@ -137,6 +143,8 @@ func _test_animal(trap: Flytrap) -> void:
 
 func _test_shots(trap: Flytrap) -> void:
 	await _put(_beside(trap, 14.0))
+	# A lucky critical hit would kill it at once.
+	_player.gun.config.critical_chance = 0.0
 	_input.aim = true
 	await _wait(40)
 	_look_at(trap.get_node("HeadHurtbox").global_position)
@@ -176,8 +184,11 @@ func _test_ways_past() -> void:
 		spot.y = _ground.height_at(spot.x, spot.z)
 		walkers[i].rush_from(NavigationServer3D.map_get_closest_point(map, spot))
 	var arrived := func() -> int: return walkers.filter(func(m: Monster) -> bool: return m.is_attacking_house()).size()
-	await _until(func() -> bool: return arrived.call() == walkers.size(), 90.0)
+	await _until(func() -> bool: return arrived.call() == walkers.size(), WALK_TIME)
 	var bitten := walkers.filter(func(m: Monster) -> bool: return m.health.current < 99999.0).size()
+	for monster in walkers:
+		if not monster.is_attacking_house():
+			print("      missing: %s at %s, %d m from the house" % [monster.config.display_name, monster.global_position.round(), monster.global_position.length()])
 	_check("%d of %d monsters came past the flytraps to the house, %d bitten" % [arrived.call(), walkers.size(), bitten], arrived.call() == walkers.size())
 
 

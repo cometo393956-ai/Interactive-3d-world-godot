@@ -4,3 +4,5 @@ extends Area3D
 
 @export var health: Health
 @export var is_head := false
+## A boss takes more damage here.
+@export var multiplier := 1.0

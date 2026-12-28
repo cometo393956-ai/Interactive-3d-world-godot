@@ -1,0 +1,130 @@
+[gd_resource type="Resource" script_class="DenConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/config/den_config.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/config/den_prop.gd" id="x0"]
+[ext_resource type="Script" path="res://scripts/config/monster_config.gd" id="x1"]
+[ext_resource type="Material" path="res://assets/materials/darkwall.tres" id="x2"]
+[ext_resource type="Material" path="res://assets/materials/cavefloor.tres" id="x3"]
+[ext_resource type="PackedScene" path="res://scenes/dens/gem_vein.tscn" id="x4"]
+[ext_resource type="PackedScene" path="res://scenes/dens/chest.tscn" id="x5"]
+[ext_resource type="Resource" path="res://data/monsters/bone_dragon.tres" id="x6"]
+[ext_resource type="PackedScene" path="res://scenes/dens/torch.tscn" id="x7"]
+[ext_resource type="PackedScene" path="res://assets/models/cave/stalagmite.gltf" id="x8"]
+[ext_resource type="PackedScene" path="res://assets/models/cave/bones.gltf" id="x9"]
+[ext_resource type="PackedScene" path="res://scenes/dens/moonshaft.tscn" id="x10"]
+[ext_resource type="PackedScene" path="res://scenes/dens/crystals.tscn" id="x11"]
+[ext_resource type="Resource" path="res://data/guns/rune_launcher.tres" id="x12"]
+[ext_resource type="PackedScene" path="res://scenes/dens/prize_stand.tscn" id="x13"]
+
+[sub_resource type="Resource" id="p1"]
+script = ExtResource("x0")
+scene = ExtResource("x7")
+place = 0
+count = Vector2i(4, 5)
+scale = Vector2(1, 1)
+height = 1.55
+gap = 0.1
+solid = 0.0
+rooms = PackedInt32Array(1, 2)
+
+[sub_resource type="Resource" id="p2"]
+script = ExtResource("x0")
+scene = ExtResource("x7")
+place = 0
+count = Vector2i(2, 3)
+scale = Vector2(1, 1)
+height = 1.55
+gap = 0.1
+solid = 0.0
+rooms = PackedInt32Array(3)
+
+[sub_resource type="Resource" id="p3"]
+script = ExtResource("x0")
+scene = ExtResource("x8")
+place = 1
+count = Vector2i(7, 8)
+scale = Vector2(2.4, 3.2)
+height = 0.0
+gap = 0.8
+solid = 0.42
+rooms = PackedInt32Array(2)
+
+[sub_resource type="Resource" id="p4"]
+script = ExtResource("x0")
+scene = ExtResource("x8")
+place = 0
+count = Vector2i(4, 7)
+scale = Vector2(1, 2.2)
+height = 0.0
+gap = 0.8
+solid = 0.45
+
+[sub_resource type="Resource" id="p5"]
+script = ExtResource("x0")
+scene = ExtResource("x9")
+place = 1
+count = Vector2i(4, 7)
+scale = Vector2(1, 1.6)
+height = 0.0
+gap = 0.8
+solid = 0.0
+
+[sub_resource type="Resource" id="p6"]
+script = ExtResource("x0")
+scene = ExtResource("x10")
+place = 1
+count = Vector2i(4, 4)
+scale = Vector2(1, 1)
+height = 0.0
+gap = 0.8
+solid = 0.0
+rooms = PackedInt32Array(2)
+
+[sub_resource type="Resource" id="p7"]
+script = ExtResource("x0")
+scene = ExtResource("x11")
+place = 0
+count = Vector2i(2, 4)
+scale = Vector2(1.2, 2.0)
+height = 0.0
+gap = 1.0
+solid = 0.4
+
+[sub_resource type="Resource" id="p8"]
+script = ExtResource("x0")
+scene = ExtResource("x8")
+place = 2
+count = Vector2i(8, 12)
+scale = Vector2(1, 2.6)
+height = 0.0
+gap = 0.8
+solid = 0.0
+
+
+[resource]
+script = ExtResource("1")
+id = &"dragon_cave"
+title = "Dragon cave"
+entry_text = "Enter the dragon cave"
+mouth = Vector2(370, -350)
+mouth_turn = -42.0
+rooms = PackedVector4Array(0, 0, 6, 4.6, 4, -22, 8, 6, -3, -56, 21, 14, -3, -87, 5, 5)
+tunnels = PackedVector2Array(0, 1, 1, 2, 2, 3)
+exit_turn = 0.0
+noise_seed = 44
+wall = ExtResource("x2")
+floor_look = ExtResource("x3")
+chest_rooms = PackedInt32Array(1, 2)
+gem_rooms = PackedInt32Array(1, 2, 2)
+gem_scene = ExtResource("x4")
+chest_scene = ExtResource("x5")
+guards = Array[ExtResource("x1")]([ExtResource("x6")])
+guard_rooms = PackedInt32Array(2)
+props = Array[ExtResource("x0")]([SubResource("p1"), SubResource("p2"), SubResource("p3"), SubResource("p4"), SubResource("p5"), SubResource("p6"), SubResource("p7"), SubResource("p8")])
+prize = ExtResource("x12")
+prize_room = 3
+prize_scene = ExtResource("x13")
+ambient = Color(0.42, 0.48, 0.68, 1)
+ambient_energy = 1.6
+tunnel_width = 4.2
+tunnel_height = 4.0

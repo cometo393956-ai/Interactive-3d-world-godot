@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="GraphicsConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/config/graphics_config.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+title = "High"
+scale = 1.0
+msaa = 1
+detail_loss = 1.0
+sun_shadow = 4096
+lamp_shadow = 4096
+shadow_softness = 3
+shadow_reach = 1.0
+fog_grid = Vector2i(64, 64)

@@ -39,7 +39,7 @@ var _player: Player
 func setup(player: Player) -> void:
 	_player = player
 	_build()
-	_player.gun.fired.connect(func(_end: Vector3, _normal: Vector3, _hit: bool) -> void: _play(&"Shoot"))
+	_player.gun.shot_done.connect(func(_hit: bool) -> void: _play(&"Shoot"))
 	_player.gun.reload_started.connect(func() -> void: _play(&"Reload"))
 	_player.was_hit.connect(func(_hit: Hit) -> void: _play(&"Hurt"))
 	_player.died.connect(func() -> void: _tree.set("parameters/Life/transition_request", "dead"))
