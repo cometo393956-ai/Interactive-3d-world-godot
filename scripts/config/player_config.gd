@@ -50,6 +50,22 @@ extends Resource
 ## Mouse speed while aiming, compared with exploring.
 @export var aim_sensitivity_scale := 0.6
 
+@export_group("In a tree")
+## Seconds to climb up or down.
+@export var climb_time := 3.0
+## He steps down this far from the trunk.
+@export var climb_gap := 0.6
+## On the branch, compared with the ground: recoil, how much the gun lags
+## behind the view, field of view while aiming, and mouse speed while aiming.
+@export var tree_recoil := 0.45
+@export var tree_sway := 0.2
+@export var tree_zoom := 0.68
+@export var tree_sensitivity := 0.7
+## Degrees he can look down there, to shoot at the foot of the trunk.
+@export var tree_min_pitch := -88.0
+## When monsters shake him off.
+@export var fall_damage := 20.0
+
 @export_group("Hip fire")
 ## How fast Alex turns to the crosshair when he fires from the hip.
 @export var hip_turn_speed := 25.0

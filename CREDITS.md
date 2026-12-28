@@ -59,6 +59,7 @@ icicles and the icon were made for this project.
   https://opengameart.org/content/4-dry-snow-steps, made softer and mixed for this project
 - Creaking trees: *Tree Creaking* by AntumDeluge, from a recording by Department64, CC0,
   https://opengameart.org/content/tree-creaking, cut and slowed for this project
+- Blows on a tree: made for this project, like Alex's climbing and sitting clips
 
 ## Tools
 - Godot Engine 4.8, MIT licence, https://godotengine.org/license

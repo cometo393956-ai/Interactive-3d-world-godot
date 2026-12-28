@@ -9,7 +9,7 @@ var target: Interactable
 
 
 func _physics_process(_delta: float) -> void:
-	target = null if _player.is_dead() else _find()
+	target = null if _player.is_dead() or _player.climber.is_moving() else _find()
 	if _player.input.take_interact() and target != null and target.is_usable:
 		target.used.emit()
 

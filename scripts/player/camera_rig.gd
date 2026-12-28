@@ -7,6 +7,7 @@ const HIDE_BODY_DISTANCE := 0.9
 const WORLD_LAYER := 1
 const ALIGN_SPEED := 25.0
 const SIGHT_RANGE := 220.0
+const ZOOM_SPEED := 8.0
 # Closer than this the correction would swing the view too far.
 const ALIGN_MIN_DISTANCE := 2.0
 
@@ -19,6 +20,7 @@ var _player: Player
 var _config: PlayerConfig
 var _distance_ratio := 1.0
 var _was_aiming := false
+var _zoom := 1.0
 # Extra pitch (x) and yaw (y) on top of where the player looks.
 var _recoil := Vector2.ZERO
 var _align := Vector2.ZERO
@@ -48,10 +50,12 @@ func _process(delta: float) -> void:
 	_align *= exp(-ALIGN_SPEED * delta)
 	_recoil *= exp(-_player.gun.config.recoil_recovery * delta)
 
-	var sensitivity := _config.mouse_sensitivity * lerpf(1.0, _config.aim_sensitivity_scale, aim_blend)
+	var is_perched := _player.is_perched()
+	var aim_speed := _config.aim_sensitivity_scale * (_config.tree_sensitivity if is_perched else 1.0)
+	var sensitivity := _config.mouse_sensitivity * lerpf(1.0, aim_speed, aim_blend)
 	var look := _player.input.take_look() * deg_to_rad(sensitivity)
 	yaw = wrapf(yaw - look.x, -PI, PI)
-	pitch = clampf(pitch - look.y, deg_to_rad(_config.min_pitch), deg_to_rad(_config.max_pitch))
+	pitch = clampf(pitch - look.y, deg_to_rad(_config.tree_min_pitch if is_perched else _config.min_pitch), deg_to_rad(_config.max_pitch))
 
 	var view := view_basis()
 	var feet := _player.get_global_transform_interpolated().origin
@@ -69,7 +73,8 @@ func _process(delta: float) -> void:
 	var slide := smoothstep(0.0, 1.0, aim_blend)
 	var reach := _distance_ratio * (1.0 - slide)
 	camera.global_transform = Transform3D(view, pivot + offset * reach)
-	camera.fov = lerpf(_config.field_of_view, _player.gun.config.aim_field_of_view, slide)
+	_zoom = lerpf(_zoom, _config.tree_zoom if is_perched else 1.0, 1.0 - exp(-ZOOM_SPEED * delta))
+	camera.fov = lerpf(_config.field_of_view, _player.gun.config.aim_field_of_view * _zoom, slide)
 	_player.set_body_visible(offset.length() * reach > HIDE_BODY_DISTANCE)
 
 

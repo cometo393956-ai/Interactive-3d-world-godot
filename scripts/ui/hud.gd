@@ -13,6 +13,7 @@ const SLEEP_TIME := 2.0
 @export var clock: GameClock
 @export var house: House
 @export var watch: NightWatch
+@export var forest: Forest
 
 var _elapsed := 0.0
 var _frames := 0
@@ -40,6 +41,8 @@ func _ready() -> void:
 	$Bars/House.health = house.health
 	$Bars/Door.health = house.door.health
 	house.struck.connect(_show_alarm)
+	for tree in forest.climb_trees:
+		tree.struck.connect(_show_grip)
 	watch.announced.connect(_show_news)
 	watch.slept.connect(_show_sleep)
 	watch.ended.connect(func(_won: bool, _reason: String) -> void: hide())
@@ -61,6 +64,16 @@ func _show_news(text: String) -> void:
 
 func _show_alarm(_damage: float, at: Vector3) -> void:
 	_alarm.text = "Monsters are hitting the %s!" % house.place_name(at)
+	_alarm_left = ALARM_TIME
+
+
+func _show_grip(grip: float) -> void:
+	if grip <= 0.0:
+		_alarm.text = "They shook you out of the tree!"
+	elif grip < 0.3:
+		_alarm.text = "You are losing your hold! %d%%" % ceili(grip * 100.0)
+	else:
+		_alarm.text = "Monsters are hitting your tree! Hold: %d%%" % ceili(grip * 100.0)
 	_alarm_left = ALARM_TIME
 
 

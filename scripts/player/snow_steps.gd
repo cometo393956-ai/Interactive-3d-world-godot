@@ -47,6 +47,10 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	_quiet = maxf(_quiet - delta, 0.0)
+	if _player.climber.tree != null:
+		_fall_speed = 0.0
+		_is_lifted.fill(true)
+		return
 	if not _player.is_on_floor():
 		_fall_speed = maxf(-_player.velocity.y, 0.0)
 		_is_lifted.fill(true)

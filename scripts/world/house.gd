@@ -52,13 +52,16 @@ func can_hear_inside(from: Vector3) -> bool:
 
 ## The best place to attack from: the door first, then the closest wall that
 ## is not crowded. An open door is only of use when the prey is inside.
-func claim_spot(monster: Node3D, prey_is_inside: bool) -> Marker3D:
+## blocked: a spot it could not get to.
+func claim_spot(monster: Node3D, prey_is_inside: bool, blocked: Marker3D = null) -> Marker3D:
 	release_spot(monster)
 	if is_inside(monster.global_position) and not door.is_passable():
 		return _inner_spot # Shut in: break out.
 	var best: Marker3D = null
 	var best_cost := INF
 	for spot: Marker3D in _spots:
+		if spot == blocked:
+			continue
 		var cost := spot.global_position.distance_to(monster.global_position)
 		var users := _claims.values().count(spot)
 		if spot in _door_spots:

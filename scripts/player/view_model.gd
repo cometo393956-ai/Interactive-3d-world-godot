@@ -22,6 +22,7 @@ var _sway := Vector2.ZERO
 var _last_view := Vector2.ZERO
 
 @onready var _rig: CameraRig = $"../.."
+@onready var _player: Player = owner
 
 
 func _ready() -> void:
@@ -44,6 +45,8 @@ func _process(delta: float) -> void:
 	var turned := Vector2(angle_difference(_last_view.x, view.x), view.y - _last_view.y)
 	_last_view = view
 	var pull := (turned / maxf(delta, 0.001) * SWAY * 10.0).limit_length(MAX_SWAY)
+	if _player.is_perched():
+		pull *= _player.config.tree_sway
 	_sway = _sway.lerp(pull, 1.0 - exp(-10.0 * delta))
 
 	var dip := sin(gun.reload_progress() * PI) if gun.is_reloading() else 0.0

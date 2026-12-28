@@ -33,8 +33,8 @@ func crossing(from: Vector3, to: Vector3) -> float:
 	var way := Vector2(to.x - from.x, to.z - from.z)
 	var gap := Vector2(position.x - from.x, position.z - from.z)
 	var along := clampf(gap.dot(way) / maxf(way.length_squared(), 0.001), 0.0, 1.0)
-	var reach := sort.crown_radius * size
+	var height := (lerpf(from.y, to.y, along) - position.y) / size
+	var reach := (sort.crown_radius if height > sort.crown_from else sort.trunk_radius + 0.2) * size
 	if gap.distance_squared_to(way * along) > reach * reach:
 		return -1.0
-	var height := (lerpf(from.y, to.y, along) - position.y) / size
 	return along if height > 0.0 and height < sort.crown_to else -1.0

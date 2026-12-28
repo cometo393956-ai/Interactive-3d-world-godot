@@ -151,11 +151,12 @@ pack = NodePath("../VillaMonsters")
 house = NodePath("../House")
 player = NodePath("../Player")
 
-[node name="Hud" parent="." node_paths=PackedStringArray("player", "clock", "house", "watch") instance=ExtResource("4")]
+[node name="Hud" parent="." node_paths=PackedStringArray("player", "clock", "house", "watch", "forest") instance=ExtResource("4")]
 player = NodePath("../Player")
 clock = NodePath("../Clock")
 house = NodePath("../House")
 watch = NodePath("../NightWatch")
+forest = NodePath("../Forest")
 
 [node name="PauseMenu" parent="." instance=ExtResource("5")]
 

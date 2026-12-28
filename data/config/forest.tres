@@ -17,4 +17,5 @@ trail_width = 6.0
 glow_trees = PackedVector2Array(37, 21, -52, 0, 20, -58, 47, 77, 85, -25, -80, -82, -101, 40)
 glow_light = 4.0
 twisted_trees = 12
+giants = PackedVector4Array(-60, 20, -35, 42, 36, 44, -28, 36, 4, -68, 0, -10, -76, -12, -66, 60)
 wind = Vector2(0.25, 1)

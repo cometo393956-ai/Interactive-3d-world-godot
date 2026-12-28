@@ -43,6 +43,21 @@ extends Resource
 @export var creak_pause := Vector2(4.0, 11.0)
 @export var creak_range := 32.0
 
+@export_group("Climbable trees")
+## Where the giants stand (x, z), and the spot Alex looks at from the
+## branch (x, z). No trees grow just in front of him on that side.
+@export var giants := PackedVector4Array()
+## Alex sits here: metres along the branch, and its height.
+@export var seat := Vector2(2.2, 6.63)
+## He can start to climb this far from the bark.
+@export var climb_reach := 1.9
+## Blows on the trunk until he falls.
+@export var hits_to_fall := 60.0
+## Blows forgotten per second once they stop.
+@export var grip_recovery := 4.0
+## Degrees the view jumps when a blow lands. Keep it small: he has to aim.
+@export var hit_jolt := 0.25
+
 @export_group("Movement")
 ## Wind with the least and the heaviest snowfall, 0 to 1.
 @export var wind := Vector2(0.25, 1.0)

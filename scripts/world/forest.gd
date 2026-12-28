@@ -7,7 +7,6 @@ extends StaticBody3D
 
 const PATCH := 40.0
 const CELL := 3.0
-const TRUNK_HEIGHT := 3.0
 const EDGE := 6.0
 # Little firs beside the big ones. They have no trunk to walk into.
 const YOUNG := Vector2(0.12, 0.34)
@@ -20,6 +19,10 @@ const SHOT_TREES := 3
 const TWIST_GAP := 4.0
 # The largest `room` of any sort.
 const MOST_ROOM := 6.0
+# How far the view from a giant is kept open, and how far to each side.
+const SIGHTS := Vector2(45.0, 9.0)
+# Shrubs keep this far from a giant's trunk, over its roots.
+const ROOT_ROOM := 4.0
 # Branches reach this far into the view from trees beside it.
 const CROWN_ROOM := 4.0
 
@@ -35,11 +38,15 @@ const CROWN_ROOM := 4.0
 @export var glow_trees: PlantConfig
 @export var twisted_trees: PlantConfig
 @export var shrubs: PlantConfig
+@export var giants: PlantConfig
+@export var climb_scene: PackedScene
 @export var glow_scene: PackedScene
 
 var trees: Array[Plant] = []
 var bushes: Array[Plant] = []
 var twisted: Array[Plant] = []
+## The giants Alex can climb.
+var climb_trees: Array[ClimbTree] = []
 ## Seconds since the start, for the shaders' shakes.
 var now := 0.0
 
@@ -70,10 +77,13 @@ func _ready() -> void:
 	_set_noise(_groups, 11, 1.0 / config.group_distance, 2)
 	_set_noise(_species, 12, 0.4 / config.group_distance, 1)
 	_set_noise(_bend, 13, 0.03, 1)
+	_grow_giants()
 	_grow_special()
 	_grow_trees()
 	_grow_shrubs()
 	_draw_all()
+	for tree in climb_trees:
+		tree.struck.connect(func(_grip: float) -> void: player.jolt(config.hit_jolt))
 	player.gun.fired.connect(_on_shot)
 
 
@@ -127,6 +137,30 @@ func is_in_view(spot: Vector2) -> bool:
 		return false
 	var half := maxf(config.lane_width * 0.5, config.villa_half_width * along / _villa.length()) + CROWN_ROOM
 	return absf(spot.dot(way.orthogonal())) < half
+
+
+## Bends a tree that way and shakes snow out of it.
+func shake_tree(tree: Plant, way: Vector3, strength: float, bits: Vector2i) -> void:
+	tree.shake(Vector2(way.x, way.z).normalized(), strength, now)
+	_snow.drop(tree, bits)
+
+
+func _grow_giants() -> void:
+	var mesh := _meshes_of(giants)[0]
+	for place in config.giants:
+		var foot := Vector2(place.x, place.y)
+		# He sits across the branch. It points away from the villa, so that
+		# its leaves do not hide the walls.
+		var branch := (Vector2(place.z, place.w) - foot).normalized().orthogonal()
+		if branch.dot(_villa - foot) > 0.0:
+			branch = -branch
+		var turn := atan2(-branch.y, branch.x)
+		var plant := _plant(giants, mesh, foot, 1.0, turn)
+		_make_solid(plant)
+		var tree: ClimbTree = climb_scene.instantiate()
+		tree.setup(self, plant, player, turn)
+		add_child(tree)
+		climb_trees.append(tree)
 
 
 func _grow_special() -> void:
@@ -207,7 +241,7 @@ func _grow_shrubs() -> void:
 			if is_in_view(spot):
 				size = minf(size, 0.7)
 			if spot.length() < config.shrub_clear_radius or not _is_on_land(spot) or not _is_outside_villa(spot, 1.5) \
-					or trail_gap(spot) < config.trail_width * 0.4:
+					or trail_gap(spot) < config.trail_width * 0.4 or _is_on_roots(spot):
 				continue
 			var plant := _draw_later(shrubs, mesh, spot, size, turn, ground.slope_at(spot))
 			bushes.append(plant)
@@ -217,7 +251,23 @@ func _grow_shrubs() -> void:
 func _may_stand(spot: Vector2) -> bool:
 	return _is_on_land(spot) and spot.length() > config.clear_radius and not is_in_view(spot) \
 			and trail_gap(spot) > config.trail_width * 0.5 and _is_outside_villa(spot, 4.0) \
-			and not ground.is_taken(spot)
+			and not ground.is_taken(spot) and not _is_in_sights(spot)
+
+
+## In front of Alex when he sits in one of the giants.
+func _is_in_sights(spot: Vector2) -> bool:
+	for place in config.giants:
+		var foot := Vector2(place.x, place.y)
+		var way := (Vector2(place.z, place.w) - foot).normalized()
+		var along := (spot - foot).dot(way)
+		if along > 0.0 and along < SIGHTS.x and absf((spot - foot).dot(way.orthogonal())) < minf(along * 0.4 + 2.0, SIGHTS.y):
+			return true
+	return false
+
+
+func _is_on_roots(spot: Vector2) -> bool:
+	return climb_trees.any(func(tree: ClimbTree) -> bool:
+		return Vector2(tree.position.x, tree.position.z).distance_to(spot) < ROOT_ROOM)
 
 
 ## This far outside the villa's walls, or farther.
@@ -251,7 +301,7 @@ func _plant(sort: PlantConfig, mesh: Mesh, spot: Vector2, size: float, turn: flo
 func _make_solid(plant: Plant) -> void:
 	var trunk := CylinderShape3D.new()
 	trunk.radius = plant.sort.trunk_radius * plant.size
-	trunk.height = TRUNK_HEIGHT * maxf(plant.size, 1.0)
+	trunk.height = plant.sort.trunk_height * maxf(plant.size, 1.0)
 	var shape := CollisionShape3D.new()
 	shape.shape = trunk
 	shape.position = plant.position + Vector3.UP * trunk.height * 0.5
@@ -332,9 +382,10 @@ func _on_shot(end: Vector3, _normal: Vector3, _hit: bool) -> void:
 	# A little farther, so that the trunk it stopped in counts.
 	var to := end + way * 0.5
 	var hit: Array[Array] = []
+	var own := player.climber.tree
 	for tree in trees + bushes:
 		var along := tree.crossing(from, to)
-		if along >= 0.0:
+		if along >= 0.0 and not (own != null and tree.position == own.position):
 			hit.append([along, tree])
 	hit.sort_custom(func(a: Array, b: Array) -> bool: return a[0] < b[0])
 	for i in mini(hit.size(), SHOT_TREES):

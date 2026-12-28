@@ -17,6 +17,7 @@ extends Resource
 @export_group("At size 1")
 ## Radius of the solid trunk. 0 stops nobody.
 @export var trunk_radius := 0.25
+@export var trunk_height := 3.0
 ## Where the branches begin and end, and how far out they reach.
 @export var crown_from := 1.0
 @export var crown_to := 7.0

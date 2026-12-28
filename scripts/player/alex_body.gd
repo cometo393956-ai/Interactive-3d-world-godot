@@ -18,9 +18,15 @@ const MIX_SPEED := 10.0
 const RAISE_SPEED := 18.0
 # Steps and bumps take him off the ground for less than this.
 const AIR_DELAY := 0.1
+const CLIMB_SPEED := 7.0
 const MAX_PITCH := deg_to_rad(60.0)
 
+## Climbing and sitting in a tree.
+@export var tree_clips: AnimationLibrary
+
 var _tree: AnimationTree
+var _in_tree := 0.0
+var _sits := 0.0
 var _speed := 0.0
 var _strafe := Vector2.ZERO
 var _crouch := 0.0
@@ -53,6 +59,11 @@ func _process(delta: float) -> void:
 	var is_armed := _player.is_aiming or _player.is_hip_firing
 	_armed = lerpf(_armed, 1.0 if is_armed else 0.0, 1.0 - exp(-RAISE_SPEED * delta))
 
+	var climber := _player.climber
+	_in_tree = lerpf(_in_tree, 1.0 if climber.tree != null else 0.0, 1.0 - exp(-CLIMB_SPEED * delta))
+	_sits = lerpf(_sits, 1.0 if climber.is_on_branch() else 0.0, 1.0 - exp(-CLIMB_SPEED * delta))
+	_tree.set("parameters/InTree/blend_amount", _in_tree)
+	_tree.set("parameters/TreePose/blend_amount", _sits)
 	_tree.set("parameters/Move/blend_position", _speed)
 	_tree.set("parameters/MovePace/scale", ClipTree.pace(_speed, STRIDES, IDLE_TIME))
 	_tree.set("parameters/Sneak/blend_position", _speed)
@@ -80,6 +91,12 @@ func _build() -> void:
 	clips.add(&"AirClip", clips.clip(&"Air"))
 	clips.add(&"Air", AnimationNodeBlend2.new(), [&"Crouch", &"AirClip"])
 
+	(find_child("AnimationPlayer") as AnimationPlayer).add_animation_library(&"tree", tree_clips)
+	clips.add(&"ClimbClip", clips.clip(&"tree/Climb"))
+	clips.add(&"SitClip", clips.clip(&"tree/Sit"))
+	clips.add(&"TreePose", AnimationNodeBlend2.new(), [&"ClimbClip", &"SitClip"])
+	clips.add(&"InTree", AnimationNodeBlend2.new(), [&"Air", &"TreePose"])
+
 	# From the chest up he points the rifle where the player looks.
 	var pitch := AnimationNodeBlendSpace1D.new()
 	pitch.add_blend_point(clips.clip(&"AimDown"), -1.0, -1, &"down")
@@ -88,7 +105,7 @@ func _build() -> void:
 	clips.add(&"Pitch", pitch)
 	var raised := AnimationNodeBlend2.new()
 	clips.only_from(raised, &"spine_02")
-	clips.add(&"Raise", raised, [&"Air", &"Pitch"])
+	clips.add(&"Raise", raised, [&"InTree", &"Pitch"])
 	clips.only_from(clips.add_shot(&"Reload", &"Reload", &"Raise", false, 0.12, 0.2), &"spine_02")
 	clips.add_shot(&"Shoot", &"ShootAdd", &"Reload", true, 0.0, 0.05)
 	clips.add_shot(&"Hurt", &"HitAdd", &"Shoot", true)
