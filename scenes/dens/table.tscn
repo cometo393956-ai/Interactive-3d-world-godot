@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/props/WoodenTable_03.gltf" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/dens/candles.tscn" id="2"]
+
+[node name="TableWithCandles" type="Node3D"]
+
+[node name="Table" parent="." instance=ExtResource("1")]
+
+[node name="Candles" parent="." instance=ExtResource("2")]
+position = Vector3(0.1, 0.83, 0)

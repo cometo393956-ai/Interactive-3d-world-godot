@@ -26,6 +26,8 @@ var is_crouching := false
 var is_aiming := false
 ## Firing in third person, or just did: Alex faces the crosshair.
 var is_hip_firing := false
+## Below 1 in deep mud.
+var ground_slows := 1.0
 
 var _spawn: Transform3D
 var _height: float
@@ -126,6 +128,12 @@ func take_hit(hit: Hit) -> void:
 	was_hit.emit(hit)
 
 
+## Loses health without a blow, as in the clouds.
+func drain(amount: float) -> void:
+	_unhurt = 0.0
+	health.lose(amount)
+
+
 ## Monsters shook him out of his tree.
 func shake_off(tree: ClimbTree) -> void:
 	var out := Vector3.FORWARD.rotated(Vector3.UP, climber.facing(_camera_rig.yaw))
@@ -198,6 +206,13 @@ func shot_direction() -> Vector3:
 	# The camera is beside Alex, so go through the point it sees.
 	var gap := _camera_rig.point_ahead(forward, eye_position()) - eye_position()
 	return gap.normalized() if gap.length() > MIN_SHOT_GAP else forward
+
+
+## Turns him and the camera at once.
+func look_along(yaw: float) -> void:
+	_camera_rig.yaw = yaw
+	_camera_rig.pitch = 0.0
+	_visual.rotation.y = yaw
 
 
 func set_body_visible(value: bool) -> void:
@@ -286,7 +301,7 @@ func _current_speed() -> float:
 		return config.aim_speed
 	if is_hip_firing:
 		return config.walk_speed
-	return (config.sprint_speed if input.sprint else config.walk_speed) * effects.speed_scale()
+	return (config.sprint_speed if input.sprint else config.walk_speed) * effects.speed_scale() * ground_slows
 
 
 func _turn_to(yaw: float, speed: float, delta: float) -> void:

@@ -1,0 +1,102 @@
+[gd_resource type="Resource" script_class="DenConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/config/den_config.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/config/den_prop.gd" id="x0"]
+[ext_resource type="Script" path="res://scripts/config/monster_config.gd" id="x1"]
+[ext_resource type="Material" path="res://assets/materials/cavewall.tres" id="x2"]
+[ext_resource type="Material" path="res://assets/materials/cavefloor.tres" id="x3"]
+[ext_resource type="PackedScene" path="res://scenes/dens/gem_vein.tscn" id="x4"]
+[ext_resource type="PackedScene" path="res://scenes/dens/chest.tscn" id="x5"]
+[ext_resource type="PackedScene" path="res://scenes/dens/lost_page.tscn" id="x6"]
+[ext_resource type="Resource" path="res://data/monsters/goblin.tres" id="x7"]
+[ext_resource type="PackedScene" path="res://scenes/dens/torch.tscn" id="x8"]
+[ext_resource type="PackedScene" path="res://scenes/dens/campfire.tscn" id="x9"]
+[ext_resource type="PackedScene" path="res://assets/models/cave/pole.gltf" id="x10"]
+[ext_resource type="PackedScene" path="res://assets/models/cave/bones.gltf" id="x11"]
+[ext_resource type="PackedScene" path="res://assets/models/cave/stalagmite.gltf" id="x12"]
+
+[sub_resource type="Resource" id="p1"]
+script = ExtResource("x0")
+scene = ExtResource("x8")
+place = 0
+count = Vector2i(2, 3)
+scale = Vector2(1, 1)
+height = 1.55
+gap = 0.1
+solid = 0.0
+
+[sub_resource type="Resource" id="p2"]
+script = ExtResource("x0")
+scene = ExtResource("x9")
+place = 1
+count = Vector2i(1, 1)
+scale = Vector2(1, 1)
+height = 0.0
+gap = 0.8
+solid = 0.6
+rooms = PackedInt32Array(1, 4)
+
+[sub_resource type="Resource" id="p3"]
+script = ExtResource("x0")
+scene = ExtResource("x10")
+place = 0
+count = Vector2i(1, 3)
+scale = Vector2(0.9, 1.1)
+height = 0.0
+gap = 1.1
+solid = 0.0
+
+[sub_resource type="Resource" id="p4"]
+script = ExtResource("x0")
+scene = ExtResource("x11")
+place = 1
+count = Vector2i(1, 2)
+scale = Vector2(0.9, 1.2)
+height = 0.0
+gap = 0.8
+solid = 0.0
+
+[sub_resource type="Resource" id="p5"]
+script = ExtResource("x0")
+scene = ExtResource("x12")
+place = 0
+count = Vector2i(2, 4)
+scale = Vector2(0.7, 1.5)
+height = 0.0
+gap = 0.7
+solid = 0.45
+
+[sub_resource type="Resource" id="p6"]
+script = ExtResource("x0")
+scene = ExtResource("x12")
+place = 2
+count = Vector2i(3, 6)
+scale = Vector2(0.6, 1.3)
+height = 0.0
+gap = 0.8
+solid = 0.0
+
+
+[resource]
+script = ExtResource("1")
+id = &"goblin_tunnels"
+title = "Goblin tunnels"
+entry_text = "Enter the goblin tunnels"
+mouth = Vector2(-165, -70)
+mouth_turn = 66.0
+rooms = PackedVector4Array(0, 0, 4.5, 3.6, -3, -16, 6.5, 4.2, 14, -25, 7, 4.4, -18, -27, 6, 3.8, 1, -42, 9, 5.4)
+tunnels = PackedVector2Array(0, 1, 1, 2, 1, 3, 2, 4, 3, 4)
+exit_turn = 0.0
+noise_seed = 3
+wall = ExtResource("x2")
+floor_look = ExtResource("x3")
+chest_rooms = PackedInt32Array(3, 4)
+gem_rooms = PackedInt32Array(2, 3, 4)
+gem_scene = ExtResource("x4")
+chest_scene = ExtResource("x5")
+page = 0
+page_room = 4
+page_scene = ExtResource("x6")
+guards = Array[ExtResource("x1")]([ExtResource("x7"), ExtResource("x7"), ExtResource("x7"), ExtResource("x7"), ExtResource("x7"), ExtResource("x7"), ExtResource("x7"), ExtResource("x7"), ExtResource("x7")])
+guard_rooms = PackedInt32Array(1, 1, 2, 2, 3, 3, 4, 4, 4)
+props = Array[ExtResource("x0")]([SubResource("p1"), SubResource("p2"), SubResource("p3"), SubResource("p4"), SubResource("p5"), SubResource("p6")])

@@ -1,0 +1,105 @@
+[gd_resource type="Resource" script_class="DenConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/config/den_config.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/config/den_prop.gd" id="x0"]
+[ext_resource type="Script" path="res://scripts/config/monster_config.gd" id="x1"]
+[ext_resource type="Material" path="res://assets/materials/darkwall.tres" id="x2"]
+[ext_resource type="Material" path="res://assets/materials/cavefloor.tres" id="x3"]
+[ext_resource type="PackedScene" path="res://scenes/dens/gem_vein.tscn" id="x4"]
+[ext_resource type="PackedScene" path="res://scenes/dens/chest.tscn" id="x5"]
+[ext_resource type="PackedScene" path="res://scenes/dens/lost_page.tscn" id="x6"]
+[ext_resource type="Resource" path="res://data/monsters/spider.tres" id="x7"]
+[ext_resource type="PackedScene" path="res://scenes/dens/mushrooms.tscn" id="x8"]
+[ext_resource type="PackedScene" path="res://assets/models/cave/web.gltf" id="x9"]
+[ext_resource type="PackedScene" path="res://assets/models/cave/eggs.gltf" id="x10"]
+[ext_resource type="PackedScene" path="res://assets/models/cave/bones.gltf" id="x11"]
+[ext_resource type="PackedScene" path="res://assets/models/cave/stalagmite.gltf" id="x12"]
+
+[sub_resource type="Resource" id="p1"]
+script = ExtResource("x0")
+scene = ExtResource("x8")
+place = 0
+count = Vector2i(2, 3)
+scale = Vector2(1, 1.6)
+height = 0.0
+gap = 0.9
+solid = 0.0
+
+[sub_resource type="Resource" id="p2"]
+script = ExtResource("x0")
+scene = ExtResource("x9")
+place = 0
+count = Vector2i(3, 5)
+scale = Vector2(0.8, 1.5)
+height = 1.7
+gap = 0.15
+solid = 0.0
+
+[sub_resource type="Resource" id="p3"]
+script = ExtResource("x0")
+scene = ExtResource("x10")
+place = 0
+count = Vector2i(2, 3)
+scale = Vector2(0.9, 1.5)
+height = 0.0
+gap = 0.95
+solid = 0.0
+
+[sub_resource type="Resource" id="p4"]
+script = ExtResource("x0")
+scene = ExtResource("x11")
+place = 1
+count = Vector2i(1, 2)
+scale = Vector2(0.9, 1.2)
+height = 0.0
+gap = 0.8
+solid = 0.0
+
+[sub_resource type="Resource" id="p5"]
+script = ExtResource("x0")
+scene = ExtResource("x12")
+place = 0
+count = Vector2i(2, 3)
+scale = Vector2(0.7, 1.4)
+height = 0.0
+gap = 0.7
+solid = 0.45
+
+[sub_resource type="Resource" id="p6"]
+script = ExtResource("x0")
+scene = ExtResource("x12")
+place = 2
+count = Vector2i(3, 6)
+scale = Vector2(0.6, 1.4)
+height = 0.0
+gap = 0.8
+solid = 0.0
+
+
+[resource]
+script = ExtResource("1")
+id = &"spider_hollow"
+title = "Spider hollow"
+entry_text = "Enter the spider hollow"
+mouth = Vector2(-90, -310)
+mouth_turn = 26.0
+rooms = PackedVector4Array(0, 0, 4.5, 3.4, -4, -17, 6.5, 4.6, -20, -26, 6, 4.2, 8, -31, 7, 5, -8, -44, 9.5, 6.5)
+tunnels = PackedVector2Array(0, 1, 1, 2, 1, 3, 2, 4, 3, 4)
+exit_turn = 0.0
+noise_seed = 31
+wall = ExtResource("x2")
+floor_look = ExtResource("x3")
+chest_rooms = PackedInt32Array(2, 4)
+gem_rooms = PackedInt32Array(3, 4)
+gem_scene = ExtResource("x4")
+chest_scene = ExtResource("x5")
+page = 2
+page_room = 4
+page_scene = ExtResource("x6")
+guards = Array[ExtResource("x1")]([ExtResource("x7"), ExtResource("x7"), ExtResource("x7"), ExtResource("x7"), ExtResource("x7"), ExtResource("x7"), ExtResource("x7"), ExtResource("x7"), ExtResource("x7"), ExtResource("x7")])
+guard_rooms = PackedInt32Array(1, 1, 2, 2, 3, 3, 4, 4, 4, 4)
+props = Array[ExtResource("x0")]([SubResource("p1"), SubResource("p2"), SubResource("p3"), SubResource("p4"), SubResource("p5"), SubResource("p6")])
+ambient = Color(0.42, 0.4, 0.55, 1)
+ambient_energy = 1.7
+haze = Color(0.03, 0.025, 0.045, 1)
+haze_density = 0.03

@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/props/marble_bust_01.gltf" id="1"]
+[ext_resource type="Material" path="res://assets/materials/portalstone.tres" id="2"]
+
+[sub_resource type="BoxMesh" id="s1"]
+material = ExtResource("2")
+size = Vector3(0.5, 0.95, 0.5)
+
+[node name="SickLamp" type="Node3D"]
+
+[node name="Bust" parent="." instance=ExtResource("1")]
+position = Vector3(0, 0.95, 0)
+scale = Vector3(1.7, 1.7, 1.7)
+
+[node name="Plinth" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.475, 0)
+mesh = SubResource("s1")

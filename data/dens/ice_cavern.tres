@@ -1,0 +1,88 @@
+[gd_resource type="Resource" script_class="DenConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/config/den_config.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/config/den_prop.gd" id="x0"]
+[ext_resource type="Script" path="res://scripts/config/monster_config.gd" id="x1"]
+[ext_resource type="Material" path="res://assets/materials/icewall.tres" id="x2"]
+[ext_resource type="Material" path="res://assets/materials/icefloor.tres" id="x3"]
+[ext_resource type="PackedScene" path="res://scenes/dens/gem_vein.tscn" id="x4"]
+[ext_resource type="PackedScene" path="res://scenes/dens/chest.tscn" id="x5"]
+[ext_resource type="Resource" path="res://data/monsters/frost_spider.tres" id="x6"]
+[ext_resource type="PackedScene" path="res://scenes/dens/crystals.tscn" id="x7"]
+[ext_resource type="PackedScene" path="res://assets/models/cave/icecolumn.gltf" id="x8"]
+[ext_resource type="PackedScene" path="res://assets/models/cave/bones.gltf" id="x9"]
+
+[sub_resource type="Resource" id="p1"]
+script = ExtResource("x0")
+scene = ExtResource("x7")
+place = 0
+count = Vector2i(2, 3)
+scale = Vector2(0.9, 1.6)
+height = 0.0
+gap = 0.9
+solid = 0.4
+
+[sub_resource type="Resource" id="p2"]
+script = ExtResource("x0")
+scene = ExtResource("x8")
+place = 0
+count = Vector2i(3, 5)
+scale = Vector2(0.8, 1.8)
+height = 0.0
+gap = 0.8
+solid = 0.4
+
+[sub_resource type="Resource" id="p3"]
+script = ExtResource("x0")
+scene = ExtResource("x8")
+place = 2
+count = Vector2i(5, 9)
+scale = Vector2(0.6, 1.5)
+height = 0.0
+gap = 0.8
+solid = 0.0
+
+[sub_resource type="Resource" id="p4"]
+script = ExtResource("x0")
+scene = ExtResource("x8")
+place = 1
+count = Vector2i(1, 2)
+scale = Vector2(1, 1.6)
+height = 0.0
+gap = 0.8
+solid = 0.45
+
+[sub_resource type="Resource" id="p5"]
+script = ExtResource("x0")
+scene = ExtResource("x9")
+place = 1
+count = Vector2i(0, 1)
+scale = Vector2(0.9, 1.2)
+height = 0.0
+gap = 0.8
+solid = 0.0
+
+
+[resource]
+script = ExtResource("1")
+id = &"ice_cavern"
+title = "Ice cavern"
+entry_text = "Enter the ice cavern"
+mouth = Vector2(296, 172)
+mouth_turn = -128.0
+rooms = PackedVector4Array(0, 0, 5, 4, 3, -18, 7.5, 6, -15, -28, 7, 5.5, 14, -38, 10, 8)
+tunnels = PackedVector2Array(0, 1, 1, 2, 1, 3, 2, 3)
+exit_turn = 0.0
+noise_seed = 22
+wall = ExtResource("x2")
+floor_look = ExtResource("x3")
+chest_rooms = PackedInt32Array(2, 3)
+gem_rooms = PackedInt32Array(1, 2, 3, 3)
+gem_scene = ExtResource("x4")
+chest_scene = ExtResource("x5")
+guards = Array[ExtResource("x1")]([ExtResource("x6"), ExtResource("x6"), ExtResource("x6"), ExtResource("x6"), ExtResource("x6"), ExtResource("x6"), ExtResource("x6")])
+guard_rooms = PackedInt32Array(1, 1, 2, 2, 3, 3, 3)
+props = Array[ExtResource("x0")]([SubResource("p1"), SubResource("p2"), SubResource("p3"), SubResource("p4"), SubResource("p5")])
+ambient = Color(0.55, 0.68, 0.85, 1)
+ambient_energy = 0.9
+haze = Color(0.07, 0.11, 0.16, 1)

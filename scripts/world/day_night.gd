@@ -15,12 +15,23 @@ const MIN_LIGHT := 0.001
 @export var villa_fog: LowFog
 @export var weather: Weather
 
+## The cave or the rooms Alex is in. Null under the open sky.
+var indoors: DenConfig:
+	set(value):
+		indoors = value
+		_sky_left = 0.0
+		snowfall.visible = value == null
+		_air.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR if value != null else Environment.AMBIENT_SOURCE_SKY
+		_air.reflected_light_source = Environment.REFLECTION_SOURCE_DISABLED if value != null else Environment.REFLECTION_SOURCE_BG
+		_air.ambient_light_color = value.ambient if value != null else _open_ambient
+
 var _sky_left := 0.0
 
 @onready var _sun: DirectionalLight3D = $Sun
 @onready var _moon: DirectionalLight3D = $Moon
 @onready var _moon_color := _moon.light_color
 @onready var _air: Environment = environment.environment
+@onready var _open_ambient := _air.ambient_light_color
 @onready var _sky: ProceduralSkyMaterial = _air.sky.sky_material
 
 
@@ -36,7 +47,16 @@ func _process(delta: float) -> void:
 		_colour_air()
 
 
+## The colour of the air far away.
+func air_color() -> Color:
+	return _air.fog_light_color
+
+
 func _place_lights() -> void:
+	if indoors != null:
+		_sun.hide()
+		_moon.hide()
+		return
 	var hour := clock.hour
 	var day_length := config.sunset - config.sunrise
 	var sun_way := (hour - config.sunrise) / day_length
@@ -57,6 +77,12 @@ func _place(light: DirectionalLight3D, way: float, height: float, energy: float)
 
 
 func _colour_air() -> void:
+	if indoors != null:
+		_air.ambient_light_energy = indoors.ambient_energy
+		_air.fog_light_color = indoors.haze
+		_air.fog_density = indoors.haze_density
+		_air.volumetric_fog_density = indoors.haze_density
+		return
 	var hour := clock.hour
 	var top := config.sky_top.sample(hour / 24.0)
 	var horizon := config.sky_horizon.sample(hour / 24.0)

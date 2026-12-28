@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/on_ground.gd" id="1"]
+[ext_resource type="Shader" path="res://assets/shaders/lake.gdshader" id="2"]
+
+[sub_resource type="FastNoiseLite" id="s1"]
+frequency = 0.012
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="s2"]
+width = 512
+height = 512
+seamless = true
+noise = SubResource("s1")
+
+[sub_resource type="ShaderMaterial" id="s3"]
+render_priority = 0
+shader = ExtResource("2")
+shader_parameter/drifts = SubResource("s2")
+
+[sub_resource type="PlaneMesh" id="s4"]
+material = SubResource("s3")
+size = Vector2(120.0, 120.0)
+
+[node name="Lake" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Ice" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.06, 0)
+cast_shadow = 0
+mesh = SubResource("s4")

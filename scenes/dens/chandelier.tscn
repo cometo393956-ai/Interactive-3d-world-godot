@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/props/lantern_chandelier_01.gltf" id="1"]
+[ext_resource type="Script" path="res://scripts/effects/flicker.gd" id="2"]
+
+[node name="Chandelier" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1")]
+scale = Vector3(1.6, 1.6, 1.6)
+
+[node name="Light" type="OmniLight3D" parent="."]
+position = Vector3(0, -1.9, 0)
+light_color = Color(1, 0.72, 0.42, 1)
+light_energy = 2.4
+omni_range = 11.0
+omni_attenuation = 1.2
+distance_fade_enabled = true
+distance_fade_begin = 34.0
+distance_fade_length = 8.0
+shadow_enabled = true
+script = ExtResource("2")

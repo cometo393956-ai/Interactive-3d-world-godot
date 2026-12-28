@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="MonsterConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/config/monster_config.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/dens/hall_ghoul.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"hall_ghoul"
+display_name = "Ghoul"
+scene = ExtResource("2")
+max_health = 200.0
+xp = 50
+coins = 10
+wander_speed = 1.0
+chase_speed = 5.2
+acceleration = 18.0
+turn_speed = 9.0
+sight_range = 16.0
+alert_radius = 9.0
+attack_range = 1.9
+attack_damage = 22.0
+attack_push = 5.0
+windup_time = 0.5
+recover_time = 0.7
+corpse_time = 7.0
+is_undead = true

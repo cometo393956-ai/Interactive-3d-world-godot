@@ -1,0 +1,63 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/dens/den_monster.gd" id="1"]
+[ext_resource type="Material" path="res://assets/materials/frost_chitin.tres" id="2"]
+[ext_resource type="Script" path="res://scripts/combat/health.gd" id="3"]
+[ext_resource type="PackedScene" path="res://assets/models/spider/spider.gltf" id="4"]
+[ext_resource type="Script" path="res://scripts/combat/hurtbox.gd" id="5"]
+
+[sub_resource type="CapsuleShape3D" id="s1"]
+radius = 0.5
+height = 1.0
+
+[sub_resource type="CapsuleShape3D" id="s2"]
+radius = 0.5
+height = 1.6
+
+[sub_resource type="SphereShape3D" id="s3"]
+radius = 0.28
+
+[node name="FrostSpider" type="CharacterBody3D"]
+collision_layer = 8
+collision_mask = 1
+floor_max_angle = 1.05
+floor_snap_length = 0.4
+script = ExtResource("1")
+skin = ExtResource("2")
+strike_at = 0.45
+walk_pace = 2.2
+eye_height = 0.6
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("3")
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.5, 0)
+shape = SubResource("s1")
+
+[node name="Model" parent="." instance=ExtResource("4")]
+scale = Vector3(1.2, 1.2, 1.2)
+
+[node name="BodyHurtbox" type="Area3D" parent="." node_paths=PackedStringArray("health")]
+position = Vector3(0, 0.55, -0.2)
+rotation = Vector3(1.5707964, 0, 0)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("5")
+health = NodePath("../Health")
+
+[node name="Shape" type="CollisionShape3D" parent="BodyHurtbox"]
+shape = SubResource("s2")
+
+[node name="HeadHurtbox" type="Area3D" parent="." node_paths=PackedStringArray("health")]
+position = Vector3(0, 0.5, 0.28)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("5")
+health = NodePath("../Health")
+is_head = true
+
+[node name="Shape" type="CollisionShape3D" parent="HeadHurtbox"]
+shape = SubResource("s3")

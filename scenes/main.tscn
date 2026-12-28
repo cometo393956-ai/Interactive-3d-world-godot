@@ -47,6 +47,13 @@
 [ext_resource type="Resource" path="res://data/config/weather.tres" id="61"]
 [ext_resource type="Material" path="res://assets/materials/place_good.tres" id="57"]
 [ext_resource type="Material" path="res://assets/materials/place_bad.tres" id="58"]
+[ext_resource type="Script" path="res://scripts/dens/dens.gd" id="70"]
+[ext_resource type="Resource" path="res://data/config/dens.tres" id="71"]
+[ext_resource type="PackedScene" path="res://scenes/world/cloud_border.tscn" id="72"]
+[ext_resource type="PackedScene" path="res://scenes/world/lake.tscn" id="73"]
+[ext_resource type="PackedScene" path="res://scenes/world/swamp.tscn" id="74"]
+[ext_resource type="PackedScene" path="res://scenes/world/school_portal.tscn" id="75"]
+[ext_resource type="Script" path="res://scripts/ui/page_screen.gd" id="76"]
 
 [sub_resource type="ProceduralSkyMaterial" id="skymat"]
 sky_top_color = Color(0.3, 0.45, 0.68, 1)
@@ -173,8 +180,9 @@ villa = NodePath("../Villa")
 position = Vector3(3, 0.1, 14)
 rotation = Vector3(0, 3.1415927, 0)
 
-[node name="VillaMonsters" type="Node3D" parent="." node_paths=PackedStringArray("clock", "villa", "house", "player", "nav_ground")]
+[node name="VillaMonsters" type="Node3D" parent="." node_paths=PackedStringArray("clock", "villa", "house", "player", "nav_ground", "dens")]
 script = ExtResource("15")
+dens = NodePath("../Dens")
 config = ExtResource("16")
 clock = NodePath("../Clock")
 villa = NodePath("../Villa")
@@ -234,12 +242,43 @@ task = NodePath("../Task")
 ground = NodePath("../TestGround")
 watch = NodePath("../NightWatch")
 
-[node name="Exam" type="Node" parent="." node_paths=PackedStringArray("pack", "house", "player")]
+[node name="Exam" type="Node" parent="." node_paths=PackedStringArray("pack", "house", "player", "dens")]
 script = ExtResource("31")
+dens = NodePath("../Dens")
 config = ExtResource("32")
 pack = NodePath("../VillaMonsters")
 house = NodePath("../House")
 player = NodePath("../Player")
+
+[node name="Lake" parent="." node_paths=PackedStringArray("ground") instance=ExtResource("73")]
+position = Vector3(210, 0, 120)
+ground = NodePath("../TestGround")
+
+[node name="Swamp" parent="." node_paths=PackedStringArray("ground", "player") instance=ExtResource("74")]
+position = Vector3(-270, 0, -150)
+ground = NodePath("../TestGround")
+player = NodePath("../Player")
+
+[node name="SchoolPortal" parent="." node_paths=PackedStringArray("ground") instance=ExtResource("75")]
+position = Vector3(120, 0, -210)
+rotation = Vector3(0, -0.5, 0)
+ground = NodePath("../TestGround")
+
+[node name="CloudBorder" parent="." node_paths=PackedStringArray("ground", "player", "day_night") instance=ExtResource("72")]
+ground = NodePath("../TestGround")
+player = NodePath("../Player")
+day_night = NodePath("../DayNight")
+
+[node name="Dens" type="Node3D" parent="." node_paths=PackedStringArray("clock", "player", "ground", "villa", "exam", "day_night", "pack")]
+script = ExtResource("70")
+config = ExtResource("71")
+clock = NodePath("../Clock")
+player = NodePath("../Player")
+ground = NodePath("../TestGround")
+villa = NodePath("../Villa")
+exam = NodePath("../Exam")
+day_night = NodePath("../DayNight")
+pack = NodePath("../VillaMonsters")
 
 [node name="TestKeys" type="Node" parent="." node_paths=PackedStringArray("clock", "watch", "player")]
 script = ExtResource("33")
@@ -258,7 +297,10 @@ pack = NodePath("../VillaMonsters")
 house = NodePath("../House")
 player = NodePath("../Player")
 
-[node name="Hud" parent="." node_paths=PackedStringArray("player", "clock", "house", "watch", "forest", "exam", "owl", "task", "trap_layer") instance=ExtResource("4")]
+[node name="Hud" parent="." node_paths=PackedStringArray("player", "clock", "house", "watch", "forest", "exam", "owl", "task", "trap_layer", "dens", "border", "portal") instance=ExtResource("4")]
+dens = NodePath("../Dens")
+border = NodePath("../CloudBorder")
+portal = NodePath("../SchoolPortal")
 exam = NodePath("../Exam")
 owl = NodePath("../Owl")
 task = NodePath("../Task")
@@ -277,6 +319,10 @@ player = NodePath("../Player")
 script = ExtResource("41")
 player = NodePath("../Player")
 config = ExtResource("42")
+
+[node name="PageScreen" type="CanvasLayer" parent="." node_paths=PackedStringArray("dens")]
+script = ExtResource("76")
+dens = NodePath("../Dens")
 
 [node name="PauseMenu" parent="." instance=ExtResource("5")]
 

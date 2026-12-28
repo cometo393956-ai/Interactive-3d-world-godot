@@ -1,0 +1,43 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/shaft.gdshader" id="1"]
+
+[sub_resource type="ShaderMaterial" id="s1"]
+render_priority = 2
+shader = ExtResource("1")
+
+[sub_resource type="CylinderMesh" id="s2"]
+material = SubResource("s1")
+top_radius = 0.9
+bottom_radius = 2.6
+height = 13.0
+radial_segments = 24
+rings = 1
+cap_top = false
+cap_bottom = false
+
+[node name="Moonshaft" type="Node3D"]
+
+[node name="Shaft" type="MeshInstance3D" parent="."]
+position = Vector3(0, 6.5, 0)
+cast_shadow = 0
+mesh = SubResource("s2")
+
+[node name="Light" type="SpotLight3D" parent="."]
+position = Vector3(0, 11, 0)
+rotation = Vector3(-1.5707964, 0, 0)
+light_color = Color(0.6, 0.78, 1, 1)
+light_energy = 9.0
+spot_range = 18.0
+spot_angle = 38.0
+spot_attenuation = 0.6
+
+[node name="Bounce" type="OmniLight3D" parent="."]
+position = Vector3(0, 3, 0)
+light_color = Color(0.45, 0.6, 1, 1)
+light_energy = 1.6
+omni_range = 16.0
+omni_attenuation = 1.2
+distance_fade_enabled = true
+distance_fade_begin = 34.0
+distance_fade_length = 8.0

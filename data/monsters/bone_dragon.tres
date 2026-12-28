@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="MonsterConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/config/monster_config.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/dens/bone_dragon.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"bone_dragon"
+display_name = "Bone Dragon"
+scene = ExtResource("2")
+max_health = 3200.0
+xp = 300
+coins = 100
+wander_speed = 1.0
+chase_speed = 3.4
+acceleration = 8.0
+turn_speed = 2.6
+sight_range = 26.0
+alert_radius = 9.0
+attack_range = 4.6
+attack_damage = 45.0
+attack_push = 11.0
+windup_time = 0.75
+recover_time = 0.9
+corpse_time = 20.0
+is_undead = true
+is_boss = true
+stagger_time = 0.0

@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="MonsterConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/config/monster_config.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/dens/spider.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"spider"
+display_name = "Cave Spider"
+scene = ExtResource("2")
+max_health = 110.0
+xp = 40
+coins = 10
+wander_speed = 1.0
+chase_speed = 5.0
+acceleration = 18.0
+turn_speed = 9.0
+sight_range = 16.0
+alert_radius = 9.0
+attack_range = 1.7
+attack_damage = 14.0
+attack_push = 5.0
+windup_time = 0.42
+recover_time = 0.55
+corpse_time = 7.0

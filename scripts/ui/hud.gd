@@ -8,6 +8,7 @@ const NEWS_TIME := 4.0
 const FADE_TIME := 0.8
 const ALARM_TIME := 1.5
 const SLEEP_TIME := 2.0
+const CLOUD_WHITE := 0.82
 
 @export var player: Player
 @export var clock: GameClock
@@ -18,6 +19,9 @@ const SLEEP_TIME := 2.0
 @export var owl: Owl
 @export var task: DailyTask
 @export var trap_layer: TrapLayer
+@export var dens: Dens
+@export var border: CloudBorder
+@export var portal: SchoolPortal
 
 var _elapsed := 0.0
 var _frames := 0
@@ -42,6 +46,11 @@ func _ready() -> void:
 	$Crosshair.setup(player)
 	$Scope.player = player
 	watch.pack.boss_came.connect(_show_boss)
+	portal.spoke.connect(func(text: String) -> void: $Speech.say("The portal", text))
+	dens.boss_woke.connect(_show_boss)
+	dens.said.connect(_show_news)
+	dens.entered.connect(func(den: Den) -> void: _show_news(den.config.title))
+	dens.portal_broken.connect(func() -> void: _show_news("The monster portal is broken! Fewer will attack tonight"))
 	player.gun.ammo_changed.connect(_show_ammo)
 	player.gun.reload_started.connect(func() -> void: _ammo.text = "Reloading")
 	player.gun.ran_dry.connect(func() -> void: _show_alarm_text("No crystals left. Elira sells more by day"))
@@ -78,7 +87,7 @@ func _show_ammo(ammo: int) -> void:
 
 
 ## His health stands at the top of the screen until he is gone.
-func _show_boss(boss: Monster) -> void:
+func _show_boss(boss: Node3D) -> void:
 	$Boss.title = boss.config.display_name
 	$Boss.health = boss.health
 	$Boss.show()
@@ -136,6 +145,9 @@ func _process(delta: float) -> void:
 	_effects.text = player.effects.text()
 	_news_left = maxf(_news_left - delta, 0.0)
 	_news.modulate.a = minf(_news_left / FADE_TIME, 1.0)
+	if border.depth > 0.0:
+		_show_alarm_text("Turn back! The cloud drains your life")
+	$Cloud.color.a = border.depth * CLOUD_WHITE
 	_alarm_left = maxf(_alarm_left - delta, 0.0)
 	_alarm.modulate.a = minf(_alarm_left / FADE_TIME, 1.0)
 	_show_prompt(player.interactor.target)

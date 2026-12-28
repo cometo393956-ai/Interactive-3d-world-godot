@@ -17,6 +17,7 @@ const RANK := 1.6
 @export var house: House
 @export var player: Player
 @export var nav_ground: NavGround
+@export var dens: Dens
 
 ## The monsters live here. False until the walkable ground is known.
 var is_ready := false
@@ -107,6 +108,8 @@ func _gather_attack() -> void:
 		if place >= 0 and most_missing > 0:
 			order.remove_at(place)
 			most_missing -= 1
+	if dens.is_portal_broken():
+		order.resize(order.size() - roundi(tonight.count() * dens.config.portal_share))
 	_mark_attackers(order)
 	if tonight.boss != null:
 		boss = _spawn(tonight.boss, villa.random_spot(player.global_position, config.spawn_distance))

@@ -11,6 +11,8 @@ extends Resource
 ## For never dying. Each time he had to try again costs some of them.
 @export var life_points := 20.0
 @export var points_per_death := 10.0
+## For each of the five lost pages he finds.
+@export var points_per_page := 1
 ## The grade never goes above this.
 @export var most_points := 100
 

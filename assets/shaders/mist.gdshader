@@ -10,6 +10,9 @@ uniform float daylight = 0.5;
 uniform vec3 night_tint : source_color = vec3(0.36, 0.20, 0.50);
 uniform vec3 day_tint : source_color = vec3(0.70, 0.60, 0.88);
 
+// Metres from the eye where a sheet begins to show, and where it shows fully.
+uniform vec2 nears = vec2(22.0, 55.0);
+
 varying flat float seed;
 varying flat float nearness;
 
@@ -17,7 +20,7 @@ void vertex() {
 	vec3 middle = MODEL_MATRIX[3].xyz;
 	seed = fract(middle.x * 0.13 + middle.z * 0.07) * 9.0;
 	vec3 to_eye = CAMERA_POSITION_WORLD - middle;
-	nearness = smoothstep(22.0, 55.0, length(to_eye));
+	nearness = smoothstep(nears.x, nears.y, length(to_eye));
 	vec3 side = normalize(cross(vec3(0.0, 1.0, 0.0), to_eye));
 	vec3 world = middle + side * VERTEX.x + vec3(0.0, VERTEX.y, 0.0);
 	VERTEX = (inverse(MODEL_MATRIX) * vec4(world, 1.0)).xyz;
@@ -32,4 +35,5 @@ void fragment() {
 	float gap = VERTEX.z - behind.z / behind.w;
 	ALBEDO = mix(night_tint, day_tint, clamp(daylight * 1.6, 0.0, 1.0));
 	ALPHA = shape * smoothstep(0.25, 0.75, drift) * thickness * nearness * 0.42 * clamp(gap / 3.0, 0.0, 1.0);
+	ALPHA = min(ALPHA, 0.6);
 }

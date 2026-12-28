@@ -273,8 +273,8 @@ func _strike_body(body: Node3D, damage: float, way: Vector3, push: float, at: Ve
 
 
 func _undead_scale(health: Health) -> float:
-	var monster := health.get_parent() as Monster
-	return config.undead_multiplier if monster != null and monster.config.is_undead else 1.0
+	var kind := health.get_parent().get("config") as MonsterConfig
+	return config.undead_multiplier if kind != null and kind.is_undead else 1.0
 
 
 func _hit(hurtbox: Hurtbox, position: Vector3, direction: Vector3) -> void:

@@ -10,6 +10,7 @@ signal dawned(report: Dictionary)
 @export var pack: VillaMonsters
 @export var house: House
 @export var player: Player
+@export var dens: Dens
 
 var shots := 0
 var hits := 0
@@ -59,8 +60,9 @@ func grade() -> Dictionary:
 		share = dawns.reduce(func(sum: float, dawn: float) -> float: return sum + dawn, 0.0) / dawns.size()
 	var for_house := config.house_points * share
 	var for_life := maxf(config.life_points - deaths * config.points_per_death, 0.0)
-	var total := mini(roundi(for_accuracy + for_house + for_life), config.most_points)
-	return {"accuracy": roundi(for_accuracy), "house": roundi(for_house), "life": roundi(for_life),
+	var for_pages := config.points_per_page * dens.pages().size()
+	var total := mini(roundi(for_accuracy + for_house + for_life) + for_pages, config.most_points)
+	return {"accuracy": roundi(for_accuracy), "house": roundi(for_house), "life": roundi(for_life), "pages": for_pages,
 			"total": total, "words": words_for(total), "claps": total > config.excellent_above}
 
 

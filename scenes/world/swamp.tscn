@@ -1,0 +1,138 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/swamp.gd" id="1"]
+[ext_resource type="Resource" path="res://data/config/swamp.tres" id="2"]
+[ext_resource type="PackedScene" path="res://assets/models/cave/reeds.gltf" id="3"]
+[ext_resource type="Texture2D" path="res://assets/textures/brown_mud_03_diffuse.jpg" id="4"]
+[ext_resource type="Texture2D" path="res://assets/textures/brown_mud_03_normal.jpg" id="5"]
+[ext_resource type="Shader" path="res://assets/shaders/swamp.gdshader" id="6"]
+[ext_resource type="Shader" path="res://assets/shaders/mist.gdshader" id="7"]
+
+[sub_resource type="FastNoiseLite" id="s1"]
+frequency = 0.012
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="s2"]
+width = 512
+height = 512
+seamless = true
+noise = SubResource("s1")
+
+[sub_resource type="ShaderMaterial" id="s3"]
+render_priority = 0
+shader = ExtResource("6")
+shader_parameter/drifts = SubResource("s2")
+shader_parameter/mud = ExtResource("4")
+shader_parameter/mud_normal = ExtResource("5")
+
+[sub_resource type="PlaneMesh" id="s4"]
+material = SubResource("s3")
+size = Vector2(136.0, 136.0)
+
+[sub_resource type="FastNoiseLite" id="s5"]
+frequency = 0.02
+
+[sub_resource type="NoiseTexture3D" id="s6"]
+width = 64
+height = 16
+depth = 64
+seamless = true
+noise = SubResource("s5")
+
+[sub_resource type="FogMaterial" id="s7"]
+density = 0.35
+albedo = Color(0.35, 0.5, 0.2, 1)
+emission = Color(0.015, 0.03, 0.005, 1)
+height_falloff = 1.2
+edge_fade = 0.6
+density_texture = SubResource("s6")
+
+[sub_resource type="FastNoiseLite" id="s8"]
+frequency = 0.03
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="s9"]
+width = 128
+height = 128
+seamless = true
+noise = SubResource("s8")
+
+[sub_resource type="ShaderMaterial" id="s10"]
+render_priority = 3
+shader = ExtResource("7")
+shader_parameter/puffs = SubResource("s9")
+shader_parameter/thickness = 1.7
+shader_parameter/nears = Vector2(8, 24)
+shader_parameter/daylight = 0.5
+shader_parameter/night_tint = Color(0.12, 0.22, 0.08, 1)
+shader_parameter/day_tint = Color(0.42, 0.56, 0.22, 1)
+
+[sub_resource type="QuadMesh" id="s11"]
+material = SubResource("s10")
+size = Vector2(30, 5)
+
+[node name="Swamp" type="Node3D"]
+script = ExtResource("1")
+config = ExtResource("2")
+reeds = ExtResource("3")
+
+[node name="Mud" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.05, 0)
+cast_shadow = 0
+mesh = SubResource("s4")
+
+[node name="Fog" type="FogVolume" parent="."]
+position = Vector3(0, 1.4, 0)
+shape = 1
+size = Vector3(128, 4, 128)
+material = SubResource("s7")
+
+[node name="Mist0" type="MeshInstance3D" parent="."]
+position = Vector3(44.0, 1.8, 0.0)
+cast_shadow = 0
+mesh = SubResource("s11")
+
+[node name="Mist1" type="MeshInstance3D" parent="."]
+position = Vector3(17.8, 1.8, 12.9)
+cast_shadow = 0
+mesh = SubResource("s11")
+
+[node name="Mist2" type="MeshInstance3D" parent="."]
+position = Vector3(13.6, 1.8, 41.8)
+cast_shadow = 0
+mesh = SubResource("s11")
+
+[node name="Mist3" type="MeshInstance3D" parent="."]
+position = Vector3(-6.8, 1.8, 20.9)
+cast_shadow = 0
+mesh = SubResource("s11")
+
+[node name="Mist4" type="MeshInstance3D" parent="."]
+position = Vector3(-35.6, 1.8, 25.9)
+cast_shadow = 0
+mesh = SubResource("s11")
+
+[node name="Mist5" type="MeshInstance3D" parent="."]
+position = Vector3(-22.0, 1.8, 0.0)
+cast_shadow = 0
+mesh = SubResource("s11")
+
+[node name="Mist6" type="MeshInstance3D" parent="."]
+position = Vector3(-35.6, 1.8, -25.9)
+cast_shadow = 0
+mesh = SubResource("s11")
+
+[node name="Mist7" type="MeshInstance3D" parent="."]
+position = Vector3(-6.8, 1.8, -20.9)
+cast_shadow = 0
+mesh = SubResource("s11")
+
+[node name="Mist8" type="MeshInstance3D" parent="."]
+position = Vector3(13.6, 1.8, -41.8)
+cast_shadow = 0
+mesh = SubResource("s11")
+
+[node name="Mist9" type="MeshInstance3D" parent="."]
+position = Vector3(17.8, 1.8, -12.9)
+cast_shadow = 0
+mesh = SubResource("s11")
