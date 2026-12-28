@@ -1,6 +1,6 @@
 class_name Health
 extends Node
-## Hit points with burning. Targets use it now; monsters can use it later.
+## Hit points with burning, for targets and monsters.
 
 signal damaged(hit: Hit)
 signal burning_changed(burning: bool)
@@ -9,6 +9,8 @@ signal died(hit: Hit)
 
 var max_health := 100.0
 var current := 100.0
+## Its owner has not noticed Alex, so shots get the stealth bonus.
+var unaware := false
 
 var _last_hit: Hit
 var _burn_left := 0.0

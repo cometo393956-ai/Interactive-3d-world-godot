@@ -1,0 +1,197 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/monsters/monster.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/monsters/monster_body.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/combat/health.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/combat/hurtbox.gd" id="4"]
+[ext_resource type="Material" path="res://assets/materials/ghoul_skin.tres" id="5"]
+[ext_resource type="Material" path="res://assets/materials/ghoul_rags.tres" id="6"]
+[ext_resource type="Material" path="res://assets/materials/eyes_calm.tres" id="7"]
+[ext_resource type="Material" path="res://assets/materials/eyes_angry.tres" id="8"]
+[ext_resource type="Material" path="res://assets/materials/ember_glow.tres" id="9"]
+[ext_resource type="PackedScene" path="res://scenes/effects/dust.tscn" id="10"]
+
+[sub_resource type="StandardMaterial3D" id="flash"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 0.95, 0.85, 0)
+
+[sub_resource type="CapsuleMesh" id="torso"]
+material = ExtResource("6")
+radius = 0.27
+height = 0.95
+
+[sub_resource type="SphereMesh" id="head"]
+material = ExtResource("5")
+radius = 0.18
+height = 0.4
+
+[sub_resource type="CapsuleMesh" id="arm"]
+material = ExtResource("5")
+radius = 0.065
+height = 0.85
+
+[sub_resource type="PrismMesh" id="claw"]
+material = ExtResource("5")
+size = Vector3(0.16, 0.24, 0.05)
+
+[sub_resource type="CapsuleMesh" id="leg"]
+material = ExtResource("5")
+radius = 0.09
+height = 0.8
+
+[sub_resource type="SphereMesh" id="eye"]
+radius = 0.035
+height = 0.07
+radial_segments = 8
+rings = 4
+
+[sub_resource type="BoxMesh" id="spark"]
+material = ExtResource("9")
+size = Vector3(0.07, 0.07, 0.07)
+
+[sub_resource type="CapsuleShape3D" id="solid"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="CapsuleShape3D" id="bodyshape"]
+radius = 0.32
+height = 1.35
+
+[sub_resource type="SphereShape3D" id="headshape"]
+radius = 0.21
+
+[node name="Ghoul" type="CharacterBody3D"]
+collision_layer = 8
+collision_mask = 11
+floor_snap_length = 0.4
+floor_max_angle = 0.87
+script = ExtResource("1")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("3")
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.9, 0)
+shape = SubResource("solid")
+
+[node name="Agent" type="NavigationAgent3D" parent="."]
+path_desired_distance = 0.8
+target_desired_distance = 0.3
+avoidance_enabled = true
+radius = 0.55
+neighbor_distance = 6.0
+max_neighbors = 6
+time_horizon_agents = 0.8
+max_speed = 6.0
+
+[node name="Body" type="Node3D" parent="."]
+script = ExtResource("2")
+calm_eyes = ExtResource("7")
+angry_eyes = ExtResource("8")
+dust_scene = ExtResource("10")
+
+[node name="Torso" type="MeshInstance3D" parent="Body"]
+position = Vector3(0, 1.12, -0.08)
+rotation = Vector3(-0.35, 0, 0)
+material_overlay = SubResource("flash")
+mesh = SubResource("torso")
+
+[node name="Head" type="MeshInstance3D" parent="Body"]
+position = Vector3(0, 1.62, -0.32)
+material_overlay = SubResource("flash")
+mesh = SubResource("head")
+
+[node name="Eyes" type="Node3D" parent="Body"]
+position = Vector3(0, 1.65, -0.48)
+
+[node name="Left" type="MeshInstance3D" parent="Body/Eyes"]
+position = Vector3(-0.07, 0, 0)
+mesh = SubResource("eye")
+
+[node name="Right" type="MeshInstance3D" parent="Body/Eyes"]
+position = Vector3(0.07, 0, 0)
+mesh = SubResource("eye")
+
+[node name="ArmLeft" type="Node3D" parent="Body"]
+position = Vector3(-0.33, 1.4, -0.2)
+
+[node name="Upper" type="MeshInstance3D" parent="Body/ArmLeft"]
+position = Vector3(0, -0.4, 0)
+material_overlay = SubResource("flash")
+mesh = SubResource("arm")
+
+[node name="Claw" type="MeshInstance3D" parent="Body/ArmLeft"]
+position = Vector3(0, -0.9, 0)
+rotation = Vector3(3.14159, 0, 0)
+material_overlay = SubResource("flash")
+mesh = SubResource("claw")
+
+[node name="LegLeft" type="Node3D" parent="Body"]
+position = Vector3(-0.15, 0.78, 0)
+
+[node name="Upper" type="MeshInstance3D" parent="Body/LegLeft"]
+position = Vector3(0, -0.39, 0)
+material_overlay = SubResource("flash")
+mesh = SubResource("leg")
+
+[node name="ArmRight" type="Node3D" parent="Body"]
+position = Vector3(0.33, 1.4, -0.2)
+
+[node name="Upper" type="MeshInstance3D" parent="Body/ArmRight"]
+position = Vector3(0, -0.4, 0)
+material_overlay = SubResource("flash")
+mesh = SubResource("arm")
+
+[node name="Claw" type="MeshInstance3D" parent="Body/ArmRight"]
+position = Vector3(0, -0.9, 0)
+rotation = Vector3(3.14159, 0, 0)
+material_overlay = SubResource("flash")
+mesh = SubResource("claw")
+
+[node name="LegRight" type="Node3D" parent="Body"]
+position = Vector3(0.15, 0.78, 0)
+
+[node name="Upper" type="MeshInstance3D" parent="Body/LegRight"]
+position = Vector3(0, -0.39, 0)
+material_overlay = SubResource("flash")
+mesh = SubResource("leg")
+
+[node name="Embers" type="CPUParticles3D" parent="Body"]
+position = Vector3(0, 1.1, 0)
+emitting = false
+amount = 40
+lifetime = 0.7
+mesh = SubResource("spark")
+emission_shape = 1
+emission_sphere_radius = 0.42
+direction = Vector3(0, 1, 0)
+spread = 20.0
+gravity = Vector3(0, 1.5, 0)
+initial_velocity_min = 0.6
+initial_velocity_max = 1.6
+scale_amount_min = 0.4
+scale_amount_max = 1.2
+
+[node name="BodyHurtbox" type="Area3D" parent="Body" node_paths=PackedStringArray("health")]
+position = Vector3(0, 0.8, -0.05)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("4")
+health = NodePath("../../Health")
+
+[node name="Shape" type="CollisionShape3D" parent="Body/BodyHurtbox"]
+shape = SubResource("bodyshape")
+
+[node name="HeadHurtbox" type="Area3D" parent="Body" node_paths=PackedStringArray("health")]
+position = Vector3(0, 1.62, -0.32)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("4")
+health = NodePath("../../Health")
+is_head = true
+
+[node name="Shape" type="CollisionShape3D" parent="Body/HeadHurtbox"]
+shape = SubResource("headshape")

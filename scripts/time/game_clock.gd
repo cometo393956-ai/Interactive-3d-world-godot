@@ -35,15 +35,21 @@ func is_night() -> bool:
 	return phase == Phase.NIGHT
 
 
+## Moves the time on. Every phase on the way is announced, so a long jump
+## cannot miss a morning.
 func advance(hours: float) -> void:
-	hour = fposmod(hour + hours, 24.0)
-	var now := _phase_at(hour)
-	if now == phase:
-		return
-	phase = now
-	if phase == Phase.DAY:
-		day += 1
-	phase_changed.emit(phase)
+	while true:
+		var next := ((phase + 1) % Phase.size()) as Phase
+		var gap := fposmod(_start_of(next) - hour, 24.0)
+		if hours < gap:
+			hour = fposmod(hour + hours, 24.0)
+			return
+		hours -= gap
+		hour = _start_of(next)
+		phase = next
+		if phase == Phase.DAY:
+			day += 1
+		phase_changed.emit(phase)
 
 
 ## Day to evening, evening to night, night to the next morning.
@@ -56,6 +62,10 @@ func clock_text() -> String:
 	var minutes := int(hour * 60.0)
 	@warning_ignore("integer_division")
 	return "Day %d   %02d:%02d   %s" % [day, minutes / 60, minutes % 60, PHASE_NAMES[phase]]
+
+
+func _start_of(which: Phase) -> float:
+	return [config.day_starts, config.evening_starts, config.night_starts][which]
 
 
 func _phase_at(at: float) -> Phase:

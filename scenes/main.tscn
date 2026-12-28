@@ -12,6 +12,10 @@
 [ext_resource type="Resource" path="res://data/config/sky.tres" id="10"]
 [ext_resource type="PackedScene" path="res://scenes/weather/snowfall.tscn" id="11"]
 [ext_resource type="Material" path="res://assets/materials/glass.tres" id="12"]
+[ext_resource type="PackedScene" path="res://scenes/world/villa.tscn" id="13"]
+[ext_resource type="Script" path="res://scripts/world/nav_ground.gd" id="14"]
+[ext_resource type="Script" path="res://scripts/monsters/villa_monsters.gd" id="15"]
+[ext_resource type="Resource" path="res://data/config/villa.tres" id="16"]
 
 [sub_resource type="ProceduralSkyMaterial" id="skymat"]
 sky_top_color = Color(0.3, 0.45, 0.68, 1)
@@ -27,6 +31,8 @@ process_mode = 2
 background_mode = 2
 sky = SubResource("sky")
 ambient_light_source = 3
+ambient_light_color = Color(0.62, 0.72, 0.95, 1)
+ambient_light_sky_contribution = 0.6
 ambient_light_energy = 0.7
 tonemap_mode = 3
 ssao_enabled = true
@@ -40,6 +46,16 @@ volumetric_fog_enabled = true
 volumetric_fog_density = 0.004
 volumetric_fog_length = 96.0
 volumetric_fog_sky_affect = 0.0
+
+[sub_resource type="NavigationMesh" id="navmesh"]
+geometry_parsed_geometry_type = 1
+geometry_collision_mask = 1
+geometry_source_geometry_mode = 1
+geometry_source_group_name = &"navigation"
+agent_height = 2.0
+agent_radius = 0.5
+agent_max_climb = 0.25
+agent_max_slope = 48.0
 
 [node name="Main" type="Node3D"]
 
@@ -80,12 +96,31 @@ directional_shadow_max_distance = 80.0
 
 [node name="House" parent="." instance=ExtResource("2")]
 
+[node name="Villa" parent="." node_paths=PackedStringArray("ground", "clock") instance=ExtResource("13")]
+position = Vector3(-62, 0, 78)
+rotation = Vector3(0, 2.47, 0)
+ground = NodePath("../TestGround")
+clock = NodePath("../Clock")
+
+[node name="NavGround" type="NavigationRegion3D" parent="."]
+navigation_mesh = SubResource("navmesh")
+script = ExtResource("14")
+
 [node name="TargetRange" parent="." node_paths=PackedStringArray("ground") instance=ExtResource("6")]
 ground = NodePath("../TestGround")
 
 [node name="Player" parent="." instance=ExtResource("3")]
 position = Vector3(3, 0.1, 14)
 rotation = Vector3(0, 3.1415927, 0)
+
+[node name="VillaMonsters" type="Node3D" parent="." node_paths=PackedStringArray("clock", "villa", "house", "player", "nav_ground")]
+script = ExtResource("15")
+config = ExtResource("16")
+clock = NodePath("../Clock")
+villa = NodePath("../Villa")
+house = NodePath("../House")
+player = NodePath("../Player")
+nav_ground = NodePath("../NavGround")
 
 [node name="Hud" parent="." node_paths=PackedStringArray("player", "clock") instance=ExtResource("4")]
 player = NodePath("../Player")

@@ -65,4 +65,5 @@ func _colour_air() -> void:
 	_air.fog_density = config.haze_density.sample(hour)
 	_air.volumetric_fog_density = config.fog_density.sample(hour)
 	window_glass.emission_energy_multiplier = config.window_glow.sample(hour)
+	snowfall.set_air_color(horizon)
 	snowfall.amount_ratio = config.snowfall.sample(hour)

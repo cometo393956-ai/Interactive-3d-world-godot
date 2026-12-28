@@ -10,6 +10,8 @@ extends Resource
 @export_group("Damage")
 @export var damage := 22.0
 @export var headshot_multiplier := 2.0
+## For shots at a monster that has not noticed Alex.
+@export var stealth_multiplier := 1.5
 @export var max_range := 220.0
 ## Fire damage after a hit. A new hit restarts the burn; burns do not add up.
 @export var burn_damage_per_second := 6.0

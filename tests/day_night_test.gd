@@ -57,6 +57,11 @@ func _run() -> void:
 	await _wait(120)
 	_check("06:00 comes by itself and starts day 3", _clock.day == 3 and _phases == [0])
 
+	_go_to(12.0)
+	_phases.clear()
+	_go_to(9.0)
+	_check("a long jump announces every phase", _phases == [1, 2, 0] and _clock.day == 4)
+
 	var gaps := 0
 	for i in 24 * 12:
 		_go_to(i / 12.0)

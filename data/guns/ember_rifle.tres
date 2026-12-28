@@ -9,6 +9,7 @@ display_name = "Ember Rifle"
 model = ExtResource("2")
 damage = 22.0
 headshot_multiplier = 2.0
+stealth_multiplier = 1.5
 max_range = 220.0
 burn_damage_per_second = 6.0
 burn_duration = 3.0

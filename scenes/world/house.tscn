@@ -10,6 +10,7 @@
 [ext_resource type="Material" path="res://assets/materials/snow.tres" id="8"]
 [ext_resource type="Material" path="res://assets/materials/fire.tres" id="9"]
 [ext_resource type="Material" path="res://assets/materials/cloth.tres" id="10"]
+[ext_resource type="Script" path="res://scripts/world/house.gd" id="11"]
 
 [sub_resource type="PrismMesh" id="roof"]
 material = ExtResource("8")
@@ -18,7 +19,9 @@ size = Vector3(9.4, 2.7, 11.2)
 [sub_resource type="ConvexPolygonShape3D" id="roof_shape"]
 points = PackedVector3Array(-4.7, -1.35, -5.6, 4.7, -1.35, -5.6, 0, 1.35, -5.6, -4.7, -1.35, 5.6, 4.7, -1.35, 5.6, 0, 1.35, 5.6)
 
-[node name="House" type="Node3D"]
+[node name="House" type="Node3D" groups=["navigation"]]
+script = ExtResource("11")
+shelter = Array[AABB]([AABB(-5, -1, -4, 10, 8, 8), AABB(-3, 2.5, 4, 6, 4, 3.2)])
 
 [node name="GroundFloor" type="Node3D" parent="."]
 
@@ -294,3 +297,37 @@ position = Vector3(0, 2.8, 5.4)
 light_color = Color(1, 0.72, 0.42, 1)
 light_energy = 1.5
 omni_range = 6.0
+
+[node name="AttackSpots" type="Node3D" parent="."]
+
+[node name="DoorLeft" type="Marker3D" parent="AttackSpots"]
+position = Vector3(-1.2, 0.4, 4.95)
+
+[node name="DoorRight" type="Marker3D" parent="AttackSpots"]
+position = Vector3(1.2, 0.4, 4.95)
+
+[node name="FrontLeft" type="Marker3D" parent="AttackSpots"]
+position = Vector3(-4.2, 0, 4.95)
+
+[node name="FrontRight" type="Marker3D" parent="AttackSpots"]
+position = Vector3(4.2, 0, 4.95)
+
+[node name="Left" type="Marker3D" parent="AttackSpots"]
+position = Vector3(-5.95, 0, -1.5)
+rotation = Vector3(0, -1.5707964, 0)
+
+[node name="RightFront" type="Marker3D" parent="AttackSpots"]
+position = Vector3(5.95, 0, 1.8)
+rotation = Vector3(0, 1.5707964, 0)
+
+[node name="RightBack" type="Marker3D" parent="AttackSpots"]
+position = Vector3(5.95, 0, -1.8)
+rotation = Vector3(0, 1.5707964, 0)
+
+[node name="BackLeft" type="Marker3D" parent="AttackSpots"]
+position = Vector3(-2.5, 0, -4.95)
+rotation = Vector3(0, 3.1415927, 0)
+
+[node name="BackRight" type="Marker3D" parent="AttackSpots"]
+position = Vector3(2.5, 0, -4.95)
+rotation = Vector3(0, 3.1415927, 0)

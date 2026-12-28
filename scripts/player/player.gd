@@ -1,12 +1,17 @@
 class_name Player
 extends CharacterBody3D
-## Alex: walk, sprint, crouch, jump, aim and fire from the hip.
+## Alex: walk, sprint, crouch, jump, dodge, aim and fire from the hip.
+
+## A monster's blow landed. His health comes with Milestone 5.
+signal was_hit(hit: Hit)
 
 const FALL_LIMIT := -50.0
 # Closer than this, the point ahead gives no useful direction.
 const MIN_SHOT_GAP := 0.5
 # Alex fires from the hip once he faces this close to the crosshair.
 const HIP_FACING := deg_to_rad(15.0)
+# Degrees the view jumps when a blow lands.
+const HIT_JOLT := 4.0
 
 @export var config: PlayerConfig
 @export var input: PlayerInput
@@ -19,6 +24,9 @@ var is_hip_firing := false
 var _spawn: Transform3D
 var _height: float
 var _hip_left := 0.0
+var _dodge_left := 0.0
+var _dodge_wait := 0.0
+var _dodge_direction := Vector3.ZERO
 var _shape: CapsuleShape3D
 
 @onready var gun: Gun = $Gun
@@ -56,7 +64,11 @@ func _physics_process(delta: float) -> void:
 	var direction := local.rotated(Vector3.UP, _camera_rig.yaw)
 	var acceleration := config.ground_acceleration if is_on_floor() else config.air_acceleration
 	var horizontal := Vector3(velocity.x, 0.0, velocity.z)
-	horizontal = horizontal.move_toward(direction * _current_speed(), acceleration * delta)
+	_update_dodge(direction, delta)
+	if _dodge_left > 0.0:
+		horizontal = _dodge_direction * config.dodge_speed
+	else:
+		horizontal = horizontal.move_toward(direction * _current_speed(), acceleration * delta)
 	velocity.x = horizontal.x
 	velocity.z = horizontal.z
 	move_and_slide()
@@ -70,6 +82,12 @@ func _physics_process(delta: float) -> void:
 
 	if global_position.y < FALL_LIMIT:
 		_respawn()
+
+
+func take_hit(hit: Hit) -> void:
+	velocity += hit.direction * hit.push
+	_camera_rig.add_recoil(HIT_JOLT, randf_range(-HIT_JOLT, HIT_JOLT))
+	was_hit.emit(hit)
 
 
 ## Point the camera orbits around, relative to the feet.
@@ -113,6 +131,17 @@ func shot_direction() -> Vector3:
 
 func set_body_visible(value: bool) -> void:
 	_visual.visible = value
+
+
+## A quick hop the way Alex moves, or backwards from where he looks.
+func _update_dodge(direction: Vector3, delta: float) -> void:
+	_dodge_left = maxf(_dodge_left - delta, 0.0)
+	_dodge_wait = maxf(_dodge_wait - delta, 0.0)
+	if input.take_dodge() and is_on_floor() and _dodge_wait <= 0.0:
+		var back := Vector3.BACK.rotated(Vector3.UP, _camera_rig.yaw)
+		_dodge_direction = direction.normalized() if direction.length() > 0.1 else back
+		_dodge_left = config.dodge_time
+		_dodge_wait = config.dodge_cooldown
 
 
 func _current_speed() -> float:

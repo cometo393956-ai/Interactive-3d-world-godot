@@ -1,0 +1,353 @@
+class_name Monster
+extends CharacterBody3D
+## A villa monster's mind and movement. By day it wanders the grounds and
+## fights only when shot, and never leaves them. By night it attacks Alex on
+## sight, anywhere, and marchers go and beat on the house.
+
+signal alarmed(monster: Monster)
+signal died
+signal state_changed(state: State)
+
+enum State { WANDER, ALERT, CHASE, ATTACK, RETURN, MARCH, DEAD }
+
+const WORLD_MASK := 1
+const GRAVITY := 20.0
+const EYE_HEIGHT := 1.5
+const LOOK_INTERVAL := 0.2
+const REPATH_INTERVAL := 0.3
+const ARRIVE := 0.9
+const ARRIVE_AT_WALL := 0.45
+# A blow still lands this much beyond the range that started it.
+const STRIKE_MARGIN := 0.4
+const REACH_HEIGHT := 1.8
+const STEP_HEIGHT := 0.45
+const STEP_AHEAD := 0.2
+# Blocked this long, it looks for another way.
+const STUCK_TIME := 2.0
+const STUCK_ARRIVE := 2.0
+
+var config: MonsterConfig
+var clock: GameClock
+var villa: Villa
+var house: House
+var player: Player
+## Goes to the house at night instead of guarding the villa.
+var marches := false
+var state := State.WANDER
+
+var _home := Vector3.ZERO
+var _goal := Vector3.ZERO
+var _speed := 0.0
+# Where it turns while it stands still. Zero keeps the current facing.
+var _face := Vector3.ZERO
+var _spot: Marker3D
+var _hits_house := false
+var _has_struck := false
+var _sees_player := false
+var _timer := 0.0
+var _lost := 0.0
+var _look_left := 0.0
+var _repath_left := 0.0
+var _stagger := 0.0
+var _stuck := 0.0
+var _goes_straight := false
+
+@onready var health: Health = $Health
+@onready var _body: MonsterBody = $Body
+@onready var _agent: NavigationAgent3D = $Agent
+
+
+func _ready() -> void:
+	_home = global_position
+	health.setup(config.max_health)
+	health.damaged.connect(_on_damaged)
+	health.died.connect(_on_died)
+	health.burning_changed.connect(_body.show_burning)
+	_agent.velocity_computed.connect(_on_safe_velocity)
+	_look_left = randf() * LOOK_INTERVAL
+	_enter(State.WANDER)
+
+
+func _physics_process(delta: float) -> void:
+	if state == State.DEAD:
+		return
+	_timer += delta
+	_stagger = maxf(_stagger - delta, 0.0)
+	_repath_left -= delta
+	_look_left -= delta
+	if _look_left <= 0.0:
+		_look_left = LOOK_INTERVAL
+		_sees_player = _look()
+
+	_speed = 0.0
+	_face = Vector3.ZERO
+	match state:
+		State.WANDER: _wander()
+		State.ALERT: _stare()
+		State.CHASE: _chase(delta)
+		State.ATTACK: _attack()
+		State.RETURN: _return_home()
+		State.MARCH: _march()
+
+	var wish := Vector3.ZERO
+	# The path ends a little early, so the last bit is walked straight.
+	_goes_straight = _speed > 0.0 and _agent.is_navigation_finished()
+	if _speed > 0.0 and _stagger <= 0.0:
+		var next := _agent.target_position if _goes_straight else _agent.get_next_path_position()
+		wish = _flat(next - global_position).normalized() * _speed
+	var is_blocked := wish != Vector3.ZERO and _flat(velocity).length() < _speed * 0.2
+	_stuck = _stuck + delta if is_blocked else 0.0
+	# The agent steers around other monsters and answers with a safe velocity.
+	_agent.velocity = wish
+	if _goes_straight:
+		_move(wish)
+
+
+## A shot was fired at this monster or one close to it.
+func alert() -> void:
+	match state:
+		State.DEAD:
+			return
+		State.ALERT, State.CHASE:
+			_lost = 0.0
+			return
+		State.ATTACK when not _hits_house:
+			return
+	if clock.is_night() and house.shelters(player.global_position):
+		# It cannot get at him, so it takes it out on the house.
+		marches = true
+		if state == State.WANDER or state == State.RETURN:
+			_enter(State.MARCH)
+		return
+	_enter(State.ALERT)
+
+
+func is_going_home() -> bool:
+	return state == State.RETURN
+
+
+func is_attacking_house() -> bool:
+	return state == State.ATTACK and _hits_house
+
+
+func _enter(next: State) -> void:
+	state = next
+	_timer = 0.0
+	_lost = 0.0
+	_stuck = 0.0
+	_repath_left = 0.0
+	if state == State.MARCH:
+		_spot = house.claim_spot(self)
+	elif not is_attacking_house():
+		house.release_spot(self)
+	if state == State.WANDER:
+		_pick_walk()
+	var hunts := state == State.ALERT or state == State.CHASE or (state == State.ATTACK and not _hits_house)
+	health.unaware = not hunts
+	_body.show_mood(hunts)
+	state_changed.emit(state)
+
+
+func _wander() -> void:
+	if _night_calls():
+		return
+	if not villa.contains(global_position):
+		_enter(State.RETURN)
+	elif _arrived(_goal) or _stuck > STUCK_TIME:
+		_pick_walk()
+	elif _timer > 0.0:
+		_go(_goal, config.wander_speed)
+
+
+## The next stroll starts after a rest: the timer counts up from below zero.
+func _pick_walk() -> void:
+	_goal = villa.random_spot()
+	_timer = -randf_range(config.wander_pause.x, config.wander_pause.y)
+	_stuck = 0.0
+
+
+## At night a calm monster hunts or marches instead. True if it did.
+func _night_calls() -> bool:
+	if not clock.is_night():
+		return false
+	if _sees_player:
+		_enter(State.ALERT)
+	elif marches:
+		_enter(State.MARCH)
+	return state == State.ALERT or state == State.MARCH
+
+
+func _stare() -> void:
+	_face = player.global_position - global_position
+	if _timer >= config.alert_time:
+		_enter(State.CHASE)
+
+
+func _chase(delta: float) -> void:
+	var prey := player.global_position
+	_face = prey - global_position
+	var night := clock.is_night()
+	if night and house.shelters(prey):
+		marches = true
+		_enter(State.MARCH)
+		return
+	var has_prey := _sees_player if night else villa.contains(prey)
+	_lost = 0.0 if has_prey else _lost + delta
+	if _lost >= config.give_up_time:
+		_enter(State.MARCH if night and marches else State.RETURN)
+	elif not night and not has_prey:
+		return # It stops at the gate and glares.
+	elif _can_reach(config.attack_range):
+		_hits_house = false
+		_start_swing()
+	else:
+		_go(prey, config.chase_speed)
+
+
+func _start_swing() -> void:
+	_has_struck = false
+	_enter(State.ATTACK)
+
+
+func _attack() -> void:
+	_face = -_spot.global_basis.z if _hits_house else player.global_position - global_position
+	var length := config.windup_time + config.recover_time
+	_body.swing(_timer, config.windup_time, length)
+	if not _has_struck and _timer >= config.windup_time:
+		_has_struck = true
+		if _hits_house:
+			_strike_house()
+		elif _can_reach(config.attack_range + STRIKE_MARGIN):
+			_strike_player()
+	if _timer < length:
+		return
+	if not _hits_house:
+		_enter(State.CHASE)
+	elif not clock.is_night():
+		_enter(State.RETURN)
+	elif _sees_player:
+		_enter(State.ALERT)
+	else:
+		_start_swing()
+
+
+func _strike_player() -> void:
+	var hit := Hit.new()
+	hit.damage = config.attack_damage
+	hit.position = player.eye_position()
+	hit.direction = _flat(player.global_position - global_position).normalized()
+	hit.push = config.attack_push
+	player.take_hit(hit)
+
+
+func _strike_house() -> void:
+	var from := _spot.global_position + Vector3.UP * EYE_HEIGHT
+	var query := PhysicsRayQueryParameters3D.create(from, from - _spot.global_basis.z * 2.5, WORLD_MASK)
+	var wall := get_world_3d().direct_space_state.intersect_ray(query)
+	if not wall.is_empty():
+		house.strike(config.attack_damage, wall.position)
+		_body.burst_dust(wall.position)
+
+
+func _return_home() -> void:
+	if _night_calls():
+		return
+	if _arrived(_home):
+		_enter(State.WANDER)
+	else:
+		_go(_home, config.march_speed)
+
+
+func _march() -> void:
+	if not clock.is_night():
+		_enter(State.RETURN)
+	elif _sees_player:
+		_enter(State.ALERT)
+	elif _arrived(_spot.global_position, ARRIVE_AT_WALL):
+		_hits_house = true
+		_start_swing()
+	else:
+		_go(_spot.global_position, config.march_speed)
+
+
+func _go(to: Vector3, speed: float) -> void:
+	_speed = speed
+	if _repath_left <= 0.0 and (not _agent.target_position.is_equal_approx(to) or _stuck > STUCK_TIME):
+		_repath_left = REPATH_INTERVAL
+		_agent.target_position = to
+
+
+func _arrived(at: Vector3, near := ARRIVE) -> bool:
+	var gap := _flat(at - global_position).length()
+	return gap < near or (_stuck > STUCK_TIME and gap < STUCK_ARRIVE)
+
+
+func _look() -> bool:
+	var spot := player.global_position
+	if house.shelters(spot):
+		return false
+	var sight := config.lose_range
+	if state != State.CHASE and state != State.ALERT:
+		sight = config.sight_range * (config.crouch_sight_scale if player.is_crouching else 1.0)
+	return global_position.distance_to(spot) <= sight and _has_clear_line()
+
+
+func _has_clear_line() -> bool:
+	var from := global_position + Vector3.UP * EYE_HEIGHT
+	var query := PhysicsRayQueryParameters3D.create(from, player.eye_position(), WORLD_MASK)
+	return get_world_3d().direct_space_state.intersect_ray(query).is_empty()
+
+
+func _can_reach(reach: float) -> bool:
+	var gap := player.global_position - global_position
+	return _flat(gap).length() <= reach and absf(gap.y) < REACH_HEIGHT \
+			and not house.shelters(player.global_position) and _has_clear_line()
+
+
+func _on_safe_velocity(safe: Vector3) -> void:
+	if state != State.DEAD and not _goes_straight:
+		_move(safe)
+
+
+func _move(safe: Vector3) -> void:
+	var delta := get_physics_process_delta_time()
+	var flat := _flat(velocity).move_toward(_flat(safe), config.acceleration * delta)
+	velocity = Vector3(flat.x, velocity.y - GRAVITY * delta, flat.z)
+	move_and_slide()
+	if is_on_wall() and is_on_floor() and safe.length() > 0.1:
+		_climb_step(safe.normalized() * STEP_AHEAD)
+	var heading := flat if _speed > 0.0 else _flat(_face)
+	if heading.length() > 0.1:
+		rotation.y = lerp_angle(rotation.y, atan2(-heading.x, -heading.z), 1.0 - exp(-config.turn_speed * delta))
+	_body.walk(flat.length(), delta)
+
+
+## Steps up a low ledge, such as the side of the porch.
+func _climb_step(ahead: Vector3) -> void:
+	var up := Vector3.UP * STEP_HEIGHT
+	var raised := global_transform.translated(up)
+	if test_move(global_transform, up) or test_move(raised, ahead):
+		return
+	var ledge := KinematicCollision3D.new()
+	if test_move(raised.translated(ahead), -up, ledge) and ledge.get_normal().y > cos(floor_max_angle):
+		global_position += ahead + up + ledge.get_travel()
+
+
+func _on_damaged(hit: Hit) -> void:
+	_stagger = config.stagger_time
+	_body.react(hit)
+	alarmed.emit(self)
+
+
+func _on_died(hit: Hit) -> void:
+	_enter(State.DEAD)
+	died.emit()
+	_agent.avoidance_enabled = false
+	$Shape.set_deferred("disabled", true)
+	_body.fall(hit)
+	await get_tree().create_timer(config.corpse_time, false, true).timeout
+	queue_free()
+
+
+func _flat(vector: Vector3) -> Vector3:
+	return Vector3(vector.x, 0.0, vector.z)
