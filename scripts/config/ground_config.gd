@@ -14,3 +14,5 @@ extends Resource
 @export var rock_count := 45
 ## No trees or rocks closer to the house than this.
 @export var clear_radius := 20.0
+## No trees or rocks in this strip either (x, z, width, depth): the target range.
+@export var clear_strip := Rect2(-16, 0, 32, 85)

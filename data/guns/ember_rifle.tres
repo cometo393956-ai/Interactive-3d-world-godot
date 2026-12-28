@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="GunConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/config/gun_config.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/guns/ember_rifle.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Ember Rifle"
+model = ExtResource("2")
+damage = 22.0
+headshot_multiplier = 2.0
+max_range = 220.0
+burn_damage_per_second = 6.0
+burn_duration = 3.0
+shots_per_second = 5.0
+magazine_size = 12
+reload_time = 1.6
+aim_field_of_view = 52.0
+recoil_up = 1.3
+recoil_side = 0.45
+recoil_recovery = 9.0
+hip_spread = 2.5
+hip_recoil_multiplier = 1.7
+model_kick = 0.07

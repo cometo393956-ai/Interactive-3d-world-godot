@@ -1,12 +1,26 @@
 extends CanvasLayer
-## FPS counter and control hints.
+## FPS counter, control hints, ammo and crosshair.
 
 const UPDATE_INTERVAL := 0.25
+
+@export var player: Player
 
 var _elapsed := 0.0
 var _frames := 0
 
 @onready var _fps: Label = $Fps
+@onready var _ammo: Label = $Ammo
+
+
+func _ready() -> void:
+	$Crosshair.setup(player)
+	player.gun.ammo_changed.connect(_show_ammo)
+	player.gun.reload_started.connect(func() -> void: _ammo.text = "Reloading")
+	_show_ammo(player.gun.ammo)
+
+
+func _show_ammo(ammo: int) -> void:
+	_ammo.text = "%s   %d / %d" % [player.gun.config.display_name, ammo, player.gun.config.magazine_size]
 
 
 func _process(delta: float) -> void:

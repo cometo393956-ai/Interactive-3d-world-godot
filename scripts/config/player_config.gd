@@ -6,6 +6,7 @@ extends Resource
 @export var walk_speed := 4.0
 @export var sprint_speed := 7.0
 @export var crouch_speed := 2.0
+@export var aim_speed := 2.6
 @export var ground_acceleration := 40.0
 @export var air_acceleration := 10.0
 @export var jump_height := 1.1
@@ -29,3 +30,15 @@ extends Resource
 @export var camera_radius := 0.2
 @export var camera_return_speed := 6.0
 @export var field_of_view := 70.0
+
+@export_group("Aiming")
+## Seconds to go between third and first person.
+@export var aim_time := 0.16
+## Mouse speed while aiming, compared with exploring.
+@export var aim_sensitivity_scale := 0.6
+
+@export_group("Hip fire")
+## How fast Alex turns to the crosshair when he fires from the hip.
+@export var hip_turn_speed := 25.0
+## Seconds he keeps facing it after the last shot.
+@export var hip_hold_time := 0.6

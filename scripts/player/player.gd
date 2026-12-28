@@ -1,33 +1,50 @@
 class_name Player
 extends CharacterBody3D
-## Alex: walk, sprint, crouch and jump.
+## Alex: walk, sprint, crouch, jump, aim and fire from the hip.
 
 const FALL_LIMIT := -50.0
+# Closer than this, the point ahead gives no useful direction.
+const MIN_SHOT_GAP := 0.5
+# Alex fires from the hip once he faces this close to the crosshair.
+const HIP_FACING := deg_to_rad(15.0)
 
 @export var config: PlayerConfig
 @export var input: PlayerInput
 
 var is_crouching := false
+var is_aiming := false
+## Firing in third person, or just did: Alex faces the crosshair.
+var is_hip_firing := false
 
 var _spawn: Transform3D
 var _height: float
+var _hip_left := 0.0
 var _shape: CapsuleShape3D
 
+@onready var gun: Gun = $Gun
 @onready var _collision: CollisionShape3D = $Collision
 @onready var _visual: Node3D = $Visual
 @onready var _camera_rig: CameraRig = $CameraRig
 
 
 func _ready() -> void:
-	_spawn = global_transform
 	_height = config.stand_height
 	_shape = _collision.shape
 	_apply_height()
 	_camera_rig.setup(self)
+	# The rig and the visual keep the facing; the body itself never turns.
+	_visual.rotation.y = rotation.y
+	rotation.y = 0.0
+	_spawn = global_transform
+	$Visual/Hand.setup(gun)
+	gun.fired.connect(_on_gun_fired)
 
 
 func _physics_process(delta: float) -> void:
 	_update_crouch(delta)
+	is_aiming = input.aim
+	_hip_left = maxf(_hip_left - delta, 0.0)
+	is_hip_firing = not is_aiming and (gun.wants_to_fire() or _hip_left > 0.0)
 
 	if not is_on_floor():
 		velocity.y -= config.gravity * delta
@@ -44,9 +61,12 @@ func _physics_process(delta: float) -> void:
 	velocity.z = horizontal.z
 	move_and_slide()
 
-	if direction.length_squared() > 0.01:
-		var target := atan2(-direction.x, -direction.z)
-		_visual.rotation.y = lerp_angle(_visual.rotation.y, target, 1.0 - exp(-config.turn_speed * delta))
+	if is_aiming:
+		_turn_to(_camera_rig.yaw, config.turn_speed, delta)
+	elif is_hip_firing:
+		_turn_to(_camera_rig.yaw, config.hip_turn_speed, delta)
+	elif direction.length_squared() > 0.01:
+		_turn_to(atan2(-direction.x, -direction.z), config.turn_speed, delta)
 
 	if global_position.y < FALL_LIMIT:
 		_respawn()
@@ -57,6 +77,40 @@ func pivot_height() -> float:
 	return _height - config.pivot_below_head
 
 
+## 0 in third person, 1 in first person.
+func aim_blend() -> float:
+	return _camera_rig.aim_blend
+
+
+func is_ready_to_fire() -> bool:
+	if is_aiming:
+		return _camera_rig.aim_blend >= 1.0
+	var off := absf(angle_difference(_visual.rotation.y, _camera_rig.yaw))
+	return _camera_rig.aim_blend <= 0.0 and off < HIP_FACING
+
+
+func eye_position() -> Vector3:
+	return global_position + Vector3.UP * pivot_height()
+
+
+func view_pitch() -> float:
+	return _camera_rig.pitch
+
+
+## Where the next shot goes from the eye: exactly at the crosshair while
+## aiming, somewhere near it from the hip.
+func shot_direction() -> Vector3:
+	var view := _camera_rig.view_basis()
+	if is_aiming:
+		return -view.z
+	var angle := deg_to_rad(gun.config.hip_spread) * sqrt(randf())
+	var around := randf() * TAU
+	var forward := view * Vector3(cos(around) * sin(angle), sin(around) * sin(angle), -cos(angle))
+	# The camera is beside Alex, so go through the point it sees.
+	var gap := _camera_rig.point_ahead(forward, eye_position()) - eye_position()
+	return gap.normalized() if gap.length() > MIN_SHOT_GAP else forward
+
+
 func set_body_visible(value: bool) -> void:
 	_visual.visible = value
 
@@ -64,7 +118,15 @@ func set_body_visible(value: bool) -> void:
 func _current_speed() -> float:
 	if is_crouching:
 		return config.crouch_speed
+	if is_aiming:
+		return config.aim_speed
+	if is_hip_firing:
+		return config.walk_speed
 	return config.sprint_speed if input.sprint else config.walk_speed
+
+
+func _turn_to(yaw: float, speed: float, delta: float) -> void:
+	_visual.rotation.y = lerp_angle(_visual.rotation.y, yaw, 1.0 - exp(-speed * delta))
 
 
 func _update_crouch(delta: float) -> void:
@@ -86,6 +148,15 @@ func _apply_height() -> void:
 	_shape.height = _height
 	_collision.position.y = _height * 0.5
 	_visual.scale.y = _height / config.stand_height
+
+
+func _on_gun_fired(_end: Vector3, _normal: Vector3, _hit_something: bool) -> void:
+	var kick := 1.0
+	if not is_aiming:
+		kick = gun.config.hip_recoil_multiplier
+		_hip_left = config.hip_hold_time
+	var side := randf_range(-gun.config.recoil_side, gun.config.recoil_side)
+	_camera_rig.add_recoil(gun.config.recoil_up * kick, side * kick)
 
 
 func _respawn() -> void:

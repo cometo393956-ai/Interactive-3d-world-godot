@@ -49,6 +49,10 @@ Autosave every morning and on quit.
 
 ## Camera and combat
 - Third person for exploring, first person while aiming
+- Hip fire: left mouse shoots without aiming and stays in third person.
+  Alex turns to face the crosshair and the shot goes where it points, with
+  more spread and recoil than aiming and a wider crosshair
+- Holding right mouse gives the accurate first-person view
 - Fast, punchy feel: recoil, hit markers, headshots, hit reactions,
   dodge, crouch, stealth bonus on unaware enemies
 - Balcony at night: long-range rifle and scope, slower and tenser
@@ -123,7 +127,7 @@ Marks targets, passes ammo, casts slowing spells. Clever, warm, teasing.
 ## Milestones
 1. Godot project, Windows export working, player movement, camera,
    snowy test ground, simple house, FPS counter
-2. Aiming, Ember Rifle, targets, hit feedback
+2. Aiming, hip fire, Ember Rifle, targets, hit feedback
 3. One villa monster with all day/night behaviour, and the villa gate
 4. Day/night cycle, snowfall, fog
 5. Night attack, house health, balcony, win/lose

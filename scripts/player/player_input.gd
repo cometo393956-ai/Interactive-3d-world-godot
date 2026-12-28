@@ -8,8 +8,12 @@ extends Node
 var move := Vector2.ZERO
 var sprint := false
 var crouch := false
+## Held down
+var aim := false
+var fire := false
 
 var _jump_queued := false
+var _reload_queued := false
 var _look := Vector2.ZERO
 
 
@@ -21,6 +25,17 @@ func queue_jump() -> void:
 func take_jump() -> bool:
 	var queued := _jump_queued
 	_jump_queued = false
+	return queued
+
+
+func queue_reload() -> void:
+	_reload_queued = true
+
+
+## True once per press.
+func take_reload() -> bool:
+	var queued := _reload_queued
+	_reload_queued = false
 	return queued
 
 
