@@ -1,0 +1,167 @@
+class_name TestGround
+extends StaticBody3D
+## Snowy hills with placeholder trees and rocks, generated from GroundConfig.
+
+const BORDER_HEIGHT := 60.0
+const BORDER_INSET := 3.0
+
+@export var config: GroundConfig
+@export var snow: Material
+@export var bark: Material
+@export var needles: Material
+@export var stone: Material
+
+var _noise := FastNoiseLite.new()
+var _rng := RandomNumberGenerator.new()
+
+
+func _ready() -> void:
+	_noise.seed = config.world_seed
+	_noise.frequency = config.hill_frequency
+	_noise.fractal_octaves = 3
+	_rng.seed = config.world_seed
+	_build_ground()
+	_build_border()
+	_scatter(_tree_mesh(), config.tree_count, Vector2(0.8, 1.5), _tree_shape(), 1.5)
+	_scatter(_rock_mesh(), config.rock_count, Vector2(0.5, 1.6), _rock_shape(), 0.1)
+
+
+func height_at(x: float, z: float) -> float:
+	var blend := smoothstep(config.flat_radius, config.blend_radius, Vector2(x, z).length())
+	return _noise.get_noise_2d(x, z) * config.hill_height * blend
+
+
+func _build_ground() -> void:
+	var side := config.size + 1
+	var half := config.size * 0.5
+	var heights := PackedFloat32Array()
+	var vertices := PackedVector3Array()
+	var normals := PackedVector3Array()
+	var indices := PackedInt32Array()
+	for row in side:
+		for column in side:
+			var x := column - half
+			var z := row - half
+			var y := height_at(x, z)
+			heights.append(y)
+			vertices.append(Vector3(x, y, z))
+			normals.append(Vector3(
+				height_at(x - 1, z) - height_at(x + 1, z), 2.0,
+				height_at(x, z - 1) - height_at(x, z + 1)).normalized())
+	for row in config.size:
+		for column in config.size:
+			var i := row * side + column
+			indices.append_array([i, i + 1, i + side, i + 1, i + side + 1, i + side])
+
+	var arrays := []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = vertices
+	arrays[Mesh.ARRAY_NORMAL] = normals
+	arrays[Mesh.ARRAY_INDEX] = indices
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	mesh.surface_set_material(0, snow)
+	var instance := MeshInstance3D.new()
+	instance.mesh = mesh
+	add_child(instance)
+
+	var shape := HeightMapShape3D.new()
+	shape.map_width = side
+	shape.map_depth = side
+	shape.map_data = heights
+	_add_shape(shape, Transform3D.IDENTITY)
+
+
+## Invisible walls so nobody walks off the test ground.
+func _build_border() -> void:
+	var edge := config.size * 0.5 - BORDER_INSET
+	for normal: Vector3 in [Vector3.LEFT, Vector3.RIGHT, Vector3.FORWARD, Vector3.BACK]:
+		var shape := BoxShape3D.new()
+		shape.size = Vector3(1, BORDER_HEIGHT, config.size) if normal.x != 0.0 else Vector3(config.size, BORDER_HEIGHT, 1)
+		_add_shape(shape, Transform3D(Basis.IDENTITY, normal * edge))
+
+
+func _scatter(mesh: Mesh, count: int, scale_range: Vector2, shape: Shape3D, shape_height: float) -> void:
+	var multimesh := MultiMesh.new()
+	multimesh.transform_format = MultiMesh.TRANSFORM_3D
+	multimesh.mesh = mesh
+	multimesh.instance_count = count
+	var limit := config.size * 0.5 - BORDER_INSET * 2.0
+	for i in count:
+		var spot := Vector2.ZERO
+		while spot.length() < config.clear_radius:
+			spot = Vector2(_rng.randf_range(-limit, limit), _rng.randf_range(-limit, limit))
+		var size := _rng.randf_range(scale_range.x, scale_range.y)
+		var turn := Basis(Vector3.UP, _rng.randf() * TAU)
+		var origin := Vector3(spot.x, height_at(spot.x, spot.y), spot.y)
+		multimesh.set_instance_transform(i, Transform3D(turn.scaled(Vector3.ONE * size), origin))
+		# Physics shapes must not be scaled, so each size gets its own copy.
+		_add_shape(_scaled_shape(shape, size), Transform3D(turn, origin + Vector3.UP * shape_height * size))
+	var instance := MultiMeshInstance3D.new()
+	instance.multimesh = multimesh
+	add_child(instance)
+
+
+func _scaled_shape(shape: Shape3D, factor: float) -> Shape3D:
+	if shape is CylinderShape3D:
+		var cylinder := CylinderShape3D.new()
+		cylinder.radius = shape.radius * factor
+		cylinder.height = shape.height * factor
+		return cylinder
+	var sphere := SphereShape3D.new()
+	sphere.radius = shape.radius * factor
+	return sphere
+
+
+func _add_shape(shape: Shape3D, at: Transform3D) -> void:
+	var collision := CollisionShape3D.new()
+	collision.shape = shape
+	collision.transform = at
+	add_child(collision)
+
+
+func _tree_mesh() -> Mesh:
+	var trunk := _cone(0.16, 0.22, 1.6)
+	var mesh := ArrayMesh.new()
+	var tool := SurfaceTool.new()
+	tool.append_from(trunk, 0, Transform3D(Basis.IDENTITY, Vector3(0, 0.7, 0)))
+	tool.commit(mesh)
+	mesh.surface_set_material(0, bark)
+	tool = SurfaceTool.new()
+	for layer: Vector3 in [Vector3(1.7, 2.2, 2.2), Vector3(1.3, 2.0, 3.4), Vector3(0.85, 1.8, 4.6)]:
+		# x = radius, y = height, z = centre height
+		tool.append_from(_cone(0.0, layer.x, layer.y), 0, Transform3D(Basis.IDENTITY, Vector3(0, layer.z, 0)))
+	tool.commit(mesh)
+	mesh.surface_set_material(1, needles)
+	return mesh
+
+
+func _cone(top: float, bottom: float, height: float) -> CylinderMesh:
+	var cone := CylinderMesh.new()
+	cone.top_radius = top
+	cone.bottom_radius = bottom
+	cone.height = height
+	cone.radial_segments = 10
+	cone.rings = 1
+	return cone
+
+
+func _tree_shape() -> Shape3D:
+	var shape := CylinderShape3D.new()
+	shape.radius = 0.25
+	shape.height = 3.0
+	return shape
+
+
+func _rock_mesh() -> Mesh:
+	var rock := SphereMesh.new()
+	rock.radial_segments = 9
+	rock.rings = 5
+	rock.material = stone
+	return rock
+
+
+func _rock_shape() -> Shape3D:
+	var shape := SphereShape3D.new()
+	shape.radius = 0.5
+	return shape

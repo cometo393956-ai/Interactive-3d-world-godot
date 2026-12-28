@@ -1,0 +1,16 @@
+class_name GroundConfig
+extends Resource
+## Shape of the snowy test ground. Edit data/config/test_ground.tres.
+
+@export var world_seed := 7
+## Side length in metres (1 m grid).
+@export var size := 240
+@export var hill_height := 9.0
+@export var hill_frequency := 0.012
+## The ground is flat out to this radius, then blends into the hills.
+@export var flat_radius := 14.0
+@export var blend_radius := 40.0
+@export var tree_count := 170
+@export var rock_count := 45
+## No trees or rocks closer to the house than this.
+@export var clear_radius := 20.0
